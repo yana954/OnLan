@@ -4,8 +4,10 @@ import JsonLd from '@/components/app/JsonLd';
 import { getContent } from '@/content';
 import { SERVICE_STEP_PANEL_IMAGE_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepPanelImages';
 import type { Lang } from '@/lib/i18n';
+import { collectCases } from '@/lib/cases';
 import {
     createBlogRoute,
+    createCaseRoute,
     createDirectionRoute,
     createServiceRoute,
     getBreadcrumbTrail,
@@ -24,6 +26,7 @@ import {
 import AboutUsPage from '@/site-pages/AboutUsPage';
 import BlogPage from '@/site-pages/BlogPage';
 import BlogPostPage from '@/site-pages/BlogPostPage';
+import CaseDetailPage from '@/site-pages/CaseDetailPage';
 import CasesPage from '@/site-pages/CasesPage';
 import ContactsPage from '@/site-pages/ContactsPage';
 import DirectionDetailPage from '@/site-pages/DirectionDetailPage';
@@ -118,6 +121,38 @@ export function CasesRoute({ lang }: { lang: Lang }) {
         <>
             <JsonLd data={jsonLd} />
             <CasesPage breadcrumbs={trail} lang={lang} />
+        </>
+    );
+}
+
+export function caseSlugs(lang: Lang): { slug: string }[] {
+    return collectCases(getContent(lang).services).map((entry) => ({ slug: entry.id }));
+}
+
+export function caseMetadata(slug: string, lang: Lang): Metadata {
+    const entry = collectCases(getContent(lang).services).find((item) => item.id === slug);
+    if (!entry) {
+        return { title: NOT_FOUND_TITLE[lang], robots: { index: false, follow: false } };
+    }
+    return createPageMetadata(createCaseRoute(entry, lang).seo, lang);
+}
+
+export function CaseRoute({ slug, lang }: { slug: string; lang: Lang }) {
+    const all = collectCases(getContent(lang).services);
+    const entry = all.find((item) => item.id === slug);
+    if (!entry) {
+        notFound();
+    }
+    const route = createCaseRoute(entry, lang);
+    const trail = getBreadcrumbTrail(route);
+    const jsonLd = createGraph([
+        createWebPageNode(route.seo, { breadcrumbTrail: trail, lang }),
+        createBreadcrumbNode(route.seo.path, trail, lang),
+    ]);
+    return (
+        <>
+            <JsonLd data={jsonLd} />
+            <CaseDetailPage entry={entry} others={all.filter((item) => item.id !== entry.id).slice(0, 3)} breadcrumbs={trail} lang={lang} />
         </>
     );
 }

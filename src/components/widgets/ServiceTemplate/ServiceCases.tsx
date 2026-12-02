@@ -55,7 +55,7 @@ export const ServiceCases = ({ service }: ServiceCasesProps) => {
                                 {item.situation}
                             </p>
                             <Link
-                                to={`/cases#${service.slug}-${index + 1}`}
+                                to={`/cases/${service.slug}-${index + 1}`}
                                 className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-onlan-blue underline-offset-4 hover:underline md:text-base"
                             >
                                 {t('Читати кейс', 'Read the case')}

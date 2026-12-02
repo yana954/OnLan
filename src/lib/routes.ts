@@ -1,4 +1,5 @@
 import { BLOG_POSTS, type BlogPost } from '@/content/blog';
+import { collectCases, caseSummary, truncate, type CaseEntry } from '@/lib/cases';
 import { DIRECTIONS, type DirectionContent } from '@/content/directions';
 import { BLOG_POSTS_EN } from '@/content/en/blog';
 import { DIRECTIONS_EN } from '@/content/en/directions';
@@ -177,6 +178,7 @@ const crumbs = (lang: Lang) => {
         home: { name: seo['/']!.name, path: '/' },
         services: { name: seo['/services']!.name, path: '/services' },
         blog: { name: seo['/blog']!.name, path: '/blog' },
+        cases: { name: seo['/cases']!.name, path: '/cases' },
     };
 };
 
@@ -212,6 +214,26 @@ export function createDirectionRoute(direction: DirectionContent, lang: Lang = '
         },
         lastModified: CONTENT_LAST_MODIFIED,
         breadcrumbs: [home, services],
+    };
+}
+
+export function casePath(id: string): string {
+    return `/cases/${id}`;
+}
+
+/** Metadata for one `/cases/[slug]` case study. */
+export function createCaseRoute(entry: CaseEntry, lang: Lang = 'uk'): SiteRoute {
+    const { home, cases } = crumbs(lang);
+    return {
+        seo: {
+            name: entry.item.title,
+            title: `${entry.item.title} | ${SITE_NAME}`,
+            description: truncate(`${entry.item.title}. ${caseSummary(entry.item)}`, 160),
+            path: casePath(entry.id),
+            ogType: 'article',
+        },
+        lastModified: CONTENT_LAST_MODIFIED,
+        breadcrumbs: [home, cases],
     };
 }
 
@@ -274,6 +296,7 @@ export function getIndexableRoutes(lang: Lang = 'uk'): SiteRoute[] {
         ...services.map((service) => createServiceRoute(service, lang)),
         ...directions.map((direction) => createDirectionRoute(direction, lang)),
         ...posts.map((post) => createBlogRoute(post, lang)),
+        ...collectCases(services).map((entry) => createCaseRoute(entry, lang)),
     ].filter((route) => !route.seo.noIndex);
 }
 

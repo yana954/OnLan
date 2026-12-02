@@ -17,3 +17,18 @@ export function collectCases(services: ServiceContent[]): CaseEntry[] {
         })),
     );
 }
+
+/** First sentence of a text, for card teasers. */
+export function firstSentence(text: string): string {
+    const match = text.match(/^.*?[.!?](?=\s|$)/s);
+    return (match ? match[0] : text).trim();
+}
+
+/** One-line outcome for a card: the result if there is one, otherwise the start of the solution. */
+export function caseSummary(item: ServiceCase): string {
+    return firstSentence(item.result ?? item.solution);
+}
+
+export function truncate(text: string, max: number): string {
+    return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
+}
