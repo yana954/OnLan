@@ -2,6 +2,7 @@ import { Link } from '@/lib/router';
 import Breadcrumbs from '@/components/elements/Breadcrumbs';
 import { getContent } from '@/content';
 import { collectCases } from '@/lib/cases';
+import { caseImage } from '@/lib/images';
 import { pick, type Lang } from '@/lib/i18n';
 import type { BreadcrumbItem } from '@/lib/routes';
 import { servicePath } from '@/lib/routes';
@@ -45,9 +46,21 @@ export default function CasesPage({ breadcrumbs, lang }: Props) {
                 </p>
 
                 <ul className="mt-10 grid list-none grid-cols-1 gap-5 p-0 md:mt-12 lg:grid-cols-2 lg:gap-6">
-                    {cases.map(({ id, service, item }) => (
+                    {cases.map(({ id, service, item }) => {
+                        const image = caseImage(service.slug, Number(id.split('-').pop()) - 1);
+                        return (
                         <li key={id} id={id} className="scroll-mt-28">
-                            <article className="flex h-full flex-col rounded-2xl border border-onlan-black/10 bg-onlan-white p-6 md:p-8">
+                            <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-onlan-black/10 bg-onlan-white">
+                                {image && (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img
+                                        src={image}
+                                        alt=""
+                                        loading="lazy"
+                                        className="aspect-[16/6] w-full object-cover"
+                                    />
+                                )}
+                                <div className="flex flex-1 flex-col p-6 md:p-8">
                                 <Link
                                     to={servicePath(service.slug)}
                                     className="w-fit text-xs font-semibold uppercase tracking-[0.12em] text-onlan-blue/80 no-underline hover:text-onlan-blue"
@@ -83,9 +96,11 @@ export default function CasesPage({ breadcrumbs, lang }: Props) {
                                         </div>
                                     )}
                                 </div>
+                                </div>
                             </article>
                         </li>
-                    ))}
+                        );
+                    })}
                 </ul>
 
                 <p className="mt-10 text-base text-onlan-black/85 md:mt-12 md:text-lg">

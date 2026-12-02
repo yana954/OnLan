@@ -3,6 +3,7 @@ import Breadcrumbs from '@/components/elements/Breadcrumbs';
 import type { BlogPost } from '@/content/blog';
 import { getContent } from '@/content';
 import { formatDate, readingMinutes } from '@/lib/format';
+import { BLOG_IMAGE_BY_SLUG } from '@/lib/images';
 import { pick, type Lang } from '@/lib/i18n';
 import type { BreadcrumbItem } from '@/lib/routes';
 import { blogPath, servicePath } from '@/lib/routes';
@@ -34,6 +35,15 @@ export default function BlogPostPage({ post, breadcrumbs, lang }: Props) {
                     <p className="mt-4 text-sm text-onlan-black/55">
                         {formatDate(post.date, lang)} · {minutes} {t('хв читання', 'min read')} · {t('Команда ONLAN', 'The ONLAN team')}
                     </p>
+
+                    {BLOG_IMAGE_BY_SLUG[post.slug] && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                            src={BLOG_IMAGE_BY_SLUG[post.slug]}
+                            alt=""
+                            className="mt-8 aspect-[16/8] w-full rounded-2xl object-cover"
+                        />
+                    )}
 
                     <p className="mt-8 text-lg font-medium leading-relaxed text-onlan-black md:text-xl">{post.lead}</p>
 
