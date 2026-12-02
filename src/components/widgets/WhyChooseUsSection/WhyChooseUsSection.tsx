@@ -188,7 +188,7 @@ export const WhyChooseUsSection = () => {
                         </div>
 
                         <div className="mt-10 md:mt-12">
-                            <Link to="/contacts" className="inline-flex w-full sm:w-auto">
+                            <Link to="/contacts#contact-form" className="inline-flex w-full sm:w-auto">
                                 <Elements.Button
                                     variant="primary"
                                     size="md"

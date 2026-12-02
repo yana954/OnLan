@@ -38,7 +38,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                         {direction.lead}
                     </p>
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                        <Link to="/#contact" className="btn btn-lime btn-lg no-underline max-sm:w-full sm:btn-xl">
+                        <Link to="/contacts#contact-form" className="btn btn-lime btn-lg no-underline max-sm:w-full sm:btn-xl">
                             {t('Отримати розрахунок доставки', 'Get a delivery quote')}
                             <span aria-hidden>→</span>
                         </Link>

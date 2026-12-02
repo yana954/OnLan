@@ -188,7 +188,7 @@ export const ServiceCargoCards = ({ service }: ServiceCargoCardsProps) => {
                 </ul>
 
                 <Link
-                    to="/#contact"
+                    to="/contacts#contact-form"
                     className="mt-10 inline-flex w-full items-center justify-center rounded-[10px] bg-onlan-lime px-10 py-4 text-base font-extrabold text-onlan-black transition-all hover:-translate-y-0.5 hover:opacity-90 sm:w-auto md:mt-11"
                 >
                     {t('Розрахувати вартість', 'Calculate the cost')}
