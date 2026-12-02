@@ -30,6 +30,13 @@ export const CONTACTS_QUOTE_FORM_EN: Widen<typeof UkForm> = {
         message: 'Message / comment',
         file: 'Attach a file (optional)',
     },
+    placeholders: {
+        name: 'e.g. Olena',
+        company: 'Company name',
+        email: 'name@company.com',
+        phone: '+380 __ ___ __ __',
+        message: 'Route, cargo type and weight, preferred dates — whatever you know',
+    },
     submit: 'Send',
 };
 

@@ -4,7 +4,7 @@ import { caseImage } from '@/lib/images';
 import { casePath } from '@/lib/routes';
 
 /** Compact case teaser: photo, service tag, title, one-line outcome. The whole card is the link. */
-export default function CaseCard({ entry, readLabel }: { entry: CaseEntry; readLabel: string }) {
+export default function CaseCard({ entry, readLabel, as: Heading = 'h2' }: { entry: CaseEntry; readLabel: string; as?: 'h2' | 'h3' }) {
     const { id, service, item } = entry;
     const image = caseImage(service.slug, Number(id.split('-').pop()) - 1);
 
@@ -16,11 +16,11 @@ export default function CaseCard({ entry, readLabel }: { entry: CaseEntry; readL
             )}
             <div className="flex flex-1 flex-col p-5 md:p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-onlan-blue/80">{service.tagLabel}</p>
-                <h2 className="mt-2 line-clamp-3 text-balance text-lg font-semibold leading-snug text-onlan-black md:text-xl">
+                <Heading className="mt-2 line-clamp-3 text-balance text-lg font-semibold leading-snug text-onlan-black md:text-xl">
                     <Link to={casePath(id)} className="no-underline after:absolute after:inset-0 hover:text-onlan-blue">
                         {item.title}
                     </Link>
-                </h2>
+                </Heading>
                 <p className="mt-3 line-clamp-2 flex-1 text-sm leading-relaxed text-onlan-black/65 md:text-base">
                     {caseSummary(item)}
                 </p>

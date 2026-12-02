@@ -64,6 +64,7 @@ export function ContactsQuoteFormSection() {
                                     name="name"
                                     type="text"
                                     label={c.contactsQuoteForm.fields.name}
+                                    placeholder={c.contactsQuoteForm.placeholders.name}
                                     labelClassName="!text-onlan-white"
                                     required
                                     value={name}
@@ -77,6 +78,7 @@ export function ContactsQuoteFormSection() {
                                     name="company"
                                     type="text"
                                     label={c.contactsQuoteForm.fields.company}
+                                    placeholder={c.contactsQuoteForm.placeholders.company}
                                     labelClassName="!text-onlan-white"
                                     value={company}
                                     onChange={(e) => setCompany(e.target.value)}
@@ -92,6 +94,7 @@ export function ContactsQuoteFormSection() {
                                     name="email"
                                     type="email"
                                     label={c.contactsQuoteForm.fields.email}
+                                    placeholder={c.contactsQuoteForm.placeholders.email}
                                     labelClassName="!text-onlan-white"
                                     required
                                     value={email}
@@ -105,6 +108,7 @@ export function ContactsQuoteFormSection() {
                                     name="phone"
                                     type="tel"
                                     label={c.contactsQuoteForm.fields.phone}
+                                    placeholder={c.contactsQuoteForm.placeholders.phone}
                                     labelClassName="!text-onlan-white"
                                     required
                                     value={phone}
@@ -119,6 +123,7 @@ export function ContactsQuoteFormSection() {
                                 id="contacts-quote-message"
                                 name="message"
                                 label={c.contactsQuoteForm.fields.message}
+                                placeholder={c.contactsQuoteForm.placeholders.message}
                                 labelClassName="!text-onlan-white"
                                 rows={5}
                                 value={message}

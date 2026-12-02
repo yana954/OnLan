@@ -28,6 +28,13 @@ export const CONTACTS_QUOTE_FORM = {
         message: 'Повідомлення/коментар',
         file: 'Прикріпити файл (не обов’язково)',
     },
+    placeholders: {
+        name: 'Наприклад, Олена',
+        company: 'Назва компанії',
+        email: 'name@company.com',
+        phone: '+380 __ ___ __ __',
+        message: 'Маршрут, тип і вага вантажу, бажані терміни — що знаєте, те й напишіть',
+    },
     submit: 'Надіслати',
 } as const;
 

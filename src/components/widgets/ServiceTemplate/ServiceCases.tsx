@@ -1,6 +1,7 @@
 'use client';
 
 import { Elements } from '@/components/elements';
+import CaseCard from '@/components/elements/CaseCard';
 import { Link } from '@/lib/router';
 import type { ServiceContent } from '@/types/Service.interface';
 import { useT } from '@/components/app/LangProvider';
@@ -39,35 +40,20 @@ export const ServiceCases = ({ service }: ServiceCasesProps) => {
                     className="mt-4 max-w-3xl text-balance text-onlan-black md:mt-6"
                 />
 
-                <div className="mt-8 grid grid-cols-1 gap-4 lg:mt-10 lg:grid-cols-2 lg:gap-5">
+                <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-10 lg:gap-6">
                     {cases.map((item, index) => (
-                        <article
+                        <CaseCard
                             key={item.title}
-                            className="flex flex-col rounded-2xl border border-onlan-black/10 bg-onlan-white p-5 md:p-6"
-                        >
-                            <h3 className="text-balance text-lg font-semibold leading-snug text-onlan-black md:text-xl">
-                                {item.title}
-                            </h3>
-                            {item.route && (
-                                <p className="mt-2 text-sm font-medium leading-snug text-onlan-black/55">{item.route}</p>
-                            )}
-                            <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-onlan-black/75 md:text-base">
-                                {item.situation}
-                            </p>
-                            <Link
-                                to={`/cases/${service.slug}-${index + 1}`}
-                                className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-onlan-blue underline-offset-4 hover:underline md:text-base"
-                            >
-                                {t('Читати кейс', 'Read the case')}
-                                <span aria-hidden>→</span>
-                            </Link>
-                        </article>
+                            as="h3"
+                            entry={{ id: `${service.slug}-${index + 1}`, service, item }}
+                            readLabel={t('Читати кейс', 'Read the case')}
+                        />
                     ))}
                 </div>
 
                 <Link
                     to="/cases"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-onlan-black underline-offset-4 hover:underline md:text-base"
+                    className="btn btn-outline mt-8 inline-flex no-underline"
                 >
                     {t('Усі кейси', 'All case studies')}
                     <span aria-hidden>→</span>
