@@ -99,21 +99,27 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
 
                     <section className="mx-auto mt-6 max-w-5xl md:mt-10">
                         <h2 className="text-2xl font-bold leading-snug text-onlan-blue md:text-3xl">
-                            {t('Орієнтовні терміни доставки', 'Estimated delivery times')}
+                            {t('Способи доставки', 'Ways to deliver')}
                         </h2>
-                        <ul className="mt-6 grid list-none gap-4 p-0 md:grid-cols-3">
+                        <ul className={`mt-6 grid list-none gap-5 p-0 ${direction.terms.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
                             {direction.terms.map((term) => (
-                                <li key={term.mode} className="flex flex-col rounded-2xl bg-onlan-lavender/50 p-6">
-                                    <Link to={servicePath(term.serviceSlug)} className="text-sm font-bold uppercase tracking-[0.1em] text-onlan-blue no-underline hover:underline">
-                                        {term.mode}
-                                    </Link>
-                                    <p className="mt-3 text-2xl font-bold leading-tight text-onlan-black md:text-3xl">{term.time}</p>
-                                    <p className="mt-3 text-base leading-snug text-onlan-black/70">{term.note}</p>
+                                <li key={term.mode} className="group relative flex flex-col overflow-hidden rounded-2xl border border-onlan-black/10 bg-onlan-white p-7 transition-shadow hover:shadow-[0_16px_40px_rgba(25,30,70,0.12)]">
+                                    <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-onlan-lime" />
+                                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-onlan-blue/70">{term.time}</p>
+                                    <h3 className="mt-3 text-xl font-bold leading-snug text-onlan-black md:text-2xl">
+                                        <Link to={servicePath(term.serviceSlug)} className="no-underline after:absolute after:inset-0 hover:text-onlan-blue">
+                                            {term.mode}
+                                        </Link>
+                                    </h3>
+                                    <p className="mt-3 flex-1 text-base leading-snug text-onlan-black/65">{term.note}</p>
+                                    <span className="mt-5 text-sm font-semibold text-onlan-blue">
+                                        {t('Про послугу', 'About the service')} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                                    </span>
                                 </li>
                             ))}
                         </ul>
-                        <p className="mt-4 text-sm text-onlan-black/60">
-                            {TERMS_DISCLAIMER} {t('Вартість розраховуємо індивідуально.', 'We calculate the cost individually.')}
+                        <p className="mt-5 text-sm text-onlan-black/60">
+                            {TERMS_DISCLAIMER}
                         </p>
                     </section>
 

@@ -4,11 +4,11 @@ import { DIRECTIONS, type DirectionContent } from '@/content/directions';
  * English landing-page copy for `/en/directions/[slug]`. `slug`, `serviceSlug`
  * and `related` are shared with the Ukrainian source so links never diverge.
  *
- * As in the Ukrainian version, transit times are APPROXIMATE ranges, not
- * guarantees, and no prices are quoted.
+ * As in the Ukrainian version, no transit times or prices are quoted: they are
+ * confirmed for each shipment.
  */
 export const TERMS_DISCLAIMER_EN =
-    'Transit times are approximate: they depend on the route, season, line capacity and customs clearance. We give exact timings for each specific shipment.';
+    'Timing depends on the route, season, line capacity and customs clearance. We confirm it for each shipment, together with the cost estimate.';
 
 type DirectionText = Omit<DirectionContent, 'slug' | 'related'>;
 
@@ -20,7 +20,7 @@ const TEXT: Record<string, DirectionText> = {
         quick: [
             'Three ways to ship: sea (FCL and LCL), rail and air',
             'Main origin countries: China, Turkey, other Asian countries',
-            'Approximate transit: air — from 5 days, rail — from 20, sea — from 35',
+            'Timing depends on the mode — we confirm it for each shipment',
             'One manager handles the cargo from the sender’s warehouse to handover',
         ],
         seo: {
@@ -33,7 +33,7 @@ const TEXT: Record<string, DirectionText> = {
                 heading: 'What is the best way to ship cargo from China: sea, rail or air?',
                 paragraphs: [
                     'The best option depends on deadline, weight and value of the goods, so we choose it for each shipment. Sea suits large, non-urgent cargo, rail balances price and speed, and air is for urgent and expensive goods.',
-                    'If the route needs several modes of transport, we build a multimodal scheme with one contract and one manager along the whole way.',
+                    'If the route needs several modes of transport, we build a multimodal scheme with one manager along the whole way.',
                 ],
             },
             {
@@ -52,9 +52,9 @@ const TEXT: Record<string, DirectionText> = {
             },
         ],
         terms: [
-            { mode: 'Air', time: '5 to 10 days', note: 'Urgent and high-value shipments', serviceSlug: 'air' },
-            { mode: 'Rail', time: '20 to 35 days', note: 'Containers from China via European terminals', serviceSlug: 'rail' },
-            { mode: 'Sea (FCL / LCL)', time: '35 to 60 days', note: 'Large shipments; plus time for customs and the road leg', serviceSlug: 'sea-container' },
+            { mode: 'Air', time: 'Fastest', note: 'Urgent and high-value shipments', serviceSlug: 'air' },
+            { mode: 'Rail', time: 'Balance of cost and speed', note: 'Container and wagon freight from China', serviceSlug: 'rail' },
+            { mode: 'Sea (FCL / LCL)', time: 'For large shipments', note: 'Full (FCL) and groupage (LCL) containers', serviceSlug: 'sea-container' },
         ],
         documents: [
             'Invoice and packing list',
@@ -66,7 +66,7 @@ const TEXT: Record<string, DirectionText> = {
         faq: [
             {
                 question: 'How long does shipping from China to Ukraine take?',
-                answer: 'Approximately 5–10 days by air, 20–35 days by rail and 35–60 days by sea. The exact time depends on the route, season and customs clearance, so we give it for each specific shipment.',
+                answer: 'The time depends on the mode of transport, route, season and customs clearance, so we confirm it for each shipment. Leave a request and we will calculate it together with the cost.',
             },
             {
                 question: 'What is the difference between FCL and LCL for sea freight from Asia?',
@@ -97,7 +97,7 @@ const TEXT: Record<string, DirectionText> = {
         quick: [
             'Road freight: FTL (full truck) and LTL (groupage)',
             'Body types: curtain-sider, reefer, isothermal',
-            'Approximate transit: full truck — from 3 days, groupage — from 7',
+            'Timing is confirmed for each shipment',
             'GPS monitoring and regular status updates at key points',
         ],
         seo: {
@@ -124,14 +124,14 @@ const TEXT: Record<string, DirectionText> = {
                 heading: 'How do we track cargo on the road?',
                 paragraphs: [
                     'We use GPS monitoring and send statuses at key points along the route, so you see where the cargo is and when to expect it.',
-                    'The rate is fixed before loading, and one manager guides you along the route.',
+                    'One manager guides you along the route.',
                 ],
             },
         ],
         terms: [
-            { mode: 'Road freight FTL', time: '3 to 7 days', note: 'Full truck, one trip with no transshipment', serviceSlug: 'automotive' },
-            { mode: 'Groupage LTL', time: '7 to 14 days', note: 'Consolidation at the warehouse, then dispatch', serviceSlug: 'automotive' },
-            { mode: 'Air', time: '3 to 7 days', note: 'Urgent and high-value shipments', serviceSlug: 'air' },
+            { mode: 'Road freight FTL', time: 'One trip', note: 'Full truck, no transshipment', serviceSlug: 'automotive' },
+            { mode: 'Groupage LTL', time: 'Pay for your space', note: 'Groupage together with other shippers', serviceSlug: 'automotive' },
+            { mode: 'Air', time: 'Fastest', note: 'Urgent and high-value shipments', serviceSlug: 'air' },
         ],
         documents: [
             'CMR (international consignment note)',
@@ -142,7 +142,7 @@ const TEXT: Record<string, DirectionText> = {
         faq: [
             {
                 question: 'How long does road freight from Europe to Ukraine take?',
-                answer: 'Approximately 3 to 7 days for a full truck (FTL) and 7 to 14 days for groupage (LTL). The time depends on the origin country, loading and border crossing.',
+                answer: 'The time depends on the mode of transport, route, season and customs clearance, so we confirm it for each shipment. Leave a request and we will calculate it together with the cost.',
             },
             {
                 question: 'What are FTL and LTL in freight?',
@@ -173,7 +173,7 @@ const TEXT: Record<string, DirectionText> = {
         quick: [
             'Air for urgent and high-value cargo',
             'FCL and LCL sea containers for large shipments',
-            'Approximate transit: air — from 5 days, sea — from 40',
+            'Timing is confirmed for each shipment',
             'Customs clearance in Ukraine and door delivery',
         ],
         seo: {
@@ -185,7 +185,7 @@ const TEXT: Record<string, DirectionText> = {
             {
                 heading: 'How to ship cargo from the USA to Ukraine fast?',
                 paragraphs: [
-                    'The fastest way is air freight: it suits urgent and expensive goods, equipment and spare parts. Our team arranges a route with minimal handling time at hubs.',
+                    'The fastest way is air freight: it suits urgent and expensive goods, equipment and spare parts.',
                     'For large volumes where cost matters more than speed, we choose a sea route in containers.',
                 ],
             },
@@ -193,7 +193,7 @@ const TEXT: Record<string, DirectionText> = {
                 heading: 'When is it better to ship from the USA by sea?',
                 paragraphs: [
                     'Sea is a good choice for large, non-urgent shipments, bulky goods and equipment. The cargo travels in a full container (FCL) or as groupage (LCL), and we handle booking and documents.',
-                    'After arrival at a European port, road transport completes delivery to your warehouse.',
+                    'If needed, we arrange the last leg to your warehouse by road.',
                 ],
             },
             {
@@ -205,8 +205,8 @@ const TEXT: Record<string, DirectionText> = {
             },
         ],
         terms: [
-            { mode: 'Air', time: '5 to 10 days', note: 'Urgent and expensive cargo', serviceSlug: 'air' },
-            { mode: 'Sea (FCL / LCL)', time: '40 to 65 days', note: 'Large shipments; plus customs and the road leg', serviceSlug: 'sea-container' },
+            { mode: 'Air', time: 'Fastest', note: 'Urgent and expensive cargo', serviceSlug: 'air' },
+            { mode: 'Sea (FCL / LCL)', time: 'For large shipments', note: 'FCL and LCL containers', serviceSlug: 'sea-container' },
         ],
         documents: [
             'Commercial invoice and packing list',
@@ -217,7 +217,7 @@ const TEXT: Record<string, DirectionText> = {
         faq: [
             {
                 question: 'How long does shipping from the USA to Ukraine take?',
-                answer: 'Approximately 5 to 10 days by air and 40 to 65 days by sea. Exact times depend on the route, line capacity and customs clearance.',
+                answer: 'The time depends on the mode of transport, route, season and customs clearance, so we confirm it for each shipment. Leave a request and we will calculate it together with the cost.',
             },
             {
                 question: 'Can I send a small urgent shipment from the USA?',
@@ -280,8 +280,8 @@ const TEXT: Record<string, DirectionText> = {
             },
         ],
         terms: [
-            { mode: 'Full truck FTL', time: '1 to 3 days', note: 'Depends on distance and loading date', serviceSlug: 'automotive' },
-            { mode: 'Groupage LTL', time: '2 to 5 days', note: 'Depends on consolidation and route', serviceSlug: 'automotive' },
+            { mode: 'Full truck FTL', time: 'For large shipments', note: 'A full truck for one customer', serviceSlug: 'automotive' },
+            { mode: 'Groupage LTL', time: 'For smaller shipments', note: 'You pay only for your share of the truck', serviceSlug: 'automotive' },
         ],
         documents: [
             'Consignment note (TTN)',
@@ -291,7 +291,7 @@ const TEXT: Record<string, DirectionText> = {
         faq: [
             {
                 question: 'How long does freight within Ukraine take?',
-                answer: 'Approximately 1 to 3 days by full truck and 2 to 5 days as groupage. The exact time depends on distance and loading date.',
+                answer: 'The time depends on the mode of transport, route, season and customs clearance, so we confirm it for each shipment. Leave a request and we will calculate it together with the cost.',
             },
             {
                 question: 'Can I send groupage cargo within Ukraine?',
