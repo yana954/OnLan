@@ -37,7 +37,6 @@ export const ABOUT_US_HISTORY_SECTION_EN: Widen<typeof UkHistSection> = {
 
 export const ABOUT_US_HISTORY_MILESTONES_EN: HistoryMilestone[] = [
     { year: 2012, text: 'ONLAN Logistic founded.', bgOpacityPercent: 20 },
-    { year: 2015, text: 'Opened our own 2,000 m² warehouse.', bgOpacityPercent: 40 },
     { year: 2018, text: 'Launched multimodal shipping between Ukraine and Asia.', bgOpacityPercent: 60 },
     { year: 2021, text: 'Turnkey customs clearance for EU clients.', bgOpacityPercent: 80 },
     { year: 2023, text: '5,000 successful shipments and expansion into the Chinese and Asian markets.', bgOpacityPercent: 100 },
@@ -69,7 +68,7 @@ export const ABOUT_US_ADVANTAGES_EN: AboutUsAdvantageItem[] = [
     {
         title: 'Control and safety',
         description:
-            'We monitor every stage of delivery, vet our subcontractors and offer GPS tracking and insurance when needed.',
+            'We monitor every stage of delivery, work only with verified people and partners. A real person is responsible for every shipment and controls the process 24/7.',
     },
     {
         title: 'Transparent communication',
@@ -112,7 +111,7 @@ export const ABOUT_US_STORYTELL_SPLIT_EN: Widen<typeof UkSplit> = {
     heading: 'We build logistics in which the client never gets lost between routes, documents and people.',
     paragraphs: [
         'OnLan Logistic supports international shipments from Europe and Asia — from route to delivery.',
-        'Road, sea, air, containers, customs clearance and warehouse logistics.',
+        'Road, sea, air, containers and customs clearance.',
     ],
     services: [
         { id: 'truck', label: 'Road' },
@@ -120,7 +119,6 @@ export const ABOUT_US_STORYTELL_SPLIT_EN: Widen<typeof UkSplit> = {
         { id: 'plane', label: 'Air' },
         { id: 'box', label: 'Containers' },
         { id: 'customs', label: 'Customs' },
-        { id: 'warehouse', label: 'Warehousing' },
     ],
     features: [
         { number: '01', id: 'handshake', label: 'Partnership' },
@@ -154,7 +152,7 @@ export const ABOUT_US_NEW_PHOTO_ALT_EN: Record<string, string> = {
     plane: 'Cargo being loaded onto a plane',
     truck: 'Truck at the port',
     containers: 'Container loading',
-    warehouse: 'Warehouse logistics',
+    warehouse: 'Cargo logistics',
     office: 'ONLAN Logistic office',
     'truck-secondary': 'International road freight',
     'plane-secondary': 'Air cargo delivery',

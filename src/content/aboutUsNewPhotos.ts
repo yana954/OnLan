@@ -46,7 +46,7 @@ export const ABOUT_US_NEW_PHOTOS: AboutUsNewPhoto[] = [
     {
         id: 'warehouse',
         src: imgWarehouse,
-        alt: 'Складська логістика',
+        alt: 'Логістика та вантажі',
         top: '50%',
         left: '-4%',
         aboveText: true,

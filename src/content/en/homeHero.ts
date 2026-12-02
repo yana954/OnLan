@@ -11,7 +11,7 @@ export const HOME_HERO_EN: Widen<typeof UkHero> = {
     facts: [
         { key: 'since', value: 'since 2012', label: 'based in Lytyn' },
         { key: 'shipments', value: '5,000', label: 'successful shipments' },
-        { key: 'warehouse', value: '2,000 m²', label: 'own warehouse' },
+        { key: 'support', value: '24/7', label: 'manager in touch' },
     ],
     modes: [
         { key: 'road', slug: 'automotive', label: 'Road', alt: 'Truck on the highway' },

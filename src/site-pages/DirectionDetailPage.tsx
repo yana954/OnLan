@@ -208,20 +208,42 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 </div>
             </article>
 
-            <section className="w-full bg-onlan-lavender/60 py-12 text-onlan-black md:py-16">
-                <div className="container mx-auto flex flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center md:gap-10">
-                    <div className="max-w-2xl">
-                        <h2 className="text-balance text-2xl font-bold leading-tight text-onlan-blue md:text-4xl">
+            <section className="container mx-auto px-4 pb-12 md:px-8 md:pb-20 lg:px-10">
+                <div className="relative overflow-hidden rounded-3xl bg-onlan-blue px-6 py-10 text-onlan-white md:px-14 md:py-16">
+                    <svg
+                        aria-hidden
+                        viewBox="0 0 400 400"
+                        className="pointer-events-none absolute -right-24 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 text-onlan-white/25 md:-right-10 md:h-[34rem] md:w-[34rem]"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                    >
+                        <circle cx="200" cy="200" r="190" />
+                        <ellipse cx="200" cy="200" rx="190" ry="70" />
+                        <ellipse cx="200" cy="200" rx="190" ry="130" />
+                        <ellipse cx="200" cy="200" rx="70" ry="190" />
+                        <ellipse cx="200" cy="200" rx="130" ry="190" />
+                        <line x1="10" y1="200" x2="390" y2="200" />
+                        <line x1="200" y1="10" x2="200" y2="390" />
+                        <path d="M70 250 Q140 120 250 150 T330 110" className="text-onlan-lime" stroke="#d5e82d" strokeWidth="2.5" strokeDasharray="6 8" />
+                        <circle cx="70" cy="250" r="6" fill="#d5e82d" stroke="none" />
+                        <circle cx="330" cy="110" r="6" fill="#d5e82d" stroke="none" />
+                    </svg>
+                    <div className="relative z-10 max-w-xl">
+                        <h2 className="text-balance text-2xl font-bold leading-tight md:text-4xl">
                             {t('Розрахуємо доставку для вашого вантажу', 'We will calculate delivery for your cargo')}
                         </h2>
-                        <p className="mt-3 text-base text-onlan-black/70 md:text-lg">
-                            {t('Напишіть маршрут і параметри вантажу — менеджер відповість із розрахунком.', 'Send the route and cargo details and a manager will reply with a quote.')}
+                        <p className="mt-4 text-base text-onlan-white/80 md:text-lg">
+                            {t(
+                                'Напишіть маршрут і параметри вантажу — менеджер відповість із розрахунком. За вантаж відповідає жива людина, на зв’язку цілодобово.',
+                                'Send the route and cargo details and a manager will reply with a quote. A real person is responsible for your cargo and in touch 24/7.',
+                            )}
                         </p>
+                        <Link to="/contacts#contact-form" className="btn btn-lime btn-lg mt-8 no-underline max-sm:w-full sm:btn-xl">
+                            {t('Звʼязатися з нами', 'Contact us')}
+                            <span aria-hidden>→</span>
+                        </Link>
                     </div>
-                    <Link to="/contacts#contact-form" className="btn btn-lime btn-lg no-underline max-sm:w-full sm:btn-xl">
-                        {t('Звʼязатися з нами', 'Contact us')}
-                        <span aria-hidden>→</span>
-                    </Link>
                 </div>
             </section>
         </>

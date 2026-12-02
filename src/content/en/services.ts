@@ -14,11 +14,11 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Road freight',
         description:
             'FTL and LTL shipping on international routes. We match the vehicle to your cargo type, plan the route and monitor delivery all the way.',
-        lead: 'Fast road freight between Ukraine and Europe with full control at every stage: FTL and LTL, curtain-siders, reefers and isothermal trucks. GPS tracking, a clear schedule and a personal route manager.',
+        lead: 'Fast road freight between Ukraine and Europe with full control at every stage: FTL and LTL, curtain-siders, reefers and isothermal trucks. A clear schedule and a personal route manager who is in touch around the clock.',
         highlights: [
             'FTL and LTL shipments with firmly agreed delivery times',
             'Vetted European and Ukrainian carriers selected for every route',
-            'Real-time GPS tracking',
+            'A manager always in touch — a real person is responsible for the cargo',
             'CMR insurance',
         ],
         benefitsHeading: 'Why choose ONLAN for road freight',
@@ -121,14 +121,14 @@ const TEXT: Record<string, ServiceText> = {
                     'Curtain-sider, reefer, isothermal, ADR — we choose according to temperature requirements, dimensions and delivery SLA.',
             },
             {
-                question: 'Can I track my cargo during the trip?',
-                answer: 'Yes, we provide GPS monitoring and regular status updates at key points along the route.',
+                question: 'How do I find out where my cargo is during the trip?',
+                answer: 'A manager is responsible for your cargo, controls the process and is in touch around the clock: you can ask for a status at any time.',
             },
         ],
         seo: {
             title: 'Road Freight Ukraine — Europe: FTL and LTL | OnLan Logistic',
             description:
-                "Road freight between Ukraine and the EU: FTL and LTL, curtain-sider, reefer, isothermal. GPS tracking, a fixed rate and a personal route manager.",
+                "Road freight between Ukraine and the EU: FTL and LTL, curtain-sider, reefer, isothermal. a manager in touch 24/7, a fixed rate and a personal route manager.",
         },
     },
     'sea-container': {
@@ -204,7 +204,7 @@ const TEXT: Record<string, ServiceText> = {
                 number: '02',
                 title: 'Loading at origin',
                 description:
-                    'We coordinate container delivery or the consolidation warehouse and oversee stuffing and photo documentation.',
+                    'We coordinate container delivery and oversee stuffing and photo documentation.',
             },
             {
                 number: '03',
@@ -786,7 +786,7 @@ const TEXT: Record<string, ServiceText> = {
             },
             {
                 title: 'We coordinate the whole delivery',
-                description: 'We align carriers and warehouses. You get information on the whole route from a single ONLAN manager.',
+                description: 'We align carriers and partners. You get information on the whole route from a single ONLAN manager.',
             },
         ],
         process: [

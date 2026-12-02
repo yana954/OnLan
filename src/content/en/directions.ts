@@ -21,7 +21,7 @@ const TEXT: Record<string, DirectionText> = {
             'Three ways to ship: sea (FCL and LCL), rail and air',
             'Main origin countries: China, Turkey, other Asian countries',
             'Timing depends on the mode — we confirm it for each shipment',
-            'One manager handles the cargo from the sender’s warehouse to handover',
+            'A manager is responsible for the cargo: always in touch, from sender to handover',
         ],
         seo: {
             title: 'Shipping from China to Ukraine: Sea, Rail, Air | OnLan',
@@ -29,6 +29,13 @@ const TEXT: Record<string, DirectionText> = {
                 'Freight from China and Asia to Ukraine: sea FCL/LCL, rail, air. Turnkey customs clearance and one manager along the route. Quote on request.',
         },
         sections: [
+            {
+                heading: 'What affects the cost and transit time from China?',
+                paragraphs: [
+                    'Cost and transit time depend on the mode of transport, the route, the port or border crossing, the type of cargo, its weight and volume, and customs clearance.',
+                    'Sea is cheaper but slower; rail and air are faster. We give exact terms after calculating your shipment, with a list of what the price includes.',
+                ],
+            },
             {
                 heading: 'What is the best way to ship cargo from China: sea, rail or air?',
                 paragraphs: [
@@ -40,7 +47,7 @@ const TEXT: Record<string, DirectionText> = {
                 heading: 'Which goods from Asia do we ship most often?',
                 paragraphs: [
                     'From China and Turkey we most often bring furniture, electronics and home appliances, textiles and clothing, marketplace goods, equipment and components.',
-                    'Large shipments go in full containers (FCL), smaller ones as groupage (LCL) consolidated at the origin warehouse.',
+                    'Large shipments go in full containers (FCL), smaller ones as groupage (LCL).',
                 ],
             },
             {
@@ -82,7 +89,7 @@ const TEXT: Record<string, DirectionText> = {
             },
             {
                 question: 'Do you ship marketplace goods from China?',
-                answer: 'Yes, it is one of our frequent routes. We help consolidate cargo from several suppliers and deliver it to a warehouse in Ukraine or the EU.',
+                answer: 'Yes, it is one of our frequent routes. We help combine cargo from several suppliers and deliver it to your warehouse in Ukraine.',
             },
             {
                 question: 'How can I find out the cost of delivery from China?',
@@ -93,19 +100,26 @@ const TEXT: Record<string, DirectionText> = {
     europe: {
         label: 'Europe',
         title: 'Freight from Europe to Ukraine',
-        lead: 'We deliver groupage and full loads from EU warehouses by road and, if needed, by rail or air. We take customs clearance on ourselves.',
+        lead: 'We deliver groupage and full loads from suppliers in EU countries by road and, if needed, by rail or air. We take customs clearance on ourselves.',
         quick: [
             'Road freight: FTL (full truck) and LTL (groupage)',
             'Body types: curtain-sider, reefer, isothermal',
             'Timing is confirmed for each shipment',
-            'GPS monitoring and regular status updates at key points',
+            'A manager always in touch — a real person is responsible for the cargo',
         ],
         seo: {
             title: 'Shipping from Europe to Ukraine: FTL and LTL, Groupage | OnLan',
             description:
-                'Freight from EU countries to Ukraine: FTL and LTL, curtain-sider, reefer, isothermal, pallets. GPS monitoring, turnkey customs clearance. Quote on request.',
+                'Freight from EU countries to Ukraine: FTL and LTL, curtain-sider, reefer, isothermal, pallets. a manager in touch 24/7, turnkey customs clearance. Quote on request.',
         },
         sections: [
+            {
+                heading: 'What affects the cost and transit time from Europe?',
+                paragraphs: [
+                    'Cost and transit time depend on whether the cargo travels as a full truck (FTL) or groupage (LTL), the country and city of loading, weight, volume, cargo type and customs clearance at the border.',
+                    'Groupage suits smaller shipments; a full truck makes sense when you have enough cargo for a vehicle. We calculate for your shipment.',
+                ],
+            },
             {
                 heading: 'How to ship from Europe: full truck or groupage?',
                 paragraphs: [
@@ -116,15 +130,15 @@ const TEXT: Record<string, DirectionText> = {
             {
                 heading: 'Where in the EU do we collect cargo?',
                 paragraphs: [
-                    'We work with warehouses across the EU: furniture and home goods come from Italy, Poland and Germany, equipment and spare parts from the Netherlands and Belgium, building materials from Poland, Czechia and Germany.',
-                    'Palletised cargo and goods for retail chains are consolidated and sent on regular groupage trips.',
+                    'We collect cargo from suppliers across the EU: furniture and home goods come from Italy, Poland and Germany, equipment and spare parts from the Netherlands and Belgium, building materials from Poland, Czechia and Germany.',
+                    'Palletised cargo and goods for retail chains are sent on groupage trips.',
                 ],
             },
             {
-                heading: 'How do we track cargo on the road?',
+                heading: 'Who is responsible for the cargo on the road?',
                 paragraphs: [
-                    'We use GPS monitoring and send statuses at key points along the route, so you see where the cargo is and when to expect it.',
-                    'One manager guides you along the route.',
+                    'A real person is responsible for every shipment: a manager who controls the process and is in touch around the clock. You can always find out where the cargo is and when to expect it.',
+                    'We work with a verified base of carriers and partners: only people we trust.',
                 ],
             },
         ],
@@ -154,7 +168,7 @@ const TEXT: Record<string, DirectionText> = {
             },
             {
                 question: 'Is cargo tracked during transport from the EU?',
-                answer: 'Yes, we provide GPS monitoring and regular statuses at key points along the route, so you always know where the cargo is.',
+                answer: 'Yes. A manager is responsible for your cargo, controls the process and is in touch around the clock, so you can always find out where it is.',
             },
             {
                 question: 'Do you handle customs clearance for cargo from the EU?',
@@ -162,7 +176,7 @@ const TEXT: Record<string, DirectionText> = {
             },
             {
                 question: 'Can you collect cargo from several suppliers in different EU countries?',
-                answer: 'Yes, we gather cargo from several senders at a consolidation warehouse and deliver it on a single groupage trip.',
+                answer: 'Yes, we gather cargo from several senders and deliver it on a single groupage trip.',
             },
         ],
     },
@@ -183,6 +197,13 @@ const TEXT: Record<string, DirectionText> = {
         },
         sections: [
             {
+                heading: 'What affects the cost and transit time from the USA?',
+                paragraphs: [
+                    'Cost and transit time depend on air or sea delivery, the state and port of departure, weight and volume, cargo type and customs clearance in Ukraine.',
+                    'Air suits urgent and high-value cargo, sea suits large shipments and equipment. We give exact terms after calculation.',
+                ],
+            },
+            {
                 heading: 'How to ship cargo from the USA to Ukraine fast?',
                 paragraphs: [
                     'The fastest way is air freight: it suits urgent and expensive goods, equipment and spare parts.',
@@ -200,7 +221,7 @@ const TEXT: Record<string, DirectionText> = {
                 heading: 'Who handles customs clearance for cargo from the USA?',
                 paragraphs: [
                     'We handle customs clearance in Ukraine: we prepare the documents, determine the goods code and agree the procedure with customs.',
-                    'You get a status at every stage and a single point of contact.',
+                    'You get a status at every stage and a single point of contact. We work only with verified partners.',
                 ],
             },
         ],
@@ -238,80 +259,6 @@ const TEXT: Record<string, DirectionText> = {
             {
                 question: 'How can I find out the cost of delivery from the USA?',
                 answer: 'We calculate the cost individually by weight, volume, mode of transport and route. Leave a request and we will prepare a quote.',
-            },
-        ],
-    },
-    ukraine: {
-        label: 'Ukraine',
-        title: 'Freight within Ukraine',
-        lead: 'We deliver cargo across Ukraine door to door by road and, if needed, store it in our own 2,000 m² warehouse.',
-        quick: [
-            'Road freight in Ukraine: full truck (FTL) and groupage (LTL)',
-            'Own 2,000 m² warehouse',
-            'Operating since 2012, head office in Lytyn',
-            'GPS monitoring and agreed unloading times',
-        ],
-        seo: {
-            title: 'Freight within Ukraine: FTL, LTL, Warehousing | OnLan',
-            description:
-                'Freight within Ukraine door to door: FTL and LTL, GPS monitoring, a 2,000 m² warehouse, customs support. Quote on request.',
-        },
-        sections: [
-            {
-                heading: 'What cargo do we ship within Ukraine?',
-                paragraphs: [
-                    'We carry palletised and groupage cargo, goods for retail chains, building materials, equipment and temperature-controlled goods in reefers.',
-                    'For large shipments we offer a full truck (FTL), for smaller ones — groupage trips (LTL).',
-                ],
-            },
-            {
-                heading: 'Do you have your own warehouse?',
-                paragraphs: [
-                    'Yes, we have our own 2,000 m² warehouse. It has operated since 2015 and helps consolidate and temporarily store cargo before dispatch.',
-                    'The warehouse is convenient when cargo arrives from abroad and has to be distributed to addresses across Ukraine.',
-                ],
-            },
-            {
-                heading: 'How do we control delivery within Ukraine?',
-                paragraphs: [
-                    'We agree unloading times in advance, use GPS monitoring and report statuses at key points along the route.',
-                    'One manager is in touch and knows everything about your cargo.',
-                ],
-            },
-        ],
-        terms: [
-            { mode: 'Full truck FTL', time: 'For large shipments', note: 'A full truck for one customer', serviceSlug: 'automotive' },
-            { mode: 'Groupage LTL', time: 'For smaller shipments', note: 'You pay only for your share of the truck', serviceSlug: 'automotive' },
-        ],
-        documents: [
-            'Consignment note (TTN)',
-            'Documents for cargo requiring special conditions',
-            'Power of attorney for receipt (if required)',
-        ],
-        faq: [
-            {
-                question: 'How long does freight within Ukraine take?',
-                answer: 'The time depends on the mode of transport, route, season and customs clearance, so we confirm it for each shipment. Leave a request and we will calculate it together with the cost.',
-            },
-            {
-                question: 'Can I send groupage cargo within Ukraine?',
-                answer: 'Yes, we carry groupage cargo (LTL) on regular trips: you pay only for your part of the truck body.',
-            },
-            {
-                question: 'Do you have a warehouse for storing cargo?',
-                answer: 'Yes, we have our own 2,000 m² warehouse. Cargo can be stored temporarily and sent to your addresses.',
-            },
-            {
-                question: 'Do you ship temperature-controlled goods within Ukraine?',
-                answer: 'Yes, we use reefers and isothermal bodies. We agree the temperature regime in advance.',
-            },
-            {
-                question: 'Can I track the cargo on the road?',
-                answer: 'Yes, we provide GPS monitoring and regular statuses at key points along the route.',
-            },
-            {
-                question: 'How do I order freight within Ukraine?',
-                answer: 'Leave a request on the website or call us. We will clarify the details and prepare a quote.',
             },
         ],
     },

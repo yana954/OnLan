@@ -10,7 +10,7 @@ export const HOME_HERO = {
     facts: [
         { key: 'since', value: 'з 2012', label: 'року, Літин' },
         { key: 'shipments', value: '5 000', label: 'успішних відправлень' },
-        { key: 'warehouse', value: '2 000 м²', label: 'власний склад' },
+        { key: 'support', value: '24/7', label: 'менеджер на зв’язку' },
     ],
     /** Види перевезень у візуальному блоці; `slug` збігається зі сторінкою послуги. */
     modes: [

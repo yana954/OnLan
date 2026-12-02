@@ -18,7 +18,7 @@ export const ABOUT_US_STORYTELL_SPLIT = {
     heading: 'Ми будуємо логістику, у якій клієнт не губиться між маршрутами, документами та людьми.',
     paragraphs: [
         'OnLan Logistic супроводжує міжнародні перевезення з Європи та Азії — від маршруту до доставки.',
-        'Авто, море, авіа, контейнери, митне оформлення та складська логістика.',
+        'Авто, море, авіа, контейнери, митне оформлення.',
     ],
     services: [
         { id: 'truck', label: 'Авто' },
@@ -26,7 +26,6 @@ export const ABOUT_US_STORYTELL_SPLIT = {
         { id: 'plane', label: 'Авіа' },
         { id: 'box', label: 'Контейнери' },
         { id: 'customs', label: 'Митниця' },
-        { id: 'warehouse', label: 'Складська логістика' },
     ],
     features: [
         { number: '01', id: 'handshake', label: 'Партнерство' },

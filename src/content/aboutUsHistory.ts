@@ -19,11 +19,6 @@ export const ABOUT_US_HISTORY_MILESTONES: HistoryMilestone[] = [
         bgOpacityPercent: 20,
     },
     {
-        year: 2015,
-        text: 'Відкриття власного складу 2 000 м²',
-        bgOpacityPercent: 40,
-    },
-    {
         year: 2018,
         text: 'Запуск мультимодальних перевезень Україна–Азія.',
         bgOpacityPercent: 60,

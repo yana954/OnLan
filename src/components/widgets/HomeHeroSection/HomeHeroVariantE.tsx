@@ -8,14 +8,12 @@ import { useLang, useT } from '@/components/app/LangProvider';
 import imgContainers from '@images/aboutUsNew/containers.webp';
 import imgPlane from '@images/aboutUsNew/plane.webp';
 import imgTruck from '@images/aboutUsNew/truck.webp';
-import imgWarehouse from '@images/aboutUsNew/warehouse.webp';
 
 /** Напрямки. Тексти — з розділів «Послуги» та «Вантажі»; США — підтвердити з клієнтом. */
 const DIRECTIONS = [
     { key: 'asia', slug: 'china', image: imgContainers },
     { key: 'usa', slug: 'usa', image: imgPlane },
     { key: 'europe', slug: 'europe', image: imgTruck },
-    { key: 'ukraine', slug: 'ukraine', image: imgWarehouse },
 ] as const;
 
 type DirectionKey = (typeof DIRECTIONS)[number]['key'];
@@ -39,14 +37,8 @@ const COPY: Record<'uk' | 'en', Record<DirectionKey, DirectionCopy>> = {
         europe: {
             label: 'Європа',
             route: 'ЄС → Україна',
-            text: 'Повні (FTL) і збірні (LTL) вантажі, палети, рефрижератори — зі складів по всьому ЄС.',
+            text: 'Повні (FTL) і збірні (LTL) вантажі, палети, рефрижератори — від постачальників по всьому ЄС.',
             alt: 'Вантажівка на трасі',
-        },
-        ukraine: {
-            label: 'Україна',
-            route: 'По всій Україні',
-            text: 'Доставка від дверей до дверей і власний склад 2 000 м².',
-            alt: 'Склад OnLan',
         },
     },
     en: {
@@ -65,14 +57,8 @@ const COPY: Record<'uk' | 'en', Record<DirectionKey, DirectionCopy>> = {
         europe: {
             label: 'Europe',
             route: 'EU → Ukraine',
-            text: 'Full (FTL) and groupage (LTL) loads, pallets, reefers — from warehouses across the EU.',
+            text: 'Full (FTL) and groupage (LTL) loads, pallets, reefers — from suppliers across the EU.',
             alt: 'Truck on the highway',
-        },
-        ukraine: {
-            label: 'Ukraine',
-            route: 'Across Ukraine',
-            text: 'Door-to-door delivery and our own 2,000 m² warehouse.',
-            alt: 'OnLan warehouse',
         },
     },
 };
