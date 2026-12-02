@@ -38,7 +38,7 @@ function RelatedLinks({ service }: { service: ServiceContent }) {
                         <li key={item.slug}>
                             <Link
                                 to={`/directions/${item.slug}`}
-                                className="inline-flex rounded-full bg-onlan-lime px-4 py-2 text-sm font-semibold text-onlan-black transition-opacity hover:opacity-80 md:text-base"
+                                className="inline-flex rounded-full border border-onlan-blue/25 px-4 py-2 text-sm font-semibold text-onlan-blue transition-colors hover:bg-onlan-blue hover:text-onlan-white md:text-base"
                             >
                                 {item.title}
                             </Link>

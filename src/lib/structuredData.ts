@@ -91,7 +91,7 @@ export function createWebsiteNode(lang: Lang = 'uk'): JsonLdNode {
     };
 }
 
-type WebPageType = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+type WebPageType = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Blog';
 
 export function createWebPageNode(
     config: PageSeo,
@@ -218,6 +218,25 @@ export function createServiceListNode(
             name: service.title,
             url: absoluteUrl(localePath(lang, `/services/${service.slug}`)),
         })),
+    };
+}
+
+export function createArticleNode(
+    post: { title: string; description: string; date: string; path: string },
+    lang: Lang = 'uk',
+): JsonLdNode {
+    return {
+        '@type': 'Article',
+        '@id': nodeId(post.path, 'article', lang),
+        headline: post.title,
+        description: post.description,
+        inLanguage: OG_LOCALE_TAG[lang],
+        datePublished: post.date,
+        dateModified: post.date,
+        mainEntityOfPage: { '@id': nodeId(post.path, 'webpage', lang) },
+        image: absoluteUrl(OG_IMAGE.path),
+        author: organizationRef,
+        publisher: organizationRef,
     };
 }
 

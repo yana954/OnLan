@@ -44,19 +44,16 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                         </Link>
                     </div>
 
-                    <div className="mt-10 max-w-3xl rounded-2xl border border-onlan-lime bg-onlan-white/10 p-5 md:p-6">
-                        <p className="text-sm font-bold uppercase tracking-[0.12em] text-onlan-lime">{t('Коротко', 'At a glance')}</p>
-                        <ul className="mt-3 grid list-none gap-2 p-0 text-base md:text-lg">
-                            {direction.quick.map((fact) => (
-                                <li key={fact} className="flex gap-2">
-                                    <span className="text-onlan-lime" aria-hidden>
-                                        ✓
-                                    </span>
-                                    {fact}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                    <ul className="mt-8 flex max-w-3xl list-none flex-wrap gap-2 p-0 md:mt-10">
+                        {direction.quick.slice(0, 3).map((fact) => (
+                            <li
+                                key={fact}
+                                className="inline-flex rounded-full border border-onlan-white/25 bg-onlan-white/10 px-4 py-2 text-sm font-medium leading-snug md:text-base"
+                            >
+                                {fact}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 
@@ -154,7 +151,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                                     <li key={item.slug}>
                                         <Link
                                             to={directionPath(item.slug)}
-                                            className="inline-block rounded-full bg-onlan-lime px-4 py-2 text-sm font-semibold text-onlan-black no-underline"
+                                            className="inline-block rounded-full border border-onlan-blue/25 px-4 py-2 text-sm font-semibold text-onlan-blue no-underline hover:bg-onlan-lavender"
                                         >
                                             {item.title}
                                         </Link>

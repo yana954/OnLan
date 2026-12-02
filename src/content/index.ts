@@ -16,6 +16,7 @@ import {
     CONTACTS_PRIMARY,
     CONTACTS_QUOTE_FORM,
 } from '@/content/contacts';
+import { BLOG_POSTS } from '@/content/blog';
 import { DIRECTIONS, TERMS_DISCLAIMER } from '@/content/directions';
 import {
     ABOUT_US_ADVANTAGES_EN,
@@ -39,6 +40,7 @@ import {
     CONTACTS_PRIMARY_EN,
     CONTACTS_QUOTE_FORM_EN,
 } from '@/content/en/contacts';
+import { BLOG_POSTS_EN } from '@/content/en/blog';
 import { DIRECTIONS_EN, TERMS_DISCLAIMER_EN } from '@/content/en/directions';
 import { HOME_HERO_EN } from '@/content/en/homeHero';
 import { SERVICE_CARGO_SECTIONS_EN } from '@/content/en/serviceCargoCards';
@@ -51,6 +53,7 @@ import type { HistoryMilestone } from '@/content/aboutUsHistory';
 import type { AboutUsNewPhoto } from '@/content/aboutUsNewPhotos';
 import type { AboutUsTeamMember } from '@/content/aboutUsTeam';
 import type { AboutUsValueItem } from '@/content/aboutUsValues';
+import type { BlogPost } from '@/content/blog';
 import type { DirectionContent } from '@/content/directions';
 import type { ServiceCargoSection } from '@/content/serviceCargoCards';
 import type { ServiceContent } from '@/types/Service.interface';
@@ -60,6 +63,7 @@ import type { Widen } from '@/types/Widen';
 const UK = {
     homeHero: HOME_HERO,
     services: SERVICES,
+    blog: BLOG_POSTS,
     directions: DIRECTIONS,
     termsDisclaimer: TERMS_DISCLAIMER,
     cargoSections: SERVICE_CARGO_SECTIONS,
@@ -87,6 +91,7 @@ const UK = {
 export type SiteContent = Omit<
     Widen<typeof UK>,
     | 'services'
+    | 'blog'
     | 'directions'
     | 'cargoSections'
     | 'aboutValues'
@@ -96,6 +101,7 @@ export type SiteContent = Omit<
     | 'aboutPhotos'
 > & {
     services: ServiceContent[];
+    blog: BlogPost[];
     directions: DirectionContent[];
     cargoSections: Record<string, ServiceCargoSection>;
     aboutValues: AboutUsValueItem[];
@@ -108,6 +114,7 @@ export type SiteContent = Omit<
 const EN: SiteContent = {
     homeHero: HOME_HERO_EN,
     services: SERVICES_EN,
+    blog: BLOG_POSTS_EN,
     directions: DIRECTIONS_EN,
     termsDisclaimer: TERMS_DISCLAIMER_EN,
     cargoSections: SERVICE_CARGO_SECTIONS_EN,

@@ -159,7 +159,7 @@ export const ServiceCargoCards = ({ service }: ServiceCargoCardsProps) => {
 
     return (
         <section
-            className="relative w-full bg-onlan-white py-12 md:py-16 lg:py-20"
+            className="relative w-full bg-onlan-white pb-4 pt-12 md:pb-6 md:pt-16 lg:pb-8 lg:pt-20"
             aria-labelledby={headingId}
         >
             <div className="container mx-auto px-4">

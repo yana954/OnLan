@@ -1,6 +1,7 @@
 'use client';
 
 import { Elements } from '@/components/elements';
+import { Link } from '@/lib/router';
 import type { ServiceContent } from '@/types/Service.interface';
 import { useT } from '@/components/app/LangProvider';
 
@@ -18,7 +19,7 @@ export const ServiceCases = ({ service }: ServiceCasesProps) => {
 
     return (
         <section
-            className="relative w-full bg-onlan-white py-12 md:py-16 lg:py-20"
+            className="relative w-full bg-onlan-white pb-12 pt-6 md:pb-16 md:pt-8 lg:pb-20 lg:pt-10"
             aria-labelledby={headingId}
         >
             <div className="container mx-auto px-4">
@@ -33,60 +34,44 @@ export const ServiceCases = ({ service }: ServiceCasesProps) => {
 
                 <Elements.Title
                     id={headingId}
-                    title={t('Реальні приклади доставок', 'Real delivery examples')}
+                    title={t('Приклади з практики', 'Examples from practice')}
                     type="h2"
                     className="mt-4 max-w-3xl text-balance text-onlan-black md:mt-6"
                 />
 
-                {(
-                    <div className="mt-8 grid grid-cols-1 gap-5 lg:mt-10 lg:grid-cols-2 lg:gap-6">
-                        {cases.map((item, index) => (
-                            <article
-                                key={item.title}
-                                className="flex flex-col rounded-2xl border border-onlan-black/10 bg-onlan-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] md:p-8"
+                <div className="mt-8 grid grid-cols-1 gap-4 lg:mt-10 lg:grid-cols-2 lg:gap-5">
+                    {cases.map((item, index) => (
+                        <article
+                            key={item.title}
+                            className="flex flex-col rounded-2xl border border-onlan-black/10 bg-onlan-white p-5 md:p-6"
+                        >
+                            <h3 className="text-balance text-lg font-semibold leading-snug text-onlan-black md:text-xl">
+                                {item.title}
+                            </h3>
+                            {item.route && (
+                                <p className="mt-2 text-sm font-medium leading-snug text-onlan-black/55">{item.route}</p>
+                            )}
+                            <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-onlan-black/75 md:text-base">
+                                {item.situation}
+                            </p>
+                            <Link
+                                to={`/cases#${service.slug}-${index + 1}`}
+                                className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-semibold text-onlan-blue underline-offset-4 hover:underline md:text-base"
                             >
-                                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-onlan-blue">
-                                    {t('Кейс', 'Case')} {index + 1}
-                                </p>
-                                <h3 className="mt-3 text-balance text-xl font-semibold leading-snug text-onlan-black md:text-2xl">
-                                    {item.title}
-                                </h3>
-                                {item.route && (
-                                    <p className="mt-2 text-sm font-medium leading-snug text-onlan-black/60 md:text-base">
-                                        {item.route}
-                                    </p>
-                                )}
-                                <dl className="mt-5 space-y-4 text-sm leading-relaxed text-onlan-black/85 md:text-base">
-                                    <div>
-                                        {(item.situationLabel ?? t('Ситуація', 'Situation')) && (
-                                            <dt className="font-semibold text-onlan-blue">
-                                                {item.situationLabel ?? t('Ситуація', 'Situation')}
-                                            </dt>
-                                        )}
-                                        <dd className="mt-1">{item.situation}</dd>
-                                    </div>
-                                    <div>
-                                        <dt className="font-semibold text-onlan-blue">
-                                            {item.solutionLabel ?? t('Рішення', 'Solution')}
-                                        </dt>
-                                        <dd className="mt-1">{item.solution}</dd>
-                                    </div>
-                                    {item.result && (
-                                        <div>
-                                            <dt className="font-semibold text-onlan-blue">{t('Результат', 'Result')}</dt>
-                                            <dd className="mt-1">{item.result}</dd>
-                                        </div>
-                                    )}
-                                </dl>
-                                {item.takeaway && (
-                                    <p className="mt-6 rounded-xl bg-onlan-lime px-4 py-3 text-base font-semibold leading-snug text-onlan-black">
-                                        {item.takeaway}
-                                    </p>
-                                )}
-                            </article>
-                        ))}
-                    </div>
-                )}
+                                {t('Читати кейс', 'Read the case')}
+                                <span aria-hidden>→</span>
+                            </Link>
+                        </article>
+                    ))}
+                </div>
+
+                <Link
+                    to="/cases"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-onlan-black underline-offset-4 hover:underline md:text-base"
+                >
+                    {t('Усі кейси', 'All case studies')}
+                    <span aria-hidden>→</span>
+                </Link>
             </div>
         </section>
     );

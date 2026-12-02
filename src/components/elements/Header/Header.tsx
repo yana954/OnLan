@@ -455,6 +455,18 @@ export function Header() {
                             {t('Про Нас', 'About us')}
                         </Link>
                         <ServicesDropdown />
+                        <Link
+                            to="/cases"
+                            className="whitespace-nowrap px-1 py-2 text-onlan-blue transition-all rounded-lg hover:text-onlan-black lg:px-2"
+                        >
+                            {t('Кейси', 'Cases')}
+                        </Link>
+                        <Link
+                            to="/blog"
+                            className="whitespace-nowrap px-1 py-2 text-onlan-blue transition-all rounded-lg hover:text-onlan-black lg:px-2"
+                        >
+                            {t('Блог', 'Blog')}
+                        </Link>
                             <Link
                                 to="/contacts"
                                 className="whitespace-nowrap px-1 py-2 text-onlan-blue transition-all rounded-lg hover:text-onlan-black lg:px-2"
@@ -503,6 +515,22 @@ export function Header() {
                             </Link>
 
                             <MobileServicesGroup onClose={closeMenu} />
+
+                            <Link
+                                to="/cases"
+                                className="px-3 py-2 rounded-lg uppercase transition-all hover:bg-onlan-white hover:text-onlan-blue text-center"
+                                onClick={closeMenu}
+                            >
+                                {t('Кейси', 'Cases')}
+                            </Link>
+
+                            <Link
+                                to="/blog"
+                                className="px-3 py-2 rounded-lg uppercase transition-all hover:bg-onlan-white hover:text-onlan-blue text-center"
+                                onClick={closeMenu}
+                            >
+                                {t('Блог', 'Blog')}
+                            </Link>
 
                             <Link
                                 to="/contacts"

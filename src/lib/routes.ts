@@ -1,4 +1,6 @@
+import { BLOG_POSTS, type BlogPost } from '@/content/blog';
 import { DIRECTIONS, type DirectionContent } from '@/content/directions';
+import { BLOG_POSTS_EN } from '@/content/en/blog';
 import { DIRECTIONS_EN } from '@/content/en/directions';
 import { SERVICES_EN } from '@/content/en/services';
 import { SERVICES, getServiceBySlug } from '@/content/services';
@@ -20,7 +22,7 @@ import { SITE_NAME } from '@/lib/site';
  * date rather than `new Date()` — otherwise every rebuild would claim that all
  * pages changed.
  */
-const CONTENT_LAST_MODIFIED = '2026-11-19';
+const CONTENT_LAST_MODIFIED = '2026-12-02';
 
 export type BreadcrumbItem = {
     name: string;
@@ -80,6 +82,22 @@ export const CONTACTS_SEO: PageSeo = {
     path: '/contacts',
 };
 
+export const CASES_SEO: PageSeo = {
+    name: 'Кейси',
+    title: `Кейси: приклади доставок і рішень | ${SITE_NAME}`,
+    description:
+        'Приклади роботи ONLAN Logistic: як ми змінюємо маршрути, оформлюємо документи й доставляємо вантажі, коли щось іде не за планом.',
+    path: '/cases',
+};
+
+export const BLOG_SEO: PageSeo = {
+    name: 'Блог',
+    title: `Блог про логістику: поради та пояснення | ${SITE_NAME}`,
+    description:
+        'Блог ONLAN Logistic: прості пояснення про морські, авіа та залізничні перевезення, митне оформлення, Інкотермс і підготовку вантажу до відправлення.',
+    path: '/blog',
+};
+
 export const NOT_FOUND_SEO: PageSeo = {
     name: 'Сторінку не знайдено',
     title: `Сторінку не знайдено (404) | ${SITE_NAME}`,
@@ -120,6 +138,22 @@ export const CONTACTS_SEO_EN: PageSeo = {
     path: '/contacts',
 };
 
+export const CASES_SEO_EN: PageSeo = {
+    name: 'Case studies',
+    title: `Case studies: delivery examples and solutions | ${SITE_NAME}`,
+    description:
+        'Examples of ONLAN Logistic at work: how we change routes, handle documents and deliver cargo when something does not go as planned.',
+    path: '/cases',
+};
+
+export const BLOG_SEO_EN: PageSeo = {
+    name: 'Blog',
+    title: `Logistics blog: tips and explainers | ${SITE_NAME}`,
+    description:
+        'The ONLAN Logistic blog: plain explanations of sea, air and rail freight, customs clearance, Incoterms and how to prepare cargo for shipping.',
+    path: '/blog',
+};
+
 export const NOT_FOUND_SEO_EN: PageSeo = {
     name: 'Page not found',
     title: `Page not found (404) | ${SITE_NAME}`,
@@ -132,8 +166,8 @@ export const NOT_FOUND_SEO_EN: PageSeo = {
 export function getStaticSeo(lang: Lang): Record<string, PageSeo> {
     const list =
         lang === 'en'
-            ? [HOME_SEO_EN, ABOUT_US_SEO_EN, SERVICES_SEO_EN, CONTACTS_SEO_EN]
-            : [HOME_SEO, ABOUT_US_SEO, SERVICES_SEO, CONTACTS_SEO];
+            ? [HOME_SEO_EN, ABOUT_US_SEO_EN, SERVICES_SEO_EN, CASES_SEO_EN, BLOG_SEO_EN, CONTACTS_SEO_EN]
+            : [HOME_SEO, ABOUT_US_SEO, SERVICES_SEO, CASES_SEO, BLOG_SEO, CONTACTS_SEO];
     return Object.fromEntries(list.map((seo) => [seo.path, seo]));
 }
 
@@ -142,6 +176,7 @@ const crumbs = (lang: Lang) => {
     return {
         home: { name: seo['/']!.name, path: '/' },
         services: { name: seo['/services']!.name, path: '/services' },
+        blog: { name: seo['/blog']!.name, path: '/blog' },
     };
 };
 
@@ -153,6 +188,8 @@ export function getStaticRoutes(lang: Lang = 'uk'): SiteRoute[] {
         { seo: seo['/']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [] },
         { seo: seo['/about-us']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
         { seo: seo['/services']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
+        { seo: seo['/cases']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
+        { seo: seo['/blog']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
         { seo: seo['/contacts']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
     ];
 }
@@ -175,6 +212,26 @@ export function createDirectionRoute(direction: DirectionContent, lang: Lang = '
         },
         lastModified: CONTENT_LAST_MODIFIED,
         breadcrumbs: [home, services],
+    };
+}
+
+export function blogPath(slug: string): string {
+    return `/blog/${slug}`;
+}
+
+/** Metadata for one `/blog/[slug]` article. */
+export function createBlogRoute(post: BlogPost, lang: Lang = 'uk'): SiteRoute {
+    const { home, blog } = crumbs(lang);
+    return {
+        seo: {
+            name: post.title,
+            title: `${post.title} | ${SITE_NAME}`,
+            description: post.description,
+            path: blogPath(post.slug),
+            ogType: 'article',
+        },
+        lastModified: post.date,
+        breadcrumbs: [home, blog],
     };
 }
 
@@ -211,10 +268,12 @@ export function getServiceRouteBySlug(slug: string): SiteRoute | undefined {
 export function getIndexableRoutes(lang: Lang = 'uk'): SiteRoute[] {
     const services = lang === 'en' ? SERVICES_EN : SERVICES;
     const directions = lang === 'en' ? DIRECTIONS_EN : DIRECTIONS;
+    const posts = lang === 'en' ? BLOG_POSTS_EN : BLOG_POSTS;
     return [
         ...getStaticRoutes(lang),
         ...services.map((service) => createServiceRoute(service, lang)),
         ...directions.map((direction) => createDirectionRoute(direction, lang)),
+        ...posts.map((post) => createBlogRoute(post, lang)),
     ].filter((route) => !route.seo.noIndex);
 }
 

@@ -5,6 +5,7 @@ import { getContent } from '@/content';
 import { SERVICE_STEP_PANEL_IMAGE_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepPanelImages';
 import type { Lang } from '@/lib/i18n';
 import {
+    createBlogRoute,
     createDirectionRoute,
     createServiceRoute,
     getBreadcrumbTrail,
@@ -12,6 +13,7 @@ import {
 } from '@/lib/routes';
 import { createPageMetadata } from '@/lib/seo';
 import {
+    createArticleNode,
     createBreadcrumbNode,
     createFaqNode,
     createGraph,
@@ -20,6 +22,9 @@ import {
     createWebPageNode,
 } from '@/lib/structuredData';
 import AboutUsPage from '@/site-pages/AboutUsPage';
+import BlogPage from '@/site-pages/BlogPage';
+import BlogPostPage from '@/site-pages/BlogPostPage';
+import CasesPage from '@/site-pages/CasesPage';
 import ContactsPage from '@/site-pages/ContactsPage';
 import DirectionDetailPage from '@/site-pages/DirectionDetailPage';
 import HomePage from '@/site-pages/HomePage';
@@ -32,7 +37,7 @@ import ServicesPage from '@/site-pages/ServicesPage';
  * never drift apart in structure, metadata or structured data.
  */
 
-type StaticPath = '/' | '/about-us' | '/services' | '/contacts';
+type StaticPath = '/' | '/about-us' | '/services' | '/contacts' | '/cases' | '/blog';
 
 export function staticPageMetadata(path: StaticPath, lang: Lang): Metadata {
     return createPageMetadata(getStaticRoute(path, lang).seo, lang);
@@ -102,6 +107,40 @@ export function ServicesRoute({ lang }: { lang: Lang }) {
     );
 }
 
+export function CasesRoute({ lang }: { lang: Lang }) {
+    const route = getStaticRoute('/cases', lang);
+    const trail = getBreadcrumbTrail(route);
+    const jsonLd = createGraph([
+        createWebPageNode(route.seo, { type: 'CollectionPage', breadcrumbTrail: trail, lang }),
+        createBreadcrumbNode(route.seo.path, trail, lang),
+    ]);
+    return (
+        <>
+            <JsonLd data={jsonLd} />
+            <CasesPage breadcrumbs={trail} lang={lang} />
+        </>
+    );
+}
+
+export function BlogRoute({ lang }: { lang: Lang }) {
+    const route = getStaticRoute('/blog', lang);
+    const trail = getBreadcrumbTrail(route);
+    const jsonLd = createGraph([
+        createWebPageNode(route.seo, { type: 'Blog', breadcrumbTrail: trail, lang }),
+        createBreadcrumbNode(route.seo.path, trail, lang),
+    ]);
+    return (
+        <>
+            <JsonLd data={jsonLd} />
+            <BlogPage breadcrumbs={trail} lang={lang} />
+        </>
+    );
+}
+
+export function blogSlugs(lang: Lang): { slug: string }[] {
+    return getContent(lang).blog.map((post) => ({ slug: post.slug }));
+}
+
 const NOT_FOUND_TITLE: Record<Lang, string> = {
     uk: 'Сторінку не знайдено (404)',
     en: 'Page not found (404)',
@@ -137,6 +176,34 @@ export function ServiceRoute({ slug, lang }: { slug: string; lang: Lang }) {
         <>
             <JsonLd data={jsonLd} />
             <ServiceDetailPage service={service} breadcrumbs={trail} />
+        </>
+    );
+}
+
+export function blogMetadata(slug: string, lang: Lang): Metadata {
+    const post = getContent(lang).blog.find((item) => item.slug === slug);
+    if (!post) {
+        return { title: NOT_FOUND_TITLE[lang], robots: { index: false, follow: false } };
+    }
+    return createPageMetadata(createBlogRoute(post, lang).seo, lang);
+}
+
+export function BlogPostRoute({ slug, lang }: { slug: string; lang: Lang }) {
+    const post = getContent(lang).blog.find((item) => item.slug === slug);
+    if (!post) {
+        notFound();
+    }
+    const route = createBlogRoute(post, lang);
+    const trail = getBreadcrumbTrail(route);
+    const jsonLd = createGraph([
+        createWebPageNode(route.seo, { breadcrumbTrail: trail, lang }),
+        createBreadcrumbNode(route.seo.path, trail, lang),
+        createArticleNode({ ...post, path: route.seo.path }, lang),
+    ]);
+    return (
+        <>
+            <JsonLd data={jsonLd} />
+            <BlogPostPage post={post} breadcrumbs={trail} lang={lang} />
         </>
     );
 }
