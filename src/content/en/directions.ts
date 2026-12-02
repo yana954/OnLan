@@ -10,7 +10,7 @@ import { DIRECTIONS, type DirectionContent } from '@/content/directions';
 export const TERMS_DISCLAIMER_EN =
     'Timing depends on the route, season, line capacity and customs clearance. We confirm it for each shipment, together with the cost estimate.';
 
-type DirectionText = Omit<DirectionContent, 'slug' | 'related'>;
+type DirectionText = Omit<DirectionContent, 'slug' | 'related' | 'caseIds'>;
 
 const TEXT: Record<string, DirectionText> = {
     china: {
@@ -322,7 +322,7 @@ export const DIRECTIONS_EN: DirectionContent[] = DIRECTIONS.map((direction) => {
     if (!text) {
         throw new Error(`Missing English copy for direction "${direction.slug}"`);
     }
-    return { slug: direction.slug, related: direction.related, ...text };
+    return { slug: direction.slug, related: direction.related, caseIds: direction.caseIds, ...text };
 });
 
 export function getDirectionBySlugEn(slug: string): DirectionContent | undefined {

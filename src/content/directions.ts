@@ -35,6 +35,8 @@ export type DirectionContent = {
     documents: string[];
     faq: { question: string; answer: string }[];
     related: string[];
+    /** Real cases shown on the page (ids like `air-2`, see `collectCases`). */
+    caseIds?: string[];
 };
 
 export const TERMS_DISCLAIMER =
@@ -119,6 +121,7 @@ export const DIRECTIONS: DirectionContent[] = [
             },
         ],
         related: ['sea-container', 'rail', 'air', 'customs', 'multimodal'],
+        caseIds: ['automotive-1', 'multimodal-1', 'multimodal-2'],
     },
     {
         slug: 'europe',
@@ -197,6 +200,7 @@ export const DIRECTIONS: DirectionContent[] = [
             },
         ],
         related: ['automotive', 'customs', 'air', 'multimodal'],
+        caseIds: ['automotive-2', 'oversized-1', 'oversized-2'],
     },
     {
         slug: 'usa',
@@ -274,6 +278,7 @@ export const DIRECTIONS: DirectionContent[] = [
             },
         ],
         related: ['air', 'sea-container', 'customs', 'multimodal'],
+        caseIds: ['air-2'],
     },
     {
         slug: 'ukraine',
