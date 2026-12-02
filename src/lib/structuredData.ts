@@ -240,6 +240,25 @@ export function createArticleNode(
     };
 }
 
+export function createCaseListNode(
+    pagePath: string,
+    cases: { id: string; title: string }[],
+    lang: Lang = 'uk',
+): JsonLdNode {
+    return {
+        '@type': 'ItemList',
+        '@id': nodeId(pagePath, 'cases', lang),
+        name: lang === 'en' ? 'OnLan Logistic case studies' : 'Кейси OnLan Logistic',
+        numberOfItems: cases.length,
+        itemListElement: cases.map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: item.title,
+            url: absoluteUrl(localePath(lang, `/cases/${item.id}`)),
+        })),
+    };
+}
+
 /** Wraps nodes into one `@graph` document. */
 export function createGraph(nodes: (JsonLdNode | null | undefined)[]): JsonLdNode {
     return {

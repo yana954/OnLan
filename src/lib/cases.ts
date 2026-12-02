@@ -32,3 +32,11 @@ export function caseSummary(item: ServiceCase): string {
 export function truncate(text: string, max: number): string {
     return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
 }
+
+/** Splits a text into sentences (kept verbatim), for step lists. */
+export function sentences(text: string): string[] {
+    return text
+        .split(/(?<=[.!?])\s+(?=[А-ЯІЇЄҐA-Z«“"])/u)
+        .map((part) => part.trim())
+        .filter(Boolean);
+}

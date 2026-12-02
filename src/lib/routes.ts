@@ -25,6 +25,9 @@ import { SITE_NAME } from '@/lib/site';
  */
 const CONTENT_LAST_MODIFIED = '2026-12-02';
 
+/** The blog is built but switched off for now: no nav link, no pages, not in the sitemap. */
+export const BLOG_ENABLED = false;
+
 export type BreadcrumbItem = {
     name: string;
     path: string;
@@ -191,7 +194,7 @@ export function getStaticRoutes(lang: Lang = 'uk'): SiteRoute[] {
         { seo: seo['/about-us']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
         { seo: seo['/services']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
         { seo: seo['/cases']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
-        { seo: seo['/blog']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
+        ...(BLOG_ENABLED ? [{ seo: seo['/blog']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] }] : []),
         { seo: seo['/contacts']!, lastModified: CONTENT_LAST_MODIFIED, breadcrumbs: [home] },
     ];
 }
@@ -227,7 +230,7 @@ export function createCaseRoute(entry: CaseEntry, lang: Lang = 'uk'): SiteRoute 
     return {
         seo: {
             name: entry.item.title,
-            title: `${entry.item.title} | ${SITE_NAME}`,
+            title: `${truncate(entry.item.title, 62 - SITE_NAME.length)} | ${SITE_NAME}`,
             description: truncate(`${entry.item.title}. ${caseSummary(entry.item)}`, 160),
             path: casePath(entry.id),
             ogType: 'article',
@@ -290,7 +293,7 @@ export function getServiceRouteBySlug(slug: string): SiteRoute | undefined {
 export function getIndexableRoutes(lang: Lang = 'uk'): SiteRoute[] {
     const services = lang === 'en' ? SERVICES_EN : SERVICES;
     const directions = lang === 'en' ? DIRECTIONS_EN : DIRECTIONS;
-    const posts = lang === 'en' ? BLOG_POSTS_EN : BLOG_POSTS;
+    const posts = BLOG_ENABLED ? (lang === 'en' ? BLOG_POSTS_EN : BLOG_POSTS) : [];
     return [
         ...getStaticRoutes(lang),
         ...services.map((service) => createServiceRoute(service, lang)),

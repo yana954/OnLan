@@ -2,7 +2,6 @@ import { Link } from '@/lib/router';
 import Breadcrumbs from '@/components/elements/Breadcrumbs';
 import { getContent } from '@/content';
 import { formatDate, readingMinutes } from '@/lib/format';
-import { BLOG_IMAGE_BY_SLUG } from '@/lib/images';
 import { pick, type Lang } from '@/lib/i18n';
 import type { BreadcrumbItem } from '@/lib/routes';
 import { blogPath } from '@/lib/routes';
@@ -47,17 +46,6 @@ export default function BlogPage({ breadcrumbs, lang }: Props) {
                         return (
                             <li key={post.slug} className="h-full">
                                 <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-onlan-black/10 bg-onlan-white transition-shadow hover:shadow-[0_12px_36px_rgba(25,30,70,0.12)]">
-                                    {BLOG_IMAGE_BY_SLUG[post.slug] && (
-                                        <Link to={blogPath(post.slug)} tabIndex={-1} aria-hidden>
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
-                                                src={BLOG_IMAGE_BY_SLUG[post.slug]}
-                                                alt=""
-                                                loading="lazy"
-                                                className="aspect-[16/9] w-full object-cover"
-                                            />
-                                        </Link>
-                                    )}
                                     <div className="flex flex-1 flex-col p-6 md:p-7">
                                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-onlan-blue/80">{post.category}</p>
                                     <h2 className="mt-3 text-balance text-xl font-semibold leading-snug text-onlan-black">

@@ -17,6 +17,7 @@ import { createPageMetadata } from '@/lib/seo';
 import {
     createArticleNode,
     createBreadcrumbNode,
+    createCaseListNode,
     createFaqNode,
     createGraph,
     createServiceListNode,
@@ -116,6 +117,11 @@ export function CasesRoute({ lang }: { lang: Lang }) {
     const jsonLd = createGraph([
         createWebPageNode(route.seo, { type: 'CollectionPage', breadcrumbTrail: trail, lang }),
         createBreadcrumbNode(route.seo.path, trail, lang),
+        createCaseListNode(
+            route.seo.path,
+            collectCases(getContent(lang).services).map((entry) => ({ id: entry.id, title: entry.item.title })),
+            lang,
+        ),
     ]);
     return (
         <>

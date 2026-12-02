@@ -1,7 +1,7 @@
 import { Link } from '@/lib/router';
 import Breadcrumbs from '@/components/elements/Breadcrumbs';
 import CaseCard from '@/components/elements/CaseCard';
-import type { CaseEntry } from '@/lib/cases';
+import { sentences, type CaseEntry } from '@/lib/cases';
 import { caseImage } from '@/lib/images';
 import { pick, type Lang } from '@/lib/i18n';
 import type { BreadcrumbItem } from '@/lib/routes';
@@ -20,11 +20,9 @@ export default function CaseDetailPage({ entry, others, breadcrumbs, lang }: Pro
     const { id, service, item } = entry;
     const image = caseImage(service.slug, Number(id.split('-').pop()) - 1);
 
-    const blocks = [
-        { label: item.situationLabel ?? t('Ситуація', 'Situation'), text: item.situation, accent: false },
-        { label: item.solutionLabel ?? t('Рішення', 'Solution'), text: item.solution, accent: false },
-        ...(item.result ? [{ label: t('Результат', 'Result'), text: item.result, accent: true }] : []),
-    ].filter((block) => block.label || block.text);
+    const steps = sentences(item.solution);
+    const situationLabel = item.situationLabel ?? t('Ситуація', 'Situation');
+    const solutionLabel = item.solutionLabel ?? t('Що зробили', 'What we did');
 
     return (
         <article className="w-full bg-onlan-white py-10 md:py-14 lg:py-20">
@@ -41,34 +39,58 @@ export default function CaseDetailPage({ entry, others, breadcrumbs, lang }: Pro
                     <h1 className="mt-3 text-balance text-3xl font-bold leading-tight text-onlan-black md:text-4xl lg:text-[42px]">
                         {item.title}
                     </h1>
-                    {item.route && <p className="mt-3 text-base font-medium text-onlan-black/55 md:text-lg">{item.route}</p>}
 
                     {image && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={image} alt="" className="mt-8 aspect-[16/7] w-full rounded-2xl object-cover" />
                     )}
 
-                    <div className="mt-8 divide-y divide-onlan-black/10">
-                        {blocks.map((block) => (
-                            <section
-                                key={block.label + block.text.slice(0, 12)}
-                                className="grid gap-2 py-6 md:grid-cols-[170px_1fr] md:gap-8"
-                            >
-                                <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-onlan-blue">{block.label}</h2>
-                                <p
-                                    className={
-                                        block.accent
-                                            ? 'text-xl font-semibold leading-snug text-onlan-black md:text-2xl'
-                                            : 'text-base leading-relaxed text-onlan-black/85 md:text-lg'
-                                    }
-                                >
-                                    {block.text}
-                                </p>
-                            </section>
-                        ))}
+                    <div className="mt-6 flex flex-wrap gap-2">
+                        <span className="rounded-full bg-onlan-lavender/60 px-4 py-1.5 text-sm font-semibold text-onlan-blue">
+                            {service.tagLabel}
+                        </span>
+                        {item.route && (
+                            <span className="rounded-full bg-onlan-lavender/60 px-4 py-1.5 text-sm font-semibold text-onlan-blue">
+                                {item.route}
+                            </span>
+                        )}
                     </div>
 
-                    <div className="mt-6 rounded-2xl bg-onlan-lavender/50 p-6 md:p-8">
+                    <div className="mt-10 space-y-12">
+                        {situationLabel && (
+                            <section>
+                                <h2 className="text-2xl font-bold text-onlan-black md:text-3xl">{situationLabel}</h2>
+                                <p className="mt-4 max-w-3xl text-lg leading-8 text-onlan-black/85">{item.situation}</p>
+                            </section>
+                        )}
+
+                        <section>
+                            <h2 className="text-2xl font-bold text-onlan-black md:text-3xl">{solutionLabel}</h2>
+                            {steps.length > 1 ? (
+                                <ol className="mt-5 grid list-none gap-4 p-0">
+                                    {steps.map((step, index) => (
+                                        <li key={step} className="flex gap-4">
+                                            <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-onlan-lime text-sm font-bold text-onlan-black">
+                                                {index + 1}
+                                            </span>
+                                            <span className="max-w-3xl text-lg leading-8 text-onlan-black/85">{step}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            ) : (
+                                <p className="mt-4 max-w-3xl text-lg leading-8 text-onlan-black/85">{item.solution}</p>
+                            )}
+                        </section>
+
+                        {item.result && (
+                            <section className="rounded-2xl bg-onlan-blue p-6 text-onlan-white md:p-8">
+                                <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-onlan-lime">{t('Результат', 'Result')}</h2>
+                                <p className="mt-3 text-xl font-semibold leading-snug md:text-2xl">{item.result}</p>
+                            </section>
+                        )}
+                    </div>
+
+                    <div className="mt-12 rounded-2xl bg-onlan-lavender/50 p-6 md:p-8">
                         <p className="text-xl font-semibold text-onlan-black">
                             {t('Схожа ситуація з вашим вантажем?', 'A similar situation with your cargo?')}
                         </p>

@@ -1,6 +1,6 @@
 import { Link } from '@/lib/router';
 import Breadcrumbs from '@/components/elements/Breadcrumbs';
-import CaseCard from '@/components/elements/CaseCard';
+import CasesGrid from '@/components/elements/CasesGrid';
 import { getContent } from '@/content';
 import { collectCases } from '@/lib/cases';
 import { pick, type Lang } from '@/lib/i18n';
@@ -32,13 +32,7 @@ export default function CasesPage({ breadcrumbs, lang }: Props) {
                     )}
                 </p>
 
-                <ul className="mt-10 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
-                    {cases.map((entry) => (
-                        <li key={entry.id} className="h-full">
-                            <CaseCard entry={entry} readLabel={t('Читати кейс', 'Read the case')} />
-                        </li>
-                    ))}
-                </ul>
+                <CasesGrid entries={cases} allLabel={t('Усі', 'All')} readLabel={t('Читати кейс', 'Read the case')} />
 
                 <p className="mt-10 text-base text-onlan-black/85 md:mt-12 md:text-lg">
                     {t('Схожа ситуація з вашим вантажем?', 'A similar situation with your cargo?')}{' '}

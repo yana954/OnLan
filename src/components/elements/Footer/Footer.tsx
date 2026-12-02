@@ -118,9 +118,6 @@ export const Footer = () => {
                                 <Link to="/cases" className={linkClass}>
                                     {t('Кейси', 'Cases')}
                                 </Link>
-                                <Link to="/blog" className={linkClass}>
-                                    {t('Блог', 'Blog')}
-                                </Link>
                                 <Link to="/contacts" className={linkClass}>
                                     {t('Контакти', 'Contacts')}
                                 </Link>

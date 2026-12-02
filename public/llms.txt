@@ -19,9 +19,8 @@
 - [Доставка зі США](https://onlan.com.ua/directions/usa)
 - [Перевезення по Україні](https://onlan.com.ua/directions/ukraine)
 
-## Кейси та блог
+## Кейси
 - [Кейси](https://onlan.com.ua/cases): приклади з практики — зміна рейсу, станції відправлення, умов поставки, митні рішення
-- [Блог](https://onlan.com.ua/blog): FCL і LCL, вибір способу доставки, документи для митного оформлення, Інкотермс, дані для прорахунку негабариту
 
 ## Компанія
 - [Про нас](https://onlan.com.ua/about-us)
@@ -33,6 +32,6 @@ International freight from Europe, Asia and the USA to Ukraine and within Ukrain
 - [Home](https://onlan.com.ua/en)
 - [Services](https://onlan.com.ua/en/services): [road](https://onlan.com.ua/en/services/automotive), [sea and container](https://onlan.com.ua/en/services/sea-container), [air](https://onlan.com.ua/en/services/air), [rail](https://onlan.com.ua/en/services/rail), [oversized](https://onlan.com.ua/en/services/oversized), [customs](https://onlan.com.ua/en/services/customs), [multimodal](https://onlan.com.ua/en/services/multimodal)
 - Routes: [China and Asia](https://onlan.com.ua/en/directions/china), [Europe](https://onlan.com.ua/en/directions/europe), [USA](https://onlan.com.ua/en/directions/usa), [within Ukraine](https://onlan.com.ua/en/directions/ukraine)
-- [Case studies](https://onlan.com.ua/en/cases) and [Blog](https://onlan.com.ua/en/blog)
+- [Case studies](https://onlan.com.ua/en/cases)
 - [About us](https://onlan.com.ua/en/about-us)
 - [Contacts](https://onlan.com.ua/en/contacts): info@onlan.com.ua, +38 096 523 73 55, Mon–Fri 9:00–18:00 (Kyiv time)

@@ -1,40 +1,39 @@
 /**
- * Illustrative photos for the Cases and Blog pages. These are the site's existing
- * brand/stock images, not photos of the specific deliveries.
+ * Case-specific illustrations (AI-generated, not photos of the real deliveries), keyed by case id
+ * (`<service-slug>-<n>`).
  */
-import imgRoad from '@images/cargo/road-service.webp';
-import imgSea from '@images/cargo/sea-service.webp';
-import imgAir from '@images/cargo/air-service.webp';
-import imgRail from '@images/cargo/rail-service.webp';
-import imgOversized from '@images/cargo/oversize-service.webp';
-import imgCustoms from '@images/cargo/customs-service.webp';
-import imgContainers from '@images/aboutUsNew/containers.webp';
-import imgWarehouse from '@images/aboutUsNew/warehouse.webp';
-import imgTruckDock from '@images/aboutUsNew/truck.webp';
-import imgPlaneApron from '@images/aboutUsNew/plane.webp';
-import imgShipHull from '@images/cargo/container.webp';
-import imgCranes from '@images/Morski.webp';
+import img_automotive_1 from '@images/cases/automotive-1.webp';
+import img_automotive_2 from '@images/cases/automotive-2.webp';
+import img_sea_container_1 from '@images/cases/sea-container-1.webp';
+import img_sea_container_2 from '@images/cases/sea-container-2.webp';
+import img_air_1 from '@images/cases/air-1.webp';
+import img_air_2 from '@images/cases/air-2.webp';
+import img_rail_1 from '@images/cases/rail-1.webp';
+import img_rail_2 from '@images/cases/rail-2.webp';
+import img_oversized_1 from '@images/cases/oversized-1.webp';
+import img_oversized_2 from '@images/cases/oversized-2.webp';
+import img_customs_1 from '@images/cases/customs-1.webp';
+import img_customs_2 from '@images/cases/customs-2.webp';
+import img_multimodal_1 from '@images/cases/multimodal-1.webp';
+import img_multimodal_2 from '@images/cases/multimodal-2.webp';
 
-/** Per service, a few photos so two cases of one service do not look identical. */
-const CASE_IMAGES_BY_SERVICE: Record<string, string[]> = {
-    automotive: [imgRoad, imgTruckDock],
-    'sea-container': [imgSea, imgShipHull, imgCranes],
-    air: [imgAir, imgPlaneApron],
-    rail: [imgRail],
-    oversized: [imgOversized, imgCranes],
-    customs: [imgCustoms],
-    multimodal: [imgContainers, imgShipHull],
+const CASE_IMAGE_BY_ID: Record<string, string> = {
+    'automotive-1': img_automotive_1,
+    'automotive-2': img_automotive_2,
+    'sea-container-1': img_sea_container_1,
+    'sea-container-2': img_sea_container_2,
+    'air-1': img_air_1,
+    'air-2': img_air_2,
+    'rail-1': img_rail_1,
+    'rail-2': img_rail_2,
+    'oversized-1': img_oversized_1,
+    'oversized-2': img_oversized_2,
+    'customs-1': img_customs_1,
+    'customs-2': img_customs_2,
+    'multimodal-1': img_multimodal_1,
+    'multimodal-2': img_multimodal_2,
 };
 
 export function caseImage(serviceSlug: string, index: number): string | undefined {
-    const list = CASE_IMAGES_BY_SERVICE[serviceSlug];
-    return list ? list[index % list.length] : undefined;
+    return CASE_IMAGE_BY_ID[`${serviceSlug}-${index + 1}`];
 }
-
-export const BLOG_IMAGE_BY_SLUG: Record<string, string> = {
-    'fcl-vs-lcl': imgSea,
-    'choose-transport-mode': imgContainers,
-    'customs-documents-import': imgCustoms,
-    'incoterms-basics': imgWarehouse,
-    'oversized-cargo-data': imgOversized,
-};
