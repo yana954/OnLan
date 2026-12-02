@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLang, useT } from '@/components/app/LangProvider';
@@ -315,7 +315,6 @@ export function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [headerBarVisible, setHeaderBarVisible] = useState(true);
     const [spacerHeight, setSpacerHeight] = useState(96);
-    const navigate = useNavigate();
     const headerRef = useRef<HTMLElement>(null);
     const lastScrollY = useRef(0);
     const prefersReducedMotion = useRef(false);
@@ -385,20 +384,6 @@ export function Header() {
     const closeMenu = () => {
         setIsMenuOpen(false);
     };
-
-    const handleCompanyTabNavigation = (tab: string) => {
-        if (tab === 'overview') {
-            navigate('/company/overview');
-        } else if (tab === 'founders') {
-            navigate('/company/founders');
-        } else if (tab === 'advisory-board') {
-            navigate('/company/advisors');
-        } else if (tab === 'press') {
-            navigate('/company/press-pr-media-kit');
-        }
-    };
-
-    void handleCompanyTabNavigation;
 
     const headerHidden = !headerBarVisible && !isMenuOpen;
 

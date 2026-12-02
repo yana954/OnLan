@@ -10,7 +10,7 @@ type ServiceText = Omit<ServiceContent, 'slug' | 'number' | 'iconId'>;
 
 const TEXT: Record<string, ServiceText> = {
     automotive: {
-        tagLabel: 'Road freight',
+        tagLabel: 'International road freight',
         title: 'Road freight',
         description:
             'FTL and LTL shipping on international routes. We match the vehicle to your cargo type, plan the route and monitor delivery all the way.',
@@ -132,7 +132,7 @@ const TEXT: Record<string, ServiceText> = {
         },
     },
     'sea-container': {
-        tagLabel: 'Sea lines',
+        tagLabel: 'Sea logistics',
         title: 'Sea and container freight',
         description:
             'FCL and LCL from key ports, work with different container types and a handover to last-mile road delivery.',
@@ -264,7 +264,7 @@ const TEXT: Record<string, ServiceText> = {
         },
     },
     air: {
-        tagLabel: 'Air',
+        tagLabel: 'International air freight',
         title: 'Air freight',
         description:
             'Fast international delivery of urgent and valuable cargo. Optimal air routes, customs clearance and control at every stage.',
@@ -387,7 +387,7 @@ const TEXT: Record<string, ServiceText> = {
         },
     },
     rail: {
-        tagLabel: 'Rail',
+        tagLabel: 'International rail logistics',
         title: 'Rail freight',
         description:
             'From the rail terminal to your business’s door. International container and wagon freight with comprehensive support.',
@@ -506,61 +506,74 @@ const TEXT: Record<string, ServiceText> = {
     oversized: {
         tagLabel: 'Project logistics',
         title: 'Oversized cargo',
-        description:
-            'Dedicated lashing schemes, special permits and escort for oversized cargo from the factory to the installation site — with risk assessment at the request stage.',
-        lead: 'Transport of oversized and project cargo: lowboys, tractor units, special permits and escort. We plan the route taking bridges, tunnels and night restrictions into account.',
+        description: 'Complex cargo needs precise solutions. We organise the transport of oversized equipment, special machinery and heavy-lift structures.',
+        lead: 'We organise international transport of oversized, heavy and project cargo from countries around the world to Ukraine and in the opposite direction. We select specialised transport, plan the route, arrange the required permits and organise escort.',
+        cases: [
+            {
+                title: 'Transporting a power transformer from Poland to Ukraine',
+                route: 'Gdańsk — Lviv | 32 t',
+                situationLabel: 'Challenge',
+                situation: 'While preparing for loading, we found discrepancies between the declared and actual dimensions of the transformer. The transport conditions had to be reviewed.',
+                solutionLabel: 'ONLAN solution',
+                solution: 'We promptly clarified the cargo’s specifications, adjusted the layout on the platform and arranged a repeat route approval.',
+                result: 'The transport was carried out under the updated plan, with no damage to the cargo.',
+            },
+            {
+                title: 'Oversized transport of an excavator from Germany to Ukraine',
+                route: 'Hamburg — Kyiv | Crawler excavator | Low-loader trailer',
+                situationLabel: 'Challenge',
+                situation: 'Because of the excavator’s height, the vehicle with the cargo exceeded the permitted parameters for the planned route.',
+                solutionLabel: 'ONLAN solution',
+                solution: 'We agreed on removing the bucket and changing the boom position, then adjusted the loading scheme and organised transport based on the actual dimensions.',
+                result: 'The machine was delivered to its destination undamaged.',
+            },
+        ],
+        processHeading: 'Stages of organising oversized transport',
+        benefitsHeading: 'Our advantages in oversized transport',
         highlights: [
-            'Lowboy trailers, low-loaders, modular platforms',
-            'Special permits and route assessment',
-            'Traffic police escort if required',
-            'Engineering calculation of lashing',
+            'Lowboys • low-loaders • modular platforms',
+            'Route calculation and approval',
+            'Special permits and escort if required',
+            'Loading schemes • cargo securing',
         ],
         benefits: [
             {
                 title: 'A route built around the cargo',
-                description:
-                    'We check bridge load capacity, tunnel clearances, night restrictions and detours in advance.',
+                description: 'We plan the route around the cargo’s dimensions and weight, permissible bridge loads, road restrictions and tunnel specifics.',
             },
             {
-                title: 'The legal side',
-                description:
-                    'We prepare and obtain special permits and liaise with road authorities and the police.',
+                title: 'Permits and escort',
+                description: 'We arrange the required permits, route approval and escort for the shipment in line with the requirements of the transit countries.',
             },
             {
-                title: 'Lashing engineering',
-                description:
-                    'Securing schemes for the weight and geometry of the cargo, with no risk of shifting on the road.',
+                title: 'Reliable cargo securing',
+                description: 'We check that the cargo is positioned and secured correctly, given its weight, dimensions and design features.',
             },
             {
-                title: 'On-site coordination',
-                description:
-                    'We agree the time window and equipment for unloading at the installation site.',
+                title: 'Loading and unloading coordination',
+                description: 'We agree the vehicle arrival time, site access conditions and the organisation of loading and unloading work.',
             },
         ],
         process: [
             {
                 number: '01',
-                title: 'Technical assessment',
-                description:
-                    'We collect drawings, dimensions and weight, and assess risks and route requirements.',
+                title: 'Technical preparation',
+                description: 'We analyse the cargo’s dimensions, weight and design features. We define the requirements for the vehicle and the transport conditions.',
             },
             {
                 number: '02',
-                title: 'Permits and route',
-                description:
-                    'We prepare the oversized-load documentation and agree the route and travel time windows.',
+                title: 'Route development and permits',
+                description: 'We plan the route around road restrictions and arrange the required permits and approvals.',
             },
             {
                 number: '03',
-                title: 'Loading and escort',
-                description:
-                    'Lashing control, photo documentation, and movement with technical escort where necessary.',
+                title: 'Loading and transport',
+                description: 'We coordinate loading, check how the cargo is positioned and secured, and provide escort if needed.',
             },
             {
                 number: '04',
-                title: 'Delivery and unloading',
-                description:
-                    'Coordination at the installation site, cargo handover and closing of documents.',
+                title: 'Delivery and completion',
+                description: 'We coordinate the vehicle’s arrival, agree unloading with the consignee and hand over the accompanying documents.',
             },
         ],
         cargoTypes: [
@@ -609,63 +622,80 @@ const TEXT: Record<string, ServiceText> = {
         },
     },
     customs: {
-        tagLabel: 'Customs',
+        tagLabel: 'Customs brokerage',
         title: 'Customs clearance',
-        description:
-            'HS code classification, document package preparation and liaison with customs to minimise stops and extra charges.',
-        lead: 'Turnkey import and export customs clearance. Classification, documents and communication with customs — so your cargo keeps moving without stops or unexpected charges.',
+        description: 'Documents, codes, customs payments — we handle the details so you can focus on your business.',
+        lead: 'We organise customs clearance of imports, exports and transit for businesses. We help determine HS (UKT ZED) codes, prepare documents and calculate customs payments in advance.',
+        cases: [
+            {
+                title: 'We helped a client cut customs duty costs',
+                situation: 'During earlier clearance of the client’s shipments, the option of applying a tariff preference had not been considered.',
+                solutionLabel: 'Our solution',
+                solution: 'We checked the documents and pointed out the grounds for applying the preference. We helped factor it into customs clearance.',
+                result: 'The client saved on duty thanks to the preferential rate.',
+            },
+            {
+                title: 'We fixed a document error and delivered the cargo to Ukraine',
+                situation: 'When transporting transformers from Turkey, the export declaration wrongly stated 2 packages instead of 5. Because of the discrepancy, further transport required the documents to be reissued.',
+                solutionLabel: 'Our solution',
+                solution: 'We coordinated with the Turkish broker the correction of the export documents, the cancellation of two T1 declarations and the subsequent customs clearance of the cargo.',
+                result: 'We removed the document discrepancies and successfully delivered the cargo to Ukraine.',
+            },
+        ],
+        processHeading: 'Stages of customs clearance',
+        benefitsHeading: 'Why choose ONLAN',
+        heroForm: {
+            title: 'Need customs clearance?',
+            text: 'Leave a request — we’ll discuss your cargo, the documents required and the cost of clearance.',
+            routeLabel: 'Country of departure and destination',
+            routePlaceholder: 'e.g. Turkey → Ukraine',
+            cargoLabel: 'Short description of the cargo',
+            cargoPlaceholder: 'e.g. furniture, 2 containers',
+        },
         highlights: [
-            'HS code classification and duty rate determination',
-            'Import, export, re-export, transit',
-            'Preparation and checking of the document package',
-            'Work with preferences and certificates of origin',
+            'Classification of goods by HS code (UKT ZED)',
+            'Clearance of imports, exports, re-exports and transit',
+            'Preparation and checking of documents',
+            'Advice on certificates of origin and tariff preferences',
         ],
         benefits: [
             {
-                title: 'Fewer stops at customs',
-                description:
-                    'We check documents and codes in advance, reducing the risk of re-inspections and queries.',
+                title: 'Early document checks',
+                description: 'We check documents and HS (UKT ZED) codes before customs clearance starts, to catch inaccuracies and reduce the risk of delays.',
             },
             {
-                title: 'Payment forecast',
-                description:
-                    'We calculate duties, VAT and fees before the cargo crosses the border so you see the real cost.',
+                title: 'Advance calculation of customs payments',
+                description: 'We estimate the customs payments before the cargo is dispatched, so you can plan costs in advance.',
             },
             {
-                title: 'Work with preferences',
-                description:
-                    'EUR.1, Form A and others — applied to reduce duties on permitted routes.',
+                title: 'Tariff preference support',
+                description: 'We check whether reduced or zero duty rates can be applied and which proof-of-origin documents are required.',
             },
             {
-                title: 'One partner',
-                description:
-                    'The whole chain: transport + customs + documents in one window, with no hand-offs between contractors.',
+                title: 'Transport and customs clearance',
+                description: 'We coordinate delivery, document preparation and customs clearance. You come to ONLAN for all transport matters.',
             },
         ],
         process: [
             {
                 number: '01',
-                title: 'Preparation',
-                description:
-                    'We collect the invoice, packing list, contract and certificates, and classify the cargo by HS code.',
+                title: 'Document check',
+                description: 'We check the invoice, packing list, contract and other required documents. We help determine the goods’ HS (UKT ZED) codes.',
             },
             {
                 number: '02',
-                title: 'Filing the declaration',
-                description:
-                    'We prepare the customs declaration and supporting documents and file them electronically with the customs authority.',
+                title: 'Customs declaration filing',
+                description: 'We prepare and electronically file the customs declaration with supporting documents under the chosen customs regime.',
             },
             {
                 number: '03',
-                title: 'Control',
-                description:
-                    'We accompany the customs control process and respond to the inspector’s queries.',
+                title: 'Clearance support',
+                description: 'We liaise with customs, handle queries and, if needed, help prepare additional documents and explanations.',
             },
             {
                 number: '04',
-                title: 'Release and handover',
-                description:
-                    'We obtain release for free circulation and hand the cargo to the next leg or straight to the client.',
+                title: 'Completing clearance',
+                description: 'We hand over the cleared customs documents and agree the onward transport or delivery of the cargo.',
             },
         ],
         cargoTypes: [
@@ -689,7 +719,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'How quickly is clearance done?',
                 answer:
-                    'With a complete document package — within one customs working shift. For complex goods — longer.',
+                    'It depends on how complete the document package is, the type of goods and customs workload. We give exact timing after checking your documents.',
             },
             {
                 question: 'Do you help with goods from China?',
@@ -708,67 +738,72 @@ const TEXT: Record<string, ServiceText> = {
         seo: {
             title: 'Customs Clearance: Import and Export | OnLan Logistic',
             description:
-                "Turnkey customs clearance: HS code classification, documents, preferences and liaison with customs. No stops, no surprise charges. Quote on request.",
+                "Turnkey customs clearance: HS code classification, documents, preferences and liaison with customs. Fewer stops and no surprise charges. Quote on request.",
         },
     },
     multimodal: {
-        tagLabel: 'Multimodal freight',
+        tagLabel: 'Combined logistics',
         title: 'Multimodal freight',
-        description:
-            'We combine road, sea, air and rail — building the best route for your deadlines, budget and cargo type.',
-        lead: 'Combined routes: road + sea + air + rail. One contractor, single responsibility and transparent cost across the whole chain — from the sender to your warehouse.',
+        description: 'Sea, road, air or rail — we combine transport modes to fit your deadlines and budget.',
+        lead: 'We organise international cargo delivery combining sea, road, rail or air transport. We choose a route to suit your budget and deadlines, and coordinate transshipment and delivery to the consignee’s warehouse.',
+        cases: [
+            {
+                title: 'Furniture delivery from China to Ukraine via Gdańsk',
+                situationLabel: '',
+                situation: 'Two 40′ HQ containers of tables and chairs were shipped by sea from Xingang to Gdańsk. ONLAN organised rail transport to Ternopil, arranged T1 transit to the terminal and the supply of container trucks to the customs post in Khmelnytskyi.',
+                solutionLabel: 'ONLAN solution',
+                solution: 'We planned the route around the client’s customs office. The containers covered most of the overland route by rail, and trucks were used only for the final leg.',
+            },
+            {
+                title: 'Urgent delivery of industrial inverters from India to Ukraine',
+                route: 'India → Warsaw airport → Ukraine',
+                situationLabel: '',
+                situation: 'To restart a production line, the client urgently needed two industrial inverters. ONLAN organised air freight from India to Warsaw and onward delivery to Ukraine by groupage truck.',
+                solutionLabel: 'ONLAN solution',
+                solution: 'We agreed with the carrier that, of all the cargo on the groupage trip, the inverters would be presented for customs clearance first and, once cleared, delivered to the client first for unloading. This way the client received the cargo as a priority and saved on road freight thanks to the groupage rate.',
+            },
+        ],
+        processHeading: 'Your cargo — our delivery plan',
+        benefitsHeading: 'Why choose ONLAN',
         highlights: [
-            'One contract for the entire chain',
-            'The best balance of time and price',
-            'Transshipment at EU ports and terminals',
-            'One manager along the route',
+            'One contract for the whole route',
+            'Transport matched to your cargo',
+            'Transshipment at ports and terminals',
+            'One manager to coordinate delivery',
         ],
         benefits: [
             {
-                title: 'Savings through leg selection',
-                description:
-                    'Sea or rail for long legs, road for the last mile. This lowers cost without losing speed.',
+                title: 'We choose the best-value route',
+                description: 'We compare delivery options by cost and transit time and propose a solution for your cargo.',
             },
             {
-                title: 'Flexibility',
-                description:
-                    'If deadlines change, we switch to a faster leg (for example, air) on the section that is under pressure.',
+                title: 'Urgent cargo arrives sooner',
+                description: 'If needed, we send part of the cargo faster — without overpaying for urgent delivery of the whole shipment.',
             },
             {
-                title: 'Single responsibility',
-                description:
-                    'You work with one manager and one contract instead of five contractors along the chain.',
+                title: 'We consolidate cargo',
+                description: 'We consolidate goods from different suppliers to reduce the cost of separate shipments.',
             },
             {
-                title: 'Document integrity',
-                description:
-                    'We make sure documents match at the transitions between transport modes and do not block customs clearance.',
+                title: 'We coordinate the whole delivery',
+                description: 'We align carriers and warehouses. You get information on the whole route from a single ONLAN manager.',
             },
         ],
         process: [
             {
                 number: '01',
-                title: 'Requirements audit',
-                description:
-                    'We gather the inputs: cargo, volume, budget, deadline. We propose 1–3 scheme options.',
+                title: 'Route and calculation',
+                description: 'We analyse the cargo parameters and your requirements. We choose the transport combination and calculate the cost and delivery time.',
             },
             {
                 number: '02',
-                title: 'Building the route',
-                description:
-                    'We book the legs (road, sea, air, rail) and fix the connections and terminal timings.',
+                title: 'Preparation and dispatch',
+                description: 'We agree the terms, check documents and book the transport. We align dispatch and transshipment schedules.',
             },
             {
                 number: '03',
-                title: 'Execution',
-                description:
-                    'We monitor movement, respond to delays and switch schemes if the window is at risk.',
-            },
-            {
-                number: '04',
-                title: 'Delivery and closing',
-                description:
-                    'Customs clearance, door delivery, closing of documents and final reporting on the route.',
+                title: 'Support to the consignee',
+                description: 'We coordinate all stages of the route and report the cargo status. If delays occur, we propose solutions and agree the next steps.',
             },
         ],
         cargoTypes: [

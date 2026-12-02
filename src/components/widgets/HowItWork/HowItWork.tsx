@@ -125,7 +125,7 @@ export function HowItWork(props: HowItWorkProps) {
                                         to={serviceHref}
                                         className="btn btn-accent btn-md inline-flex h-12 min-h-12 w-full max-w-md items-center justify-center gap-2 px-8 font-semibold text-onlan-black shadow-none sm:w-auto"
                                     >
-                                        {t('Більше про послугу', 'Learn more about this service')}
+                                        {t('Детальніше', 'Learn more')}
                                         <span aria-hidden>→</span>
                                     </Link>
                                 </div>

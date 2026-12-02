@@ -51,13 +51,24 @@ export const ServiceCases = ({ service }: ServiceCasesProps) => {
                                 <h3 className="mt-3 text-balance text-xl font-semibold leading-snug text-onlan-black md:text-2xl">
                                     {item.title}
                                 </h3>
+                                {item.route && (
+                                    <p className="mt-2 text-sm font-medium leading-snug text-onlan-black/60 md:text-base">
+                                        {item.route}
+                                    </p>
+                                )}
                                 <dl className="mt-5 space-y-4 text-sm leading-relaxed text-onlan-black/85 md:text-base">
                                     <div>
-                                        <dt className="font-semibold text-onlan-blue">{t('Ситуація', 'Situation')}</dt>
+                                        {(item.situationLabel ?? t('Ситуація', 'Situation')) && (
+                                            <dt className="font-semibold text-onlan-blue">
+                                                {item.situationLabel ?? t('Ситуація', 'Situation')}
+                                            </dt>
+                                        )}
                                         <dd className="mt-1">{item.situation}</dd>
                                     </div>
                                     <div>
-                                        <dt className="font-semibold text-onlan-blue">{t('Рішення', 'Solution')}</dt>
+                                        <dt className="font-semibold text-onlan-blue">
+                                            {item.solutionLabel ?? t('Рішення', 'Solution')}
+                                        </dt>
                                         <dd className="mt-1">{item.solution}</dd>
                                     </div>
                                     {item.result && (

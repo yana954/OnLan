@@ -23,6 +23,20 @@ export type ServiceCase = {
     result?: string;
     /** One-line takeaway shown under the story */
     takeaway?: string;
+    /** Optional route / specs line under the case title */
+    route?: string;
+    /** Label overrides; an empty string hides the label */
+    situationLabel?: string;
+    solutionLabel?: string;
+};
+
+export type ServiceHeroForm = {
+    title?: string;
+    text?: string;
+    routeLabel?: string;
+    routePlaceholder?: string;
+    cargoLabel?: string;
+    cargoPlaceholder?: string;
 };
 
 export type ServiceContent = {
@@ -47,6 +61,10 @@ export type ServiceContent = {
     heroTagline?: string;
     /** Optional override for the benefits section heading */
     benefitsHeading?: string;
+    /** Optional override for the process section heading */
+    processHeading?: string;
+    /** Optional copy/label overrides for the hero request form */
+    heroForm?: ServiceHeroForm;
     /** Real customer cases; the section shows a placeholder while empty */
     cases?: ServiceCase[];
     benefits: ServiceBenefit[];

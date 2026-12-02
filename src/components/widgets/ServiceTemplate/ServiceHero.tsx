@@ -95,6 +95,18 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                             onSubmit={onSubmit}
                             noValidate
                         >
+                            {service.heroForm?.title && (
+                                <div className="mb-5">
+                                    <p className="text-xl font-semibold leading-snug text-white md:text-2xl">
+                                        {service.heroForm.title}
+                                    </p>
+                                    {service.heroForm.text && (
+                                        <p className="mt-2 text-sm font-light leading-relaxed text-onlan-lavender md:text-base">
+                                            {service.heroForm.text}
+                                        </p>
+                                    )}
+                                </div>
+                            )}
                             <div className="flex flex-col gap-4">
                                 <Elements.Input
                                     id={`service-hero-name-${service.slug}`}
@@ -124,9 +136,9 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                                     id={`service-hero-route-${service.slug}`}
                                     name="route"
                                     type="text"
-                                    label={t('Маршрут', 'Route')}
+                                    label={service.heroForm?.routeLabel ?? t('Маршрут', 'Route')}
                                     labelClassName="!text-onlan-white"
-                                    placeholder={t('Наприклад, Шанхай → Київ', 'e.g. Shanghai → Kyiv')}
+                                    placeholder={service.heroForm?.routePlaceholder ?? t('Наприклад, Шанхай → Київ', 'e.g. Shanghai → Kyiv')}
                                     className="w-full"
                                     inputWrapClassName="flex !h-[61px] min-h-[61px] items-center border-onlan-white bg-onlan-white"
                                     inputClassName="w-full !h-full min-h-0 py-0 leading-none"
@@ -136,9 +148,9 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                                     id={`service-hero-weight-${service.slug}`}
                                     name="weight"
                                     type="text"
-                                    label={t('Вага / м³', 'Weight / m³')}
+                                    label={service.heroForm?.cargoLabel ?? t('Вага / м³', 'Weight / m³')}
                                     labelClassName="!text-onlan-white"
-                                    placeholder={t('Наприклад, 1 200 кг / 8 м³', 'e.g. 1,200 kg / 8 m³')}
+                                    placeholder={service.heroForm?.cargoPlaceholder ?? t('Наприклад, 1 200 кг / 8 м³', 'e.g. 1,200 kg / 8 m³')}
                                     className="w-full"
                                     inputWrapClassName="flex !h-[61px] min-h-[61px] items-center border-onlan-white bg-onlan-white"
                                     inputClassName="w-full !h-full min-h-0 py-0 leading-none"

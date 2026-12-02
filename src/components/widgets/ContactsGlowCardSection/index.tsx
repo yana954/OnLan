@@ -2,6 +2,7 @@
 
 import { Elements } from '@/components/elements';
 import { useT } from '@/components/app/LangProvider';
+import { Link } from '@/lib/router';
 
 const GLOW_SIZE = 642;
 
@@ -49,13 +50,12 @@ export function ContactsGlowCardSection() {
                             className="max-w-3xl text-onlan-black"
                         />
 
-                        <Elements.Button
-                            type="button"
-                            variant="ghost"
-                            className="mt-6 h-12 rounded-full border border-onlan-black/15 bg-transparent! px-6 font-semibold text-onlan-black shadow-none hover:bg-onlan-white/40! md:mt-8 md:h-14 md:px-8"
+                        <Link
+                            to="/contacts#contact-form"
+                            className="btn btn-ghost mt-6 h-12 rounded-full border border-onlan-black/15 bg-transparent! px-6 font-semibold text-onlan-black no-underline shadow-none hover:bg-onlan-white/40! md:mt-8 md:h-14 md:px-8"
                         >
                             {t('Зв’язатися зараз', 'Contact us now')}
-                        </Elements.Button>
+                        </Link>
                     </div>
                 </div>
             </div>
