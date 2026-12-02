@@ -29,6 +29,18 @@ const Check = () => (
     </svg>
 );
 
+/** One content row: heading on the left, content on the right; same grid for every block. */
+function Row({ heading, id, children }: { heading: string; id?: string; children: React.ReactNode }) {
+    return (
+        <section className="grid gap-4 py-10 md:grid-cols-[minmax(0,280px)_1fr] md:gap-10 md:py-12 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-16" aria-labelledby={id}>
+            <h2 id={id} className="text-balance text-xl font-bold leading-snug text-onlan-blue md:sticky md:top-28 md:self-start md:text-2xl">
+                {heading}
+            </h2>
+            <div className="min-w-0 max-w-4xl">{children}</div>
+        </section>
+    );
+}
+
 /**
  * `/directions/[slug]` — посадкова сторінка напрямку. Серверний рендер: увесь
  * текст, таблиця та FAQ є в HTML без JavaScript (FAQ — нативні <details>).
@@ -77,13 +89,12 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 </div>
             </section>
 
-            <article className="w-full bg-onlan-white py-12 md:py-16 lg:py-20">
+            <article className="w-full bg-onlan-white py-6 md:py-10 lg:py-14">
                 <div className="container mx-auto px-4">
-                    <div className="mx-auto max-w-5xl divide-y divide-onlan-black/10">
+                    <div className="divide-y divide-onlan-black/10">
                         {direction.sections.map((section) => (
-                            <section key={section.heading} className="grid gap-4 py-8 first:pt-0 md:grid-cols-[minmax(0,300px)_1fr] md:gap-12 md:py-10">
-                                <h2 className="text-balance text-xl font-bold leading-snug text-onlan-blue md:text-2xl">{section.heading}</h2>
-                                <div className="space-y-4">
+                            <Row key={section.heading} heading={section.heading}>
+                                <div className="max-w-3xl space-y-4">
                                     {section.paragraphs.map((paragraph, index) => (
                                         <p
                                             key={paragraph}
@@ -93,71 +104,58 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                                         </p>
                                     ))}
                                 </div>
-                            </section>
+                            </Row>
                         ))}
-                    </div>
 
-                    <section className="mx-auto mt-6 max-w-5xl md:mt-10">
-                        <h2 className="text-2xl font-bold leading-snug text-onlan-blue md:text-3xl">
-                            {t('Способи доставки', 'Ways to deliver')}
-                        </h2>
-                        <ul className={`mt-6 grid list-none gap-5 p-0 ${direction.terms.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
-                            {direction.terms.map((term) => (
-                                <li key={term.mode} className="group relative flex flex-col overflow-hidden rounded-2xl border border-onlan-black/10 bg-onlan-white p-7 transition-shadow hover:shadow-[0_16px_40px_rgba(25,30,70,0.12)]">
-                                    <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-onlan-lime" />
-                                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-onlan-blue/70">{term.time}</p>
-                                    <h3 className="mt-3 text-xl font-bold leading-snug text-onlan-black md:text-2xl">
-                                        <Link to={servicePath(term.serviceSlug)} className="no-underline after:absolute after:inset-0 hover:text-onlan-blue">
-                                            {term.mode}
-                                        </Link>
-                                    </h3>
-                                    <p className="mt-3 flex-1 text-base leading-snug text-onlan-black/65">{term.note}</p>
-                                    <span className="mt-5 text-sm font-semibold text-onlan-blue">
-                                        {t('Про послугу', 'About the service')} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                        <p className="mt-5 text-sm text-onlan-black/60">
-                            {TERMS_DISCLAIMER}
-                        </p>
-                    </section>
+                        <Row heading={t('Способи доставки', 'Ways to deliver')}>
+                            <ul className={`grid list-none gap-5 p-0 ${direction.terms.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
+                                {direction.terms.map((term) => (
+                                    <li key={term.mode} className="group relative flex flex-col overflow-hidden rounded-2xl border border-onlan-black/10 bg-onlan-white p-6 transition-shadow hover:shadow-[0_16px_40px_rgba(25,30,70,0.12)]">
+                                        <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-onlan-lime" />
+                                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-onlan-blue/70">{term.time}</p>
+                                        <h3 className="mt-3 text-xl font-bold leading-snug text-onlan-black">
+                                            <Link to={servicePath(term.serviceSlug)} className="no-underline after:absolute after:inset-0 hover:text-onlan-blue">
+                                                {term.mode}
+                                            </Link>
+                                        </h3>
+                                        <p className="mt-2 flex-1 text-base leading-snug text-onlan-black/65">{term.note}</p>
+                                        <span className="mt-5 text-sm font-semibold text-onlan-blue">
+                                            {t('Про послугу', 'About the service')}{' '}
+                                            <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="mt-5 max-w-3xl text-sm text-onlan-black/60">{TERMS_DISCLAIMER}</p>
+                        </Row>
 
-                    <section className="mx-auto mt-14 max-w-5xl md:mt-16">
-                        <h2 className="text-2xl font-bold leading-snug text-onlan-blue md:text-3xl">
-                            {t('Які документи зазвичай потрібні?', 'Which documents are usually required?')}
-                        </h2>
-                        <ul className="mt-6 grid list-none gap-x-8 gap-y-3 p-0 sm:grid-cols-2">
-                            {direction.documents.map((doc) => (
-                                <li key={doc} className="flex gap-3 rounded-xl border border-onlan-blue/15 px-4 py-3 text-base text-onlan-black/90 md:text-lg">
-                                    <span className="mt-0.5 shrink-0 text-onlan-blue" aria-hidden>✓</span>
-                                    <span>{doc}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
+                        <Row heading={t('Які документи зазвичай потрібні?', 'Which documents are usually required?')}>
+                            <ul className="grid list-none gap-3 p-0 sm:grid-cols-2">
+                                {direction.documents.map((doc) => (
+                                    <li key={doc} className="flex items-center gap-3 rounded-xl border border-onlan-blue/15 px-4 py-3.5 text-base leading-snug text-onlan-black/90">
+                                        <span className="shrink-0 text-onlan-blue" aria-hidden>✓</span>
+                                        <span>{doc}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </Row>
 
-                    <section className="mx-auto mt-14 max-w-5xl md:mt-16" aria-labelledby="dir-faq">
-                        <h2 id="dir-faq" className="text-2xl font-bold leading-snug text-onlan-blue md:text-3xl">
-                            {t('Часті запитання', 'Frequently asked questions')}
-                        </h2>
-                        <div className="mt-6 divide-y divide-onlan-black/10 border-y border-onlan-black/10">
-                            {direction.faq.map((item) => (
-                                <details key={item.question} className="group py-5">
-                                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold text-onlan-black md:text-lg [&::-webkit-details-marker]:hidden">
-                                        {item.question}
-                                        <span aria-hidden className="shrink-0 text-2xl font-light leading-none text-onlan-blue transition-transform group-open:rotate-45">+</span>
-                                    </summary>
-                                    <p className="mt-3 max-w-3xl text-base leading-relaxed text-onlan-black/80">{item.answer}</p>
-                                </details>
-                            ))}
-                        </div>
-                    </section>
+                        <Row heading={t('Часті запитання', 'Frequently asked questions')} id="dir-faq">
+                            <div className="divide-y divide-onlan-black/10 border-y border-onlan-black/10">
+                                {direction.faq.map((item) => (
+                                    <details key={item.question} className="group py-5">
+                                        <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-semibold leading-snug text-onlan-black md:text-lg [&::-webkit-details-marker]:hidden">
+                                            {item.question}
+                                            <span aria-hidden className="shrink-0 text-2xl font-light leading-none text-onlan-blue transition-transform group-open:rotate-45">+</span>
+                                        </summary>
+                                        <p className="mt-3 text-base leading-relaxed text-onlan-black/80">{item.answer}</p>
+                                    </details>
+                                ))}
+                            </div>
+                        </Row>
 
-                    <section className="mx-auto mt-14 grid max-w-5xl gap-8 md:mt-16 md:grid-cols-2">
-                        <div>
-                            <h2 className="text-xl font-bold text-onlan-blue md:text-2xl">{t('Послуги для цього напрямку', 'Services for this route')}</h2>
-                            <ul className="mt-4 flex list-none flex-wrap gap-2 p-0">
+                        <Row heading={t('Послуги для цього напрямку', 'Services for this route')}>
+                            <ul className="flex list-none flex-wrap gap-2 p-0">
                                 {related.map((service) => (
                                     <li key={service.slug}>
                                         <Link
@@ -169,10 +167,10 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                                     </li>
                                 ))}
                             </ul>
-                        </div>
-                        <div>
-                            <h2 className="text-xl font-bold text-onlan-blue md:text-2xl">{t('Інші напрямки', 'Other routes')}</h2>
-                            <ul className="mt-4 flex list-none flex-wrap gap-2 p-0">
+                        </Row>
+
+                        <Row heading={t('Інші напрямки', 'Other routes')}>
+                            <ul className="flex list-none flex-wrap gap-2 p-0">
                                 {otherDirections.map((item) => (
                                     <li key={item.slug}>
                                         <Link
@@ -184,13 +182,13 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                                     </li>
                                 ))}
                             </ul>
-                        </div>
-                    </section>
+                        </Row>
+                    </div>
                 </div>
             </article>
 
             <section className="w-full bg-onlan-lavender/60 py-12 text-onlan-black md:py-16">
-                <div className="container mx-auto flex flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center">
+                <div className="container mx-auto flex flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center md:gap-10">
                     <div className="max-w-2xl">
                         <h2 className="text-balance text-2xl font-bold leading-tight text-onlan-blue md:text-4xl">
                             {t('Розрахуємо доставку для вашого вантажу', 'We will calculate delivery for your cargo')}
