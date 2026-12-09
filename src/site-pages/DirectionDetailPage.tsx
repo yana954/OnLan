@@ -10,6 +10,8 @@ import { useT } from '@/components/app/LangProvider';
 import type { BreadcrumbItem } from '@/lib/routes';
 import { SERVICE_STEP_BACKGROUND_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepBackgrounds';
 import { directionPath, servicePath } from '@/lib/routes';
+import imgChina from '@images/directions/china.webp';
+import { ServiceFaq } from '@/components/widgets/ServiceTemplate/ServiceFaq';
 import { HowItWork } from '@/components/widgets/HowItWork/HowItWork';
 import { SERVICE_STEP_PANEL_IMAGE_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepPanelImages';
 
@@ -25,6 +27,30 @@ const HERO_SERVICE: Record<string, 'automotive' | 'sea-container' | 'air' | 'rai
     usa: 'air',
     ukraine: 'rail',
 };
+
+/** Generated direction photos; directions without one fall back to a service photo. */
+const DIRECTION_HERO_IMAGE: Record<string, string> = {
+    china: imgChina,
+};
+
+const DOC_ICON_PATHS: Record<string, string[]> = {
+    file: ['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z', 'M14 2v6h6', 'M16 13H8', 'M16 17H8', 'M10 9H8'],
+    pen: ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z'],
+    award: ['M12 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12z', 'M15.5 12.9 17 22l-5-3-5 3 1.5-9.1'],
+    truck: ['M10 17h4V5H2v12h3', 'M20 17h2v-3.3a4 4 0 0 0-1.2-2.9L19 9h-5', 'M7.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', 'M17.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
+    barcode: ['M3 5v14', 'M7 5v14', 'M11 5v14', 'M15 5v14', 'M19 5v14', 'M21 5v14'],
+    alert: ['M12 3 2 20h20z', 'M12 10v4', 'M12 17h.01'],
+};
+
+function docIconKey(doc: string): string {
+    const d = doc.toLowerCase();
+    if (/cmr|накладн|транспортн|перевізник/.test(d)) return 'truck';
+    if (/контракт|специфік|contract/.test(d)) return 'pen';
+    if (/сертифікат|eur\.1|походження/.test(d)) return 'award';
+    if (/код|укт/.test(d)) return 'barcode';
+    if (/особлив|adr|реф/.test(d)) return 'alert';
+    return 'file';
+}
 
 const Check = () => (
     <svg aria-hidden viewBox="0 0 20 20" className="mt-1 size-5 shrink-0 text-onlan-lime" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -62,7 +88,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
         .map((slug) => SERVICES.find((service) => service.slug === slug))
         .filter((service): service is (typeof SERVICES)[number] => Boolean(service));
     const cases = collectCases(SERVICES).filter((entry) => direction.caseIds?.includes(entry.id));
-    const heroImage = SERVICE_STEP_BACKGROUND_BY_SLUG[HERO_SERVICE[direction.slug] ?? 'automotive'];
+    const heroImage = DIRECTION_HERO_IMAGE[direction.slug] ?? SERVICE_STEP_BACKGROUND_BY_SLUG[HERO_SERVICE[direction.slug] ?? 'automotive'];
     const otherDirections = DIRECTIONS.filter((item) => item.slug !== direction.slug);
 
     return (
@@ -166,29 +192,25 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                     )}
 
                     <Block eyebrow={t('Документи', 'Documents')} heading={t('Які документи зазвичай потрібні?', 'Which documents are usually required?')}>
-                        <ul className="grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                        <ul className="grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))]">
                             {direction.documents.map((doc) => (
-                                <li key={doc} className="flex items-center gap-3 rounded-xl border border-onlan-blue/15 px-5 py-4 text-base leading-snug text-onlan-black/90">
-                                    <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-onlan-lime text-sm font-bold text-onlan-black" aria-hidden>✓</span>
-                                    <span>{doc}</span>
+                                <li key={doc} className="flex flex-col rounded-2xl border border-onlan-blue/15 bg-onlan-white p-6 md:p-7">
+                                    <span className="flex size-14 items-center justify-center rounded-2xl bg-onlan-lavender/60 text-onlan-blue" aria-hidden>
+                                        <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                                            {DOC_ICON_PATHS[docIconKey(doc)].map((d) => (
+                                                <path key={d} d={d} />
+                                            ))}
+                                        </svg>
+                                    </span>
+                                    <span className="mt-5 text-base font-semibold leading-snug text-onlan-black md:text-lg">{doc}</span>
                                 </li>
                             ))}
                         </ul>
+                        <p className="mt-5 max-w-3xl text-sm text-onlan-black/60">
+                            {t('Точний перелік залежить від вантажу. Менеджер підкаже, що підготувати.', 'The exact list depends on the cargo. A manager will tell you what to prepare.')}
+                        </p>
                     </Block>
 
-                    <Block eyebrow="FAQ" heading={t('Часті запитання', 'Frequently asked questions')} id="dir-faq">
-                        <div className="max-w-4xl divide-y divide-onlan-black/10 border-y border-onlan-black/10">
-                            {direction.faq.map((item) => (
-                                <details key={item.question} className="group py-5">
-                                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-semibold leading-snug text-onlan-black md:text-lg [&::-webkit-details-marker]:hidden">
-                                        {item.question}
-                                        <span aria-hidden className="shrink-0 text-2xl font-light leading-none text-onlan-blue transition-transform group-open:rotate-45">+</span>
-                                    </summary>
-                                    <p className="mt-3 max-w-3xl text-base leading-relaxed text-onlan-black/80">{item.answer}</p>
-                                </details>
-                            ))}
-                        </div>
-                    </Block>
 
                     <section className="grid gap-8 border-t border-onlan-black/10 py-10 md:grid-cols-2 md:py-12">
                         <div>
@@ -219,7 +241,9 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 </div>
             </article>
 
-            <section className="container mx-auto px-4 pb-12 md:px-8 md:pb-20 lg:px-10">
+            <ServiceFaq service={{ slug: `direction-${direction.slug}`, faq: direction.faq }} />
+
+            <section className="container mx-auto px-4 pb-12 md:pb-20">
                 <div className="relative overflow-hidden rounded-3xl bg-onlan-blue px-6 py-10 text-onlan-white md:px-14 md:py-16">
                     <svg
                         aria-hidden

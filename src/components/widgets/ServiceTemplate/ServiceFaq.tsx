@@ -6,7 +6,7 @@ import type { ServiceContent } from '@/types/Service.interface';
 import { useT } from '@/components/app/LangProvider';
 
 interface ServiceFaqProps {
-    service: ServiceContent;
+    service: Pick<ServiceContent, 'slug' | 'faq'>;
 }
 
 export const ServiceFaq = ({ service }: ServiceFaqProps) => {
