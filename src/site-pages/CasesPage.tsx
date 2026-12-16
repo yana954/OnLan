@@ -32,7 +32,7 @@ export default function CasesPage({ breadcrumbs, lang }: Props) {
                     )}
                 </p>
 
-                <CasesGrid entries={cases} allLabel={t('Усі', 'All')} readLabel={t('Читати кейс', 'Read the case')} />
+                <CasesGrid entries={cases} allLabel={t('Усі', 'All')} readLabel={t('Читати кейс', 'Read the case')} showMoreLabel={t('Показати ще', 'Show more')} />
 
                 <p className="mt-10 text-base text-onlan-black/85 md:mt-12 md:text-lg">
                     {t('Схожа ситуація з вашим вантажем?', 'A similar situation with your cargo?')}{' '}

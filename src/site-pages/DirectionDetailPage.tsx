@@ -12,6 +12,7 @@ import { SERVICE_STEP_BACKGROUND_BY_SLUG } from '@/components/widgets/ServicesHo
 import { directionPath, servicePath } from '@/lib/routes';
 import imgChina from '@images/directions/china.webp';
 import { ServiceFaq } from '@/components/widgets/ServiceTemplate/ServiceFaq';
+import { MobileServiceCards } from '@/components/widgets/ServicesHowItWorksSection/MobileServiceCards';
 import { HowItWork } from '@/components/widgets/HowItWork/HowItWork';
 import { SERVICE_STEP_PANEL_IMAGE_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepPanelImages';
 
@@ -150,7 +151,19 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 </div>
             </article>
 
-            <div className="relative w-full">
+            <section className="container mx-auto px-4 py-8 md:hidden">
+                <h2 className="mb-4 text-2xl font-bold text-onlan-blue">{t('Способи доставки', 'Ways to deliver')}</h2>
+                <MobileServiceCards
+                    layout="scroll"
+                    items={direction.terms.map((term) => ({
+                        slug: term.serviceSlug,
+                        title: term.mode,
+                        description: `${term.time}. ${term.note}`,
+                        image: SERVICE_STEP_PANEL_IMAGE_BY_SLUG[term.serviceSlug as keyof typeof SERVICE_STEP_PANEL_IMAGE_BY_SLUG],
+                    }))}
+                />
+            </section>
+            <div className="relative hidden w-full md:block">
                 {direction.terms.map((term, index) => {
                     const slug = term.serviceSlug as keyof typeof SERVICE_STEP_BACKGROUND_BY_SLUG;
                     return (

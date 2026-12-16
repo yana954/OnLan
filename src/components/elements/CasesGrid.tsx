@@ -8,11 +8,15 @@ type Props = {
     entries: CaseEntry[];
     allLabel: string;
     readLabel: string;
+    showMoreLabel?: string;
 };
 
+const MOBILE_LIMIT = 6;
+
 /** Filter chips by service + card grid. All cards are in the server HTML; filtering is progressive. */
-export default function CasesGrid({ entries, allLabel, readLabel }: Props) {
+export default function CasesGrid({ entries, allLabel, readLabel, showMoreLabel = 'Показати ще' }: Props) {
     const [active, setActive] = useState<string>('all');
+    const [expanded, setExpanded] = useState(false);
     const services = Array.from(new Map(entries.map((entry) => [entry.service.slug, entry.service])).values());
     const visible = active === 'all' ? entries : entries.filter((entry) => entry.service.slug === active);
 
@@ -26,7 +30,7 @@ export default function CasesGrid({ entries, allLabel, readLabel }: Props) {
     return (
         <>
             <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={allLabel}>
-                <button type="button" className={chip(active === 'all')} aria-pressed={active === 'all'} onClick={() => setActive('all')}>
+                <button type="button" className={chip(active === 'all')} aria-pressed={active === 'all'} onClick={() => { setActive('all'); setExpanded(false); }}>
                     {allLabel}
                 </button>
                 {services.map((service) => (
@@ -35,7 +39,7 @@ export default function CasesGrid({ entries, allLabel, readLabel }: Props) {
                         type="button"
                         className={chip(active === service.slug)}
                         aria-pressed={active === service.slug}
-                        onClick={() => setActive(service.slug)}
+                        onClick={() => { setActive(service.slug); setExpanded(false); }}
                     >
                         {service.tagLabel}
                     </button>
@@ -43,12 +47,17 @@ export default function CasesGrid({ entries, allLabel, readLabel }: Props) {
             </div>
 
             <ul className="mt-8 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-                {visible.map((entry) => (
-                    <li key={entry.id} className="h-full">
+                {visible.map((entry, index) => (
+                    <li key={entry.id} className={`h-full ${!expanded && index >= MOBILE_LIMIT ? 'hidden md:block' : ''}`}>
                         <CaseCard entry={entry} readLabel={readLabel} />
                     </li>
                 ))}
             </ul>
+            {!expanded && visible.length > MOBILE_LIMIT ? (
+                <button type="button" className="btn btn-outline mt-6 w-full md:hidden" onClick={() => setExpanded(true)}>
+                    {showMoreLabel}
+                </button>
+            ) : null}
         </>
     );
 }
