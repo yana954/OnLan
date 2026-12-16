@@ -44,7 +44,7 @@ function ProcessStepItem({ number, title, description, index }: ProcessStepItemP
     return (
         <li
             ref={itemRef}
-            className="relative flex h-full flex-col rounded-2xl border border-onlan-black/10 bg-onlan-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-700 md:p-7"
+            className="relative flex h-auto w-[78%] shrink-0 snap-start flex-col rounded-2xl md:h-full md:w-auto border border-onlan-black/10 bg-onlan-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-700 md:p-7"
             style={{
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible ? 'translateY(0)' : 'translateY(32px)',
@@ -52,12 +52,12 @@ function ProcessStepItem({ number, title, description, index }: ProcessStepItemP
             }}
         >
             <span
-                className="select-none font-bold tabular-nums leading-none text-onlan-blue [font-size:clamp(2.5rem,10vw,5rem)]"
+                className="select-none font-bold tabular-nums leading-none text-onlan-blue [font-size:clamp(2rem,8vw,5rem)]"
                 aria-hidden
             >
                 {number}
             </span>
-            <h3 className="mt-4 text-lg font-semibold leading-snug text-onlan-black md:text-xl">
+            <h3 className="mt-3 text-lg font-semibold leading-snug text-onlan-black md:text-xl">
                 {title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-onlan-black/80 md:text-base">
@@ -97,7 +97,7 @@ export const ServiceProcess = ({ service }: ServiceProcessProps) => {
                     className="mt-6 max-w-4xl text-balance text-onlan-black"
                 />
 
-                <ol className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+                <ol className="-mx-4 mt-8 flex scroll-px-4 snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-6">
                     {service.process.map((step, index) => (
                         <ProcessStepItem
                             key={step.number}

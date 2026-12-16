@@ -42,12 +42,13 @@ export const ServiceCases = ({ service }: ServiceCasesProps) => {
 
                 <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-10 lg:gap-6">
                     {cases.map((item, index) => (
-                        <CaseCard
-                            key={item.title}
-                            as="h3"
-                            entry={{ id: `${service.slug}-${index + 1}`, service, item }}
-                            readLabel={t('Читати кейс', 'Read the case')}
-                        />
+                        <div key={item.title} className={index >= 2 ? 'hidden md:block' : undefined}>
+                            <CaseCard
+                                as="h3"
+                                entry={{ id: `${service.slug}-${index + 1}`, service, item }}
+                                readLabel={t('Читати кейс', 'Read the case')}
+                            />
+                        </div>
                     ))}
                 </div>
 

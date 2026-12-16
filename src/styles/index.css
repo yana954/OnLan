@@ -209,7 +209,7 @@
 }
 
 @utility btn {
-    @apply font-normal hover:shadow-sm rounded-full;
+    @apply font-normal hover:shadow-sm rounded-full transition-transform duration-200 hover:-translate-y-px;
 
     &.btn-link {
         @apply underline-offset-2;
@@ -890,4 +890,36 @@
 .wheel-spin { transform-box: fill-box; transform-origin: center; animation: wheel-spin 0.7s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
     .scene-far, .scene-near, .scene-road, .truck-bob, .wheel-spin { animation: none; }
+}
+
+
+/* Section reveal on scroll: subtle fade + 18px rise, applied by containers/Section */
+.reveal-pending {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal-pending.reveal-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Dashed route in the CTA globe slowly flows */
+@keyframes route-flow {
+    to { stroke-dashoffset: -56; }
+}
+.route-flow {
+    animation: route-flow 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-pending,
+    .reveal-pending.reveal-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .route-flow {
+        animation: none;
+    }
 }

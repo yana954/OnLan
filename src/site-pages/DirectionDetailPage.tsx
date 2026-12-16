@@ -273,7 +273,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                         <ellipse cx="200" cy="200" rx="130" ry="190" />
                         <line x1="10" y1="200" x2="390" y2="200" />
                         <line x1="200" y1="10" x2="200" y2="390" />
-                        <path d="M70 250 Q140 120 250 150 T330 110" className="text-onlan-lime" stroke="#d5e82d" strokeWidth="2.5" strokeDasharray="6 8" />
+                        <path d="M70 250 Q140 120 250 150 T330 110" className="route-flow text-onlan-lime" stroke="#d5e82d" strokeWidth="2.5" strokeDasharray="6 8" />
                         <circle cx="70" cy="250" r="6" fill="#d5e82d" stroke="none" />
                         <circle cx="330" cy="110" r="6" fill="#d5e82d" stroke="none" />
                     </svg>

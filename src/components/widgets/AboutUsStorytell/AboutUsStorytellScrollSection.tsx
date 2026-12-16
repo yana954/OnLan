@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useContent } from '@/hooks/useContent';
+import { useT } from '@/components/app/LangProvider';
 
 type StoryStep =
     | { id: string; type: 'quote' }
@@ -64,6 +65,50 @@ function StoryStepContent({ step }: { step: StoryStep }) {
     );
 }
 
+function AboutUsStorytellMobile() {
+    const { storytellScroll: S } = useContent();
+    const t = useT();
+    const [expanded, setExpanded] = useState(false);
+
+    return (
+        <section className="container mx-auto px-4 py-10 md:hidden" aria-labelledby="about-us-storytell-mobile-heading">
+            <div className="flex items-center gap-2">
+                <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
+                <div className="rounded-full border border-onlan-black px-3 py-1.5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-onlan-black">{S.eyebrow}</p>
+                </div>
+            </div>
+            <h2 id="about-us-storytell-mobile-heading" className="mt-6 text-balance text-2xl font-semibold leading-tight text-onlan-black">
+                {S.quote}
+            </h2>
+            <div className="mt-5 flex items-center gap-3">
+                <div className="size-10 shrink-0 rounded-full bg-onlan-lime" />
+                <div>
+                    <p className="text-base font-semibold text-onlan-black">{S.authorName}</p>
+                    <p className="mt-0.5 text-xs font-medium uppercase tracking-[0.14em] text-onlan-blue">{S.authorRole}</p>
+                </div>
+            </div>
+            <p className="mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-onlan-blue">{S.rightEyebrow}</p>
+            <p className="mt-3 text-balance text-xl font-semibold leading-snug text-onlan-black">{S.subtitle}</p>
+            <div className="mt-5 flex flex-col gap-4">
+                {S.paragraphs.map((text, index) => (
+                    <p
+                        key={index}
+                        className={`text-base leading-relaxed text-onlan-black/85 ${!expanded && index >= 2 ? 'hidden' : ''}`}
+                    >
+                        {text}
+                    </p>
+                ))}
+            </div>
+            {S.paragraphs.length > 2 && !expanded && (
+                <button type="button" className="btn btn-outline mt-6 w-full" onClick={() => setExpanded(true)}>
+                    {t('Читати далі', 'Read more')}
+                </button>
+            )}
+        </section>
+    );
+}
+
 export function AboutUsStorytellScrollSection() {
     const { storytellScroll: ABOUT_US_STORYTELL_SCROLL } = useContent();
     const STORY_STEPS = useMemo(() => buildSteps(ABOUT_US_STORYTELL_SCROLL.paragraphs), [ABOUT_US_STORYTELL_SCROLL]);
@@ -111,7 +156,9 @@ export function AboutUsStorytellScrollSection() {
     }, [updateActiveStep]);
 
     return (
-        <section className="relative w-full bg-onlan-white" aria-labelledby={headingId}>
+        <>
+        <AboutUsStorytellMobile />
+        <section className="relative hidden w-full bg-onlan-white md:block" aria-labelledby={headingId}>
             <div
                 ref={scrollAreaRef}
                 className="relative"
@@ -168,5 +215,6 @@ export function AboutUsStorytellScrollSection() {
                 </div>
             </div>
         </section>
+        </>
     );
 }

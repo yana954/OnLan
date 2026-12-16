@@ -102,7 +102,7 @@ function CargoCard({ title, route, icon, imageSeed, index }: CargoCardProps) {
     return (
         <li
             ref={cardRef}
-            className="overflow-hidden rounded-[14px] bg-onlan-white text-left shadow-[0_8px_28px_rgba(25,30,70,0.1)] transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(25,30,70,0.16)]"
+            className="w-[78%] shrink-0 snap-start overflow-hidden rounded-[14px] bg-onlan-white text-left sm:w-auto shadow-[0_8px_28px_rgba(25,30,70,0.1)] transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(25,30,70,0.16)]"
             style={{
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
@@ -181,7 +181,7 @@ export const ServiceCargoCards = ({ service }: ServiceCargoCardsProps) => {
                     </h2>
                 </div>
 
-                <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[26px]">
+                <ul className="-mx-4 flex scroll-px-4 snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-[26px]">
                     {section.cards.map((card, index) => (
                         <CargoCard key={card.title} {...card} index={index} />
                     ))}

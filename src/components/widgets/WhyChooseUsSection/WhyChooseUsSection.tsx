@@ -126,7 +126,7 @@ function WhyChooseUsStats() {
 
 function ReasonItem({ item }: { item: Reason }) {
     return (
-        <li className="flex items-center gap-3 sm:gap-4 md:gap-5">
+        <li className={`items-center gap-3 sm:gap-4 md:flex md:gap-5 ${Number(item.num) > 4 ? 'hidden' : 'flex'}`}>
             <span
                 className="shrink-0 font-bold tabular-nums leading-none text-onlan-blue text-[clamp(2.75rem,9vw,122px)] lg:text-[122px]"
                 aria-hidden
@@ -164,8 +164,8 @@ export const WhyChooseUsSection = () => {
                 </div>
 
                 <div className="mt-6 flex w-full flex-col gap-10 md:mt-8 md:flex-row md:items-stretch md:gap-10 lg:gap-14">
-                    <div className="mx-auto w-full max-w-[400px] rounded-2xl md:mx-0">
-                        <Image src={WhyChooseUsImage} alt={t('Автотранспорт для доставки вантажів ONLAN', 'ONLAN truck for cargo delivery')} width={400} height={800} className='w-full h-full object-cover object-center rounded-2xl' />
+                    <div className="mx-auto h-48 w-full max-w-[400px] overflow-hidden rounded-2xl md:mx-0 md:h-auto">
+                        <Image src={WhyChooseUsImage} alt={t('Автотранспорт для доставки вантажів ONLAN', 'ONLAN truck for cargo delivery')} width={400} height={800} className='h-full w-full rounded-2xl object-cover object-center' />
                     </div>
                     <div className="min-w-0 flex-1">
                         <Title
@@ -174,13 +174,13 @@ export const WhyChooseUsSection = () => {
                             type="h2"
                             className="mt-2 w-full min-w-0 max-w-none text-left text-xl! font-bold! leading-snug! text-onlan-black md:mt-3 md:text-2xl! lg:text-4xl! xl:text-[60px]!"
                         />
-                        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:gap-x-12">
-                            <ul className="flex flex-col gap-10 md:gap-12" role="list">
+                        <div className="mt-8 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:gap-x-12">
+                            <ul className="flex flex-col gap-6 md:gap-12" role="list">
                                 {columnLeft.map((item) => (
                                     <ReasonItem key={item.num} item={item} />
                                 ))}
                             </ul>
-                            <ul className="flex flex-col gap-10 md:gap-12" role="list">
+                            <ul className="flex flex-col gap-6 md:gap-12" role="list">
                                 {columnRight.map((item) => (
                                     <ReasonItem key={item.num} item={item} />
                                 ))}

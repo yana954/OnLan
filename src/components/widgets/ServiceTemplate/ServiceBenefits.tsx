@@ -40,7 +40,7 @@ function BenefitStoryItem({ title, description }: BenefitStoryItemProps) {
     }, []);
 
     return (
-        <li ref={itemRef} className="border-t border-onlan-black/10 py-6 md:py-8 lg:py-10">
+        <li ref={itemRef} className="border-t border-onlan-black/10 py-5 md:py-8 lg:py-10">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
                 <h3
                     className="text-xl font-semibold leading-snug text-onlan-black transition-all duration-700 lg:text-2xl"
