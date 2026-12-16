@@ -6,6 +6,8 @@ import LinesSvg from '@icons/Lines.svg';
 import { Elements } from '@elements/index.ts';
 import Title from '@/components/elements/Title';
 import { useLang, useT } from '@/components/app/LangProvider';
+import { FormNotice } from '@/components/elements/FormNotice';
+import { useLeadSubmit } from '@/lib/leadForm';
 
 export function ContactUsSection() {
     const lang = useLang();
@@ -14,16 +16,26 @@ export function ContactUsSection() {
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
     const [accepted, setAccepted] = useState(false);
+    const { status, submit, reset } = useLeadSubmit();
+    const [consentMissing, setConsentMissing] = useState(false);
 
     const onSubmit = useCallback(
-        (e: FormEvent) => {
+        async (e: FormEvent<HTMLFormElement>) => {
             e.preventDefault();
             if (!accepted) {
+                setConsentMissing(true);
                 return;
             }
-            // Підключення API / листа — за потреби
+            setConsentMissing(false);
+            const trap = String(new FormData(e.currentTarget).get('website') ?? '');
+            const ok = await submit({ source: 'home-contact', lang, name, phone, website: trap });
+            if (ok) {
+                setName('');
+                setPhone('');
+                setAccepted(false);
+            }
         },
-        [accepted],
+        [accepted, lang, name, phone, submit],
     );
 
     return (
@@ -69,6 +81,7 @@ export function ContactUsSection() {
                         </p>
 
                         <form className="mt-8 flex w-full flex-col gap-5" onSubmit={onSubmit} noValidate>
+                            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                             <Elements.Input
                                 id="contact-section-name"
                                 name="name"
@@ -77,7 +90,7 @@ export function ContactUsSection() {
                                 labelClassName="!text-onlan-white"
                                 placeholder={t('Наприклад, Олена', 'e.g. Olena')}
                                 value={name}
-                                onChange={(e) => setName(e.target.value)}
+                                onChange={(e) => { setName(e.target.value); reset(); }}
                                 inputWrapClassName="flex !h-[61px] min-h-[61px] items-center bg-onlan-white border-onlan-white"
                                 inputClassName="w-full !h-full min-h-0 py-0 leading-none"
                                 className="w-full"
@@ -90,7 +103,7 @@ export function ContactUsSection() {
                                 labelClassName="!text-onlan-white"
                                 placeholder={t('+380 __ ___ __ __', '+380 __ ___ __ __')}
                                 value={phone}
-                                onChange={(e) => setPhone(e.target.value)}
+                                onChange={(e) => { setPhone(e.target.value); reset(); }}
                                 inputWrapClassName="flex !h-[61px] min-h-[61px] items-center bg-onlan-white border-onlan-white"
                                 inputClassName="w-full !h-full min-h-0 py-0 leading-none"
                                 className="w-full"
@@ -169,10 +182,12 @@ export function ContactUsSection() {
                                 type="submit"
                                 variant="accent"
                                 size="md"
+                                disabled={status === 'sending'}
                                 className="mt-2 h-12 w-full justify-center font-semibold disabled:opacity-50 sm:w-auto sm:min-w-[240px] lg:h-14"
                             >
                                 {t('зв\'яжіться зі мною', 'contact me')}
                             </Elements.Button>
+                            <FormNotice status={consentMissing ? 'consent' : status} />
                         </form>
                     </div>
                 </div>

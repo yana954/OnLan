@@ -6,6 +6,9 @@ import LinesSvg from '@icons/Lines.svg';
 import { Elements } from '@elements/index.ts';
 import Title from '@/components/elements/Title';
 import { useContent } from '@/hooks/useContent';
+import { useLang } from '@/components/app/LangProvider';
+import { FormNotice } from '@/components/elements/FormNotice';
+import { useLeadSubmit } from '@/lib/leadForm';
 
 const INPUT_WRAP_CLASS =
     'flex !h-[61px] min-h-[61px] items-center bg-onlan-white border-onlan-white';
@@ -14,6 +17,9 @@ const TEXTAREA_WRAP_CLASS = 'border-onlan-white bg-onlan-white';
 
 export function ContactsQuoteFormSection() {
     const c = useContent();
+    const lang = useLang();
+    const { status, submit, reset } = useLeadSubmit();
+    const [file, setFile] = useState<File | null>(null);
     const headingId = 'contacts-quote-form-heading';
 
     const [name, setName] = useState('');
@@ -23,14 +29,30 @@ export function ContactsQuoteFormSection() {
     const [message, setMessage] = useState('');
     const [fileName, setFileName] = useState('');
 
-    const onSubmit = useCallback((e: FormEvent) => {
-        e.preventDefault();
-        // Підключення API / листа — за потреби
-    }, []);
+    const onSubmit = useCallback(
+        async (e: FormEvent<HTMLFormElement>) => {
+            e.preventDefault();
+            const trap = String(new FormData(e.currentTarget).get('website') ?? '');
+            const ok = await submit({ source: 'contacts-quote', lang, name, company, email, phone, message, file, website: trap });
+            if (ok) {
+                setName('');
+                setCompany('');
+                setEmail('');
+                setPhone('');
+                setMessage('');
+                setFile(null);
+                setFileName('');
+            }
+        },
+        [lang, name, company, email, phone, message, file, submit],
+    );
 
     const onFileChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
-        setFileName(e.target.files?.[0]?.name ?? '');
-    }, []);
+        const f = e.target.files?.[0] ?? null;
+        setFile(f);
+        setFileName(f?.name ?? '');
+        reset();
+    }, [reset]);
 
     return (
         <section id="contact-form" className="w-full scroll-mt-28 pb-10 md:pb-14" aria-labelledby={headingId}>
@@ -58,6 +80,7 @@ export function ContactsQuoteFormSection() {
                         />
 
                         <form className="mt-7 flex w-full max-w-[624px] flex-col gap-4" onSubmit={onSubmit} noValidate>
+                            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <Elements.Input
                                     id="contacts-quote-name"
@@ -68,7 +91,7 @@ export function ContactsQuoteFormSection() {
                                     labelClassName="!text-onlan-white"
                                     required
                                     value={name}
-                                    onChange={(e) => setName(e.target.value)}
+                                    onChange={(e) => { setName(e.target.value); reset(); }}
                                     inputWrapClassName={INPUT_WRAP_CLASS}
                                     inputClassName="w-full !h-full min-h-0 py-0 leading-none"
                                     className="w-full"
@@ -81,7 +104,7 @@ export function ContactsQuoteFormSection() {
                                     placeholder={c.contactsQuoteForm.placeholders.company}
                                     labelClassName="!text-onlan-white"
                                     value={company}
-                                    onChange={(e) => setCompany(e.target.value)}
+                                    onChange={(e) => { setCompany(e.target.value); reset(); }}
                                     inputWrapClassName={INPUT_WRAP_CLASS}
                                     inputClassName="w-full !h-full min-h-0 py-0 leading-none"
                                     className="w-full"
@@ -98,7 +121,7 @@ export function ContactsQuoteFormSection() {
                                     labelClassName="!text-onlan-white"
                                     required
                                     value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
+                                    onChange={(e) => { setEmail(e.target.value); reset(); }}
                                     inputWrapClassName={INPUT_WRAP_CLASS}
                                     inputClassName="w-full !h-full min-h-0 py-0 leading-none"
                                     className="w-full"
@@ -112,7 +135,7 @@ export function ContactsQuoteFormSection() {
                                     labelClassName="!text-onlan-white"
                                     required
                                     value={phone}
-                                    onChange={(e) => setPhone(e.target.value)}
+                                    onChange={(e) => { setPhone(e.target.value); reset(); }}
                                     inputWrapClassName={INPUT_WRAP_CLASS}
                                     inputClassName="w-full !h-full min-h-0 py-0 leading-none"
                                     className="w-full"
@@ -127,7 +150,7 @@ export function ContactsQuoteFormSection() {
                                 labelClassName="!text-onlan-white"
                                 rows={5}
                                 value={message}
-                                onChange={(e) => setMessage(e.target.value)}
+                                onChange={(e) => { setMessage(e.target.value); reset(); }}
                                 textareaWrapClassName={TEXTAREA_WRAP_CLASS}
                                 textareaClassName="min-h-[140px] resize-y"
                                 className="w-full"
@@ -154,10 +177,12 @@ export function ContactsQuoteFormSection() {
                                 type="submit"
                                 variant="accent"
                                 size="md"
-                                className="mt-2 h-12 w-full justify-center text-base font-semibold no-underline sm:w-auto sm:min-w-[240px] lg:h-14"
+                                disabled={status === 'sending'}
+                                className="mt-2 h-12 w-full justify-center text-base font-semibold no-underline disabled:opacity-50 sm:w-auto sm:min-w-[240px] lg:h-14"
                             >
                                 {c.contactsQuoteForm.submit}
                             </Elements.Button>
+                            <FormNotice status={status} />
                         </form>
                     </div>
                 </div>

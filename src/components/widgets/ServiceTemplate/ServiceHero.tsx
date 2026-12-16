@@ -6,7 +6,9 @@ import type { BreadcrumbItem } from '@/lib/routes';
 import { Breadcrumbs } from '@/components/elements/Breadcrumbs';
 import { Elements } from '@/components/elements';
 import { SERVICE_STEP_BACKGROUND_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepBackgrounds';
-import { useT } from '@/components/app/LangProvider';
+import { useLang, useT } from '@/components/app/LangProvider';
+import { FormNotice } from '@/components/elements/FormNotice';
+import { useLeadSubmit } from '@/lib/leadForm';
 
 interface ServiceHeroProps {
     service: ServiceContent;
@@ -15,10 +17,24 @@ interface ServiceHeroProps {
 
 export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
     const t = useT();
+    const lang = useLang();
+    const { status, submit, reset } = useLeadSubmit();
     const backgroundImageSrc = SERVICE_STEP_BACKGROUND_BY_SLUG[service.slug];
-    const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        // Hook up quote request handling when API is ready.
+        const form = e.currentTarget;
+        const fd = new FormData(form);
+        const get = (k: string) => String(fd.get(k) ?? '');
+        const ok = await submit({
+            source: `service-${service.slug}`,
+            lang,
+            name: get('name'),
+            phone: get('phone'),
+            route: get('route'),
+            weight: get('weight'),
+            website: get('website'),
+        });
+        if (ok) form.reset();
     };
 
     return (
@@ -79,8 +95,10 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                         <form
                             className="w-full rounded-[20px] border border-[#D5E82D] bg-white/10 p-5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.35)] backdrop-blur-[17px] md:p-6"
                             onSubmit={onSubmit}
+                            onChange={reset}
                             noValidate
                         >
+                            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                             {service.heroForm?.title && (
                                 <div className="mb-5">
                                     <p className="text-xl font-semibold leading-snug text-white md:text-2xl">
@@ -147,10 +165,14 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                                 type="submit"
                                 variant="accent"
                                 size="md"
-                                className="mt-6 h-12 w-full justify-center font-semibold lg:h-14"
+                                disabled={status === 'sending'}
+                                className="mt-6 h-12 w-full justify-center font-semibold disabled:opacity-50 lg:h-14"
                             >
                                 {t('Замовити прорахунок', 'Request a quote')}
                             </Elements.Button>
+                            <div className="mt-3">
+                                <FormNotice status={status} />
+                            </div>
                         </form>
                     </div>
                 </div>
