@@ -110,7 +110,7 @@ const Flight = ({ animated }: { animated: boolean }) => {
     );
 };
 
-/** Варіант E: «Привеземо ваш товар будь-куди» — інтерактивний вибір напрямку (авто-перемикання до першого кліку). */
+/** Варіант E: «Привеземо ваш вантаж з будь-якої точки світу» — інтерактивний вибір напрямку (авто-перемикання до першого кліку). */
 export const HomeHeroVariantE = () => {
     const headingId = 'home-hero-heading-e';
     const lang = useLang();
@@ -154,9 +154,9 @@ export const HomeHeroVariantE = () => {
                                 <span className="sr-only">: </span>
                             </span>
                         </span>
-                        <span className="font-semibold">{t('Привеземо ваш товар', 'We’ll bring your goods')}</span>{' '}
-                        <span className="inline-block text-[1.12em] font-extrabold leading-none">
-                            {t('будь-куди', 'anywhere')}
+                        <span className="font-semibold">{t('Привеземо ваш вантаж', 'We’ll bring your cargo')}</span>{' '}
+                        <span className="inline-block text-[1.06em] font-extrabold leading-none">
+                            {t('з будь-якої точки світу', 'from anywhere in the world')}
                         </span>
                     </h1>
                     <p
@@ -167,8 +167,8 @@ export const HomeHeroVariantE = () => {
                             {t('Розмитнимо й доставимо до дверей:', 'We clear customs and deliver to your door:')}
                         </span>{' '}
                         {t(
-                            'авто, море, авіа, залізниця. Оберіть напрямок — покажемо маршрут і орієнтовні терміни.',
-                            'road, sea, air, rail. Choose a direction — we’ll show the route and approximate transit times.',
+                            'авто, море, авіа, залізниця — під ключ. Оберіть напрямок: покажемо маршрут і розрахуємо вартість.',
+                            'road, sea, air, rail — turnkey. Choose a direction: we’ll show the route and calculate the cost.',
                         )}
                     </p>
 
