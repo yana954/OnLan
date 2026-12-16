@@ -4,6 +4,8 @@ import { Link } from '@/lib/router';
 import Breadcrumbs from '@/components/elements/Breadcrumbs';
 import CaseCard from '@/components/elements/CaseCard';
 import { collectCases } from '@/lib/cases';
+import { AnswerRow } from '@/components/elements/AnswerRow';
+import { HScroll } from '@/components/elements/HScroll';
 import type { DirectionContent } from '@/content/directions';
 import { useContent } from '@/hooks/useContent';
 import { useT } from '@/components/app/LangProvider';
@@ -131,19 +133,14 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 <div className="container mx-auto px-4">
                     <Block eyebrow={t('Відповіді', 'Answers')} heading={t('Коротко про головне', 'The essentials')}>
                         <ul className="list-none border-b border-onlan-black/10 p-0">
-                            {direction.sections.map((section) => (
-                                <li key={section.heading} className="border-t border-onlan-black/10 py-6 md:py-8 lg:py-10">
-                                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
-                                        <h3 className="text-balance text-xl font-semibold leading-snug text-onlan-black lg:text-2xl">{section.heading}</h3>
-                                        <div className="max-w-3xl">
-                                            {section.paragraphs.map((paragraph, i) => (
-                                                <p key={paragraph} className={`text-sm leading-relaxed md:text-base lg:text-lg ${i === 0 ? 'text-onlan-black/85' : 'mt-3 text-onlan-black/65'}`}>
-                                                    {paragraph}
-                                                </p>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </li>
+                            {direction.sections.map((section, index) => (
+                                <AnswerRow key={section.heading} heading={section.heading} defaultOpen={index === 0}>
+                                    {section.paragraphs.map((paragraph, i) => (
+                                        <p key={paragraph} className={`text-base leading-relaxed lg:text-lg ${i === 0 ? 'text-onlan-black/85' : 'mt-3 text-onlan-black/65'}`}>
+                                            {paragraph}
+                                        </p>
+                                    ))}
+                                </AnswerRow>
                             ))}
                         </ul>
                     </Block>
@@ -188,20 +185,20 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 <div className="container mx-auto px-4">
                     {cases.length > 0 && (
                         <Block eyebrow={t('Кейси', 'Case studies')} heading={t('Приклади з практики', 'Examples from practice')}>
-                            <ul className="grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+                            <HScroll hideFrom="sm:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-4 overflow-x-auto p-0 px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5">
                                 {cases.map((entry) => (
-                                    <li key={entry.id} className="h-full">
+                                    <li key={entry.id} className="h-full w-[85%] shrink-0 snap-start sm:w-auto">
                                         <CaseCard entry={entry} as="h3" readLabel={t('Читати кейс', 'Read the case')} />
                                     </li>
                                 ))}
-                            </ul>
+                            </HScroll>
                         </Block>
                     )}
 
                     <Block eyebrow={t('Документи', 'Documents')} heading={t('Які документи зазвичай потрібні?', 'Which documents are usually required?')}>
-                        <ul className="grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))]">
+                        <HScroll hideFrom="md:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-3 overflow-x-auto p-0 px-4 pb-3 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:gap-4 md:overflow-visible md:px-0 md:pb-0 md:[grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))]">
                             {direction.documents.map((doc) => (
-                                <li key={doc} className="flex flex-col rounded-2xl border border-onlan-blue/15 bg-onlan-white p-6 md:p-7">
+                                <li key={doc} className="flex w-[70%] shrink-0 snap-start flex-col rounded-2xl border border-onlan-blue/15 bg-onlan-white p-5 md:w-auto md:p-7">
                                     <span className="flex size-14 items-center justify-center rounded-2xl bg-onlan-lavender/60 text-onlan-blue" aria-hidden>
                                         <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                                             {DOC_ICON_PATHS[docIconKey(doc)].map((d) => (
@@ -212,7 +209,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                                     <span className="mt-5 text-base font-semibold leading-snug text-onlan-black md:text-lg">{doc}</span>
                                 </li>
                             ))}
-                        </ul>
+                        </HScroll>
                     </Block>
 
 
@@ -252,7 +249,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                     <svg
                         aria-hidden
                         viewBox="0 0 400 400"
-                        className="pointer-events-none absolute -right-24 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 text-onlan-white/25 md:-right-10 md:h-[34rem] md:w-[34rem]"
+                        className="pointer-events-none absolute -right-24 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 text-onlan-white/10 md:text-onlan-white/25 md:-right-10 md:h-[34rem] md:w-[34rem]"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="1.2"
@@ -264,9 +261,9 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                         <ellipse cx="200" cy="200" rx="130" ry="190" />
                         <line x1="10" y1="200" x2="390" y2="200" />
                         <line x1="200" y1="10" x2="200" y2="390" />
-                        <path d="M70 250 Q140 120 250 150 T330 110" className="route-flow text-onlan-lime" stroke="#d5e82d" strokeWidth="2.5" strokeDasharray="6 8" />
-                        <circle cx="70" cy="250" r="6" fill="#d5e82d" stroke="none" />
-                        <circle cx="330" cy="110" r="6" fill="#d5e82d" stroke="none" />
+                        <path d="M70 250 Q140 120 250 150 T330 110" className="route-flow text-onlan-lime max-md:hidden" stroke="#d5e82d" strokeWidth="2.5" strokeDasharray="6 8" />
+                        <circle cx="70" cy="250" r="6" fill="#d5e82d" stroke="none" className="max-md:hidden" />
+                        <circle cx="330" cy="110" r="6" fill="#d5e82d" stroke="none" className="max-md:hidden" />
                     </svg>
                     <div className="relative z-10 max-w-xl">
                         <h2 className="text-balance text-2xl font-bold leading-tight md:text-4xl">
