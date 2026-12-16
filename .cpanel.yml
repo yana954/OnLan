@@ -1,7 +1,7 @@
 ---
 # cPanel Git deployment for OnLan (Next.js static export → public_html).
 #
-# BEFORE FIRST DEPLOY: replace USERNAME with your cPanel account name.
+# cPanel account: h69208c (main domain onlan.com.ua).
 # The path is usually shown in cPanel → Git Version Control → Deploy.
 #
 # Requirements on the server:
@@ -10,7 +10,7 @@
 #
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/USERNAME/public_html/
+    - export DEPLOYPATH=/home/h69208c/public_html/
     - export NEXT_EXPORT=true
     - export NODE_ENV=production
     - export PATH=/opt/cpanel/ea-nodejs22/bin:/opt/cpanel/ea-nodejs20/bin:/opt/cpanel/ea-nodejs18/bin:$PATH
