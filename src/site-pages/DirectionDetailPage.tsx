@@ -10,12 +10,11 @@ import type { DirectionContent } from '@/content/directions';
 import { useContent } from '@/hooks/useContent';
 import { useT } from '@/components/app/LangProvider';
 import type { BreadcrumbItem } from '@/lib/routes';
-import { SERVICE_STEP_BACKGROUND_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepBackgrounds';
 import { directionPath, servicePath } from '@/lib/routes';
 import imgChina from '@images/directions/china.webp';
 import { ServiceFaq } from '@/components/widgets/ServiceTemplate/ServiceFaq';
+import { SERVICE_STEP_BACKGROUND_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepBackgrounds';
 import { MobileServiceCards } from '@/components/widgets/ServicesHowItWorksSection/MobileServiceCards';
-import { HowItWork } from '@/components/widgets/HowItWork/HowItWork';
 import { SERVICE_STEP_PANEL_IMAGE_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepPanelImages';
 
 type Props = {
@@ -145,56 +144,6 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                         </ul>
                     </Block>
 
-                </div>
-            </article>
-
-            <section className="container mx-auto px-4 py-8 md:hidden">
-                <h2 className="mb-4 text-2xl font-bold text-onlan-blue">{t('Способи доставки', 'Ways to deliver')}</h2>
-                <MobileServiceCards
-                    layout="scroll"
-                    items={direction.terms.map((term) => ({
-                        slug: term.serviceSlug,
-                        title: term.mode,
-                        description: `${term.time}. ${term.note}`,
-                        image: SERVICE_STEP_PANEL_IMAGE_BY_SLUG[term.serviceSlug as keyof typeof SERVICE_STEP_PANEL_IMAGE_BY_SLUG],
-                    }))}
-                />
-            </section>
-            <div className="relative hidden w-full md:block">
-                {direction.terms.map((term, index) => {
-                    const slug = term.serviceSlug as keyof typeof SERVICE_STEP_BACKGROUND_BY_SLUG;
-                    return (
-                        <HowItWork
-                            key={term.mode}
-                            number={String(index + 1).padStart(2, '0')}
-                            slug={term.serviceSlug}
-                            tagLabel={t('Способи доставки', 'Ways to deliver')}
-                            title={term.mode}
-                            description={`${term.time}. ${term.note}`}
-                            iconId="truck"
-                            index={index}
-                            total={direction.terms.length}
-                            backgroundImageSrc={SERVICE_STEP_BACKGROUND_BY_SLUG[slug]}
-                            panelImageSrc={SERVICE_STEP_PANEL_IMAGE_BY_SLUG[slug]}
-                        />
-                    );
-                })}
-            </div>
-
-            <article className="w-full bg-onlan-white py-4 md:py-8">
-                <div className="container mx-auto px-4">
-                    {cases.length > 0 && (
-                        <Block eyebrow={t('Кейси', 'Case studies')} heading={t('Приклади з практики', 'Examples from practice')}>
-                            <HScroll hideFrom="sm:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-4 overflow-x-auto p-0 px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5">
-                                {cases.map((entry) => (
-                                    <li key={entry.id} className="h-full w-[85%] shrink-0 snap-start sm:w-auto">
-                                        <CaseCard entry={entry} as="h3" readLabel={t('Читати кейс', 'Read the case')} />
-                                    </li>
-                                ))}
-                            </HScroll>
-                        </Block>
-                    )}
-
                     <Block eyebrow={t('Документи', 'Documents')} heading={t('Які документи зазвичай потрібні?', 'Which documents are usually required?')}>
                         <HScroll hideFrom="md:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-3 overflow-x-auto p-0 px-4 pb-3 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:gap-4 md:overflow-visible md:px-0 md:pb-0 md:[grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))]">
                             {direction.documents.map((doc) => (
@@ -211,7 +160,40 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                             ))}
                         </HScroll>
                     </Block>
+                </div>
+            </article>
 
+            <section className="w-full bg-onlan-white">
+                <div className="container mx-auto px-4">
+                    <Block eyebrow={t('Доставка', 'Delivery')} heading={t('Способи доставки', 'Ways to deliver')}>
+                        <MobileServiceCards
+                            layout="scroll"
+                            desktop
+                            items={direction.terms.map((term) => ({
+                                slug: term.serviceSlug,
+                                title: term.mode,
+                                description: `${term.time}. ${term.note}`,
+                                image: SERVICE_STEP_PANEL_IMAGE_BY_SLUG[term.serviceSlug as keyof typeof SERVICE_STEP_PANEL_IMAGE_BY_SLUG],
+                            }))}
+                        />
+                    </Block>
+                </div>
+            </section>
+
+            <ServiceFaq service={{ slug: `direction-${direction.slug}`, faq: direction.faq }} />
+            <article className="w-full bg-onlan-white py-4 md:py-8">
+                <div className="container mx-auto px-4">
+                    {cases.length > 0 && (
+                        <Block eyebrow={t('Кейси', 'Case studies')} heading={t('Приклади з практики', 'Examples from practice')}>
+                            <HScroll hideFrom="sm:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-4 overflow-x-auto p-0 px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5">
+                                {cases.map((entry) => (
+                                    <li key={entry.id} className="h-full w-[85%] shrink-0 snap-start sm:w-auto">
+                                        <CaseCard entry={entry} as="h3" readLabel={t('Читати кейс', 'Read the case')} />
+                                    </li>
+                                ))}
+                            </HScroll>
+                        </Block>
+                    )}
 
                     <section className="grid gap-8 border-t border-onlan-black/10 py-10 md:grid-cols-2 md:py-12">
                         <div>
@@ -242,7 +224,6 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 </div>
             </article>
 
-            <ServiceFaq service={{ slug: `direction-${direction.slug}`, faq: direction.faq }} />
 
             <section className="container mx-auto px-4 pb-12 md:pb-20">
                 <div className="relative overflow-hidden rounded-3xl bg-onlan-blue px-6 py-10 text-onlan-white md:px-14 md:py-16">

@@ -100,7 +100,7 @@ const TEXT: Record<string, DirectionText> = {
     europe: {
         label: 'Europe',
         title: 'Freight from Europe to Ukraine',
-        lead: 'We deliver groupage and full loads from suppliers in EU countries by road and, if needed, by rail or air. We take customs clearance on ourselves.',
+        lead: 'We deliver groupage and full loads from suppliers in EU countries by road and, if needed, by rail or air.',
         quick: [
             'Road freight: FTL (full truck) and LTL (groupage)',
             'Body types: curtain-sider, reefer, isothermal',

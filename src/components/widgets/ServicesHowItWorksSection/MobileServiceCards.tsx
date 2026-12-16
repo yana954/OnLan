@@ -17,18 +17,20 @@ type Props = {
     /** `stack` = vertical list (home), `scroll` = horizontal snap row. */
     layout?: 'stack' | 'scroll';
     className?: string;
+    /** Keep the horizontal strip (with hints) on desktop too. */
+    desktop?: boolean;
 };
 
 /** Compact phone-only replacement for the full-screen sticky service panels. */
-export function MobileServiceCards({ items, layout = 'stack', className = '' }: Props) {
+export function MobileServiceCards({ items, layout = 'stack', className = '', desktop = false }: Props) {
     const t = useT();
     const list =
         layout === 'scroll'
-            ? 'flex scroll-px-4 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            ? 'flex scroll-px-4 snap-x snap-mandatory gap-3 md:gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
             : 'grid grid-cols-1 gap-3';
     const Wrap = ({ children }: { children: React.ReactNode }) =>
         layout === 'scroll' ? (
-            <HScroll className={`${list} -mx-4 list-none px-4 ${className}`} hideFrom="md:hidden">
+            <HScroll className={`${list} -mx-4 list-none px-4 ${className}`} hideFrom={desktop ? '' : 'md:hidden'}>
                 {children}
             </HScroll>
         ) : (
@@ -37,7 +39,7 @@ export function MobileServiceCards({ items, layout = 'stack', className = '' }: 
     return (
         <Wrap>
             {items.map((item) => (
-                <li key={item.slug} className={layout === 'scroll' ? 'w-[78%] shrink-0 snap-start' : ''}>
+                <li key={item.slug} className={layout === 'scroll' ? `w-[78%] shrink-0 snap-start ${desktop ? 'md:min-w-[340px] md:flex-1' : ''}` : ''}>
                     <Link
                         to={`/services/${item.slug}`}
                         className="flex h-full flex-col overflow-hidden rounded-2xl border border-onlan-blue/15 bg-onlan-white no-underline"
