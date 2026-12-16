@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { Link } from '@/lib/router';
+import { HScroll } from '@/components/elements/HScroll';
 import { useT } from '@/components/app/LangProvider';
 
 export interface MobileServiceCardItem {
@@ -23,10 +24,18 @@ export function MobileServiceCards({ items, layout = 'stack', className = '' }: 
     const t = useT();
     const list =
         layout === 'scroll'
-            ? 'flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            ? 'flex scroll-px-4 snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
             : 'grid grid-cols-1 gap-3';
+    const Wrap = ({ children }: { children: React.ReactNode }) =>
+        layout === 'scroll' ? (
+            <HScroll className={`${list} -mx-4 list-none px-4 ${className}`} hideFrom="md:hidden">
+                {children}
+            </HScroll>
+        ) : (
+            <ul className={`${list} list-none p-0 ${className}`}>{children}</ul>
+        );
     return (
-        <ul className={`${list} list-none p-0 ${className}`}>
+        <Wrap>
             {items.map((item) => (
                 <li key={item.slug} className={layout === 'scroll' ? 'w-[78%] shrink-0 snap-start' : ''}>
                     <Link
@@ -44,6 +53,6 @@ export function MobileServiceCards({ items, layout = 'stack', className = '' }: 
                     </Link>
                 </li>
             ))}
-        </ul>
+        </Wrap>
     );
 }

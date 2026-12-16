@@ -84,7 +84,7 @@ function Block({ eyebrow, heading, id, children }: { eyebrow: string; heading: s
  */
 export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
     const t = useT();
-    const { services: SERVICES, directions: DIRECTIONS, termsDisclaimer: TERMS_DISCLAIMER } = useContent();
+    const { services: SERVICES, directions: DIRECTIONS } = useContent();
     const related = direction.related
         .map((slug) => SERVICES.find((service) => service.slug === slug))
         .filter((service): service is (typeof SERVICES)[number] => Boolean(service));
@@ -186,8 +186,6 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
 
             <article className="w-full bg-onlan-white py-4 md:py-8">
                 <div className="container mx-auto px-4">
-                    <p className="mt-10 max-w-3xl text-sm text-onlan-black/60">{TERMS_DISCLAIMER}</p>
-
                     {cases.length > 0 && (
                         <Block eyebrow={t('Кейси', 'Case studies')} heading={t('Приклади з практики', 'Examples from practice')}>
                             <ul className="grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
@@ -197,10 +195,6 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                                     </li>
                                 ))}
                             </ul>
-                            <Link to="/cases" className="btn btn-outline mt-8 inline-flex no-underline">
-                                {t('Усі кейси', 'All case studies')}
-                                <span aria-hidden>→</span>
-                            </Link>
                         </Block>
                     )}
 
@@ -219,9 +213,6 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                                 </li>
                             ))}
                         </ul>
-                        <p className="mt-5 max-w-3xl text-sm text-onlan-black/60">
-                            {t('Точний перелік залежить від вантажу. Менеджер підкаже, що підготувати.', 'The exact list depends on the cargo. A manager will tell you what to prepare.')}
-                        </p>
                     </Block>
 
 

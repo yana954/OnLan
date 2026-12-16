@@ -923,3 +923,14 @@
         animation: none;
     }
 }
+
+@keyframes hscroll-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+.hscroll-nudge {
+    animation: hscroll-nudge 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hscroll-nudge { animation: none; }
+}
