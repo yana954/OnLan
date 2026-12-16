@@ -180,7 +180,6 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 </div>
             </section>
 
-            <ServiceFaq service={{ slug: `direction-${direction.slug}`, faq: direction.faq }} />
             <article className="w-full bg-onlan-white py-4 md:py-8">
                 <div className="container mx-auto px-4">
                     {cases.length > 0 && (
@@ -224,6 +223,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 </div>
             </article>
 
+            <ServiceFaq service={{ slug: `direction-${direction.slug}`, faq: direction.faq }} />
 
             <section className="container mx-auto px-4 pb-12 md:pb-20">
                 <div className="relative overflow-hidden rounded-3xl bg-onlan-blue px-6 py-10 text-onlan-white md:px-14 md:py-16">
