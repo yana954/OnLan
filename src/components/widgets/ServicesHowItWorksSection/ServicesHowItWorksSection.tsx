@@ -25,6 +25,7 @@ export function ServicesHowItWorksSection() {
         <section className="container mx-auto px-4 py-10 md:hidden">
             <h2 className="mb-5 text-2xl font-bold text-onlan-blue">{t('Наші послуги', 'Our services')}</h2>
             <MobileServiceCards
+                layout="scroll"
                 items={items.map((item) => ({
                     slug: item.slug,
                     title: item.title,
