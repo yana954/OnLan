@@ -104,7 +104,7 @@ export const ServiceFaq = ({ service }: ServiceFaqProps) => {
                                     className="flex w-full items-center justify-between gap-4 py-5 text-left md:py-6"
                                 >
                                     <span className="text-lg font-semibold leading-snug text-onlan-black md:text-xl">
-                                        {index + 1}. {item.question}
+                                        {item.question}
                                     </span>
 
                                     <span

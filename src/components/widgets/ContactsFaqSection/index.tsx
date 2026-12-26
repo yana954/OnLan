@@ -45,7 +45,7 @@ export function ContactsFaqSection() {
                                     className="flex w-full items-center justify-between gap-4 py-5 text-left md:py-6"
                                 >
                                     <span className="text-base font-semibold leading-snug text-onlan-black md:text-lg">
-                                        {index + 1}. {question}
+                                        {question}
                                     </span>
 
                                     <span
