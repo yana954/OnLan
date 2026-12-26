@@ -26,7 +26,7 @@ async function collectHtmlFiles(dir, base = '') {
 
         if (entry.isDirectory()) {
             files.push(...(await collectHtmlFiles(abs, rel)));
-        } else if (entry.name.endsWith('.html')) {
+        } else if (entry.name.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(entry.name)) {
             files.push({ abs, rel });
         }
     }

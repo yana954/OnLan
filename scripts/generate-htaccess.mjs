@@ -81,6 +81,9 @@ RewriteRule ^(.+)/$ /$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \\s/+(.*?)index(\\.html)?[\\s?] [NC]
 RewriteRule ^ /%1 [R=301,L,NE]
 
+# Google Search Console ownership file must answer 200 at its exact URL (no redirect).
+RewriteRule ^google[0-9a-f]+\\.html$ - [L]
+
 # /about-us.html is the file on disk, /about-us is the canonical URL.
 RewriteCond %{THE_REQUEST} \\s/+([^?\\s]*?)\\.html[\\s?] [NC]
 RewriteRule ^ /%1 [R=301,L,NE]
