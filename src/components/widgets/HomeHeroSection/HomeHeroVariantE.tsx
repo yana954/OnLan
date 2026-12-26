@@ -167,7 +167,7 @@ export const HomeHeroVariantE = () => {
                     </h1>
                     <p
                         style={{ ['--d' as string]: '250ms' }}
-                        className="hero-rise mx-auto mb-7 max-w-[720px] text-balance text-base font-medium leading-snug text-onlan-blue/80 md:text-lg"
+                        className="hero-rise mx-auto mb-7 max-w-[880px] text-balance text-base font-medium leading-snug text-onlan-blue/80 md:text-lg"
                     >
                         <span className="font-bold text-onlan-blue">
                             {t('Менеджер на зв’язку на кожному етапі:', 'Your manager stays in touch at every stage:')}
@@ -213,7 +213,7 @@ export const HomeHeroVariantE = () => {
                     id="dir-panel"
                     role="tabpanel"
                     aria-labelledby={`dir-tab-${current.key}`}
-                    className="hero-reveal relative mt-8 md:mt-14 h-[27rem] overflow-hidden rounded-[24px] shadow-[0_24px_48px_-24px_rgba(44,53,140,0.45)] md:h-[26rem] md:rounded-[36px] min-[1200px]:h-[min(27rem,calc(100dvh-27rem))] min-[1200px]:min-h-[20rem]"
+                    className="hero-reveal relative mt-8 md:mt-14 h-[27rem] overflow-hidden rounded-[24px] shadow-[0_24px_48px_-24px_rgba(44,53,140,0.45)] md:max-[1199px]:h-[26rem] md:rounded-[36px] min-[1200px]:h-[min(27rem,calc(100dvh-34rem))] min-[1200px]:min-h-[20rem]"
                 >
                     {DIRECTIONS.map((d, i) => (
                         <Image
