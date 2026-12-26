@@ -95,29 +95,29 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
 
     return (
         <>
-            <section className="relative w-full overflow-hidden bg-onlan-blue text-onlan-white">
+            <section className="relative w-full overflow-hidden bg-[#0b0b0b] text-onlan-white">
                 <div className="pointer-events-none absolute inset-0" aria-hidden>
                     <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage})` }} />
-                    <div className="absolute inset-0 bg-linear-to-r from-[#2D368B] from-15% via-[#2D368B]/85 via-55% to-[#1a2058]/70" />
+                    <div className="absolute inset-0 bg-black/65 md:bg-transparent md:bg-linear-to-r md:from-black/90 md:from-0% md:via-black/75 md:via-50% md:to-black/30" />
                 </div>
-                <div className="relative container mx-auto py-10 md:py-14 lg:py-20">
-                    <Breadcrumbs items={breadcrumbs} className="text-onlan-white" />
-                    <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+                <div className="relative container mx-auto py-8 md:py-14 lg:py-20">
+                    <Breadcrumbs items={breadcrumbs} className="text-onlan-white/80" />
+                    <div className="mt-5 grid items-center gap-8 md:mt-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
                         <div>
                             <h1 className="text-balance text-3xl font-bold leading-[1.1] md:text-4xl lg:text-5xl">{direction.title}</h1>
-                            <p className="mt-5 max-w-2xl text-base leading-relaxed text-onlan-lavender md:text-lg">{direction.lead}</p>
-                            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                            <p className="mt-4 line-clamp-3 max-w-2xl text-base leading-relaxed text-white/90 md:mt-5 md:line-clamp-none md:text-lg">{direction.lead}</p>
+                            <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
                                 <Link to="/contacts#contact-form" className="btn btn-lime btn-lg no-underline max-sm:w-full sm:btn-xl">
                                     {t('Отримати розрахунок доставки', 'Get a delivery quote')}
                                     <span aria-hidden>→</span>
                                 </Link>
                             </div>
                         </div>
-                        <aside className="rounded-3xl border border-onlan-white/20 bg-onlan-white/10 p-6 backdrop-blur-md md:p-8" aria-label={t('Коротко', 'At a glance')}>
-                            <p className="text-sm font-bold uppercase tracking-[0.14em] text-onlan-lime">{t('Коротко', 'At a glance')}</p>
-                            <ul className="mt-5 grid list-none gap-4 p-0">
+                        <aside className="rounded-[20px] border border-onlan-lime bg-black/35 p-5 backdrop-blur-[17px] md:p-8" aria-label={t('Коротко', 'At a glance')}>
+                            <p className="text-lg font-bold uppercase leading-tight tracking-[0.02em] text-onlan-lime md:text-xl">{t('Коротко', 'At a glance')}</p>
+                            <ul className="mt-4 grid list-none gap-3 p-0 md:mt-5 md:gap-4">
                                 {direction.quick.map((fact) => (
-                                    <li key={fact} className="flex gap-3 text-base leading-snug md:text-lg">
+                                    <li key={fact} className="flex gap-3 text-[15px] leading-snug md:text-lg">
                                         <Check />
                                         <span>{fact}</span>
                                     </li>
