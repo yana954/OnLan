@@ -11,13 +11,28 @@ import { useContent } from '@/hooks/useContent';
 import { useT } from '@/components/app/LangProvider';
 import type { BreadcrumbItem } from '@/lib/routes';
 import { directionPath, servicePath } from '@/lib/routes';
+import imgChina from '@images/directions/china.webp';
 import { ServiceFaq } from '@/components/widgets/ServiceTemplate/ServiceFaq';
+import { SERVICE_STEP_BACKGROUND_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepBackgrounds';
 import { MobileServiceCards } from '@/components/widgets/ServicesHowItWorksSection/MobileServiceCards';
 import { SERVICE_STEP_PANEL_IMAGE_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepPanelImages';
 
 type Props = {
     direction: DirectionContent;
     breadcrumbs: BreadcrumbItem[];
+};
+
+/** Which service photo backs each direction hero (existing site images). */
+const HERO_SERVICE: Record<string, 'automotive' | 'sea-container' | 'air' | 'rail'> = {
+    china: 'sea-container',
+    europe: 'automotive',
+    usa: 'air',
+    ukraine: 'rail',
+};
+
+/** Generated direction photos; directions without one fall back to a service photo. */
+const DIRECTION_HERO_IMAGE: Record<string, string> = {
+    china: imgChina,
 };
 
 const DOC_ICON_PATHS: Record<string, string[]> = {
@@ -75,17 +90,22 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
         .map((slug) => SERVICES.find((service) => service.slug === slug))
         .filter((service): service is (typeof SERVICES)[number] => Boolean(service));
     const cases = collectCases(SERVICES).filter((entry) => direction.caseIds?.includes(entry.id));
+    const heroImage = DIRECTION_HERO_IMAGE[direction.slug] ?? SERVICE_STEP_BACKGROUND_BY_SLUG[HERO_SERVICE[direction.slug] ?? 'automotive'];
     const otherDirections = DIRECTIONS.filter((item) => item.slug !== direction.slug);
 
     return (
         <>
-            <section className="relative w-full overflow-hidden bg-gradient-to-br from-white via-white to-onlan-lavender/40 text-onlan-black">
+            <section className="relative w-full overflow-hidden bg-onlan-blue text-onlan-white">
+                <div className="pointer-events-none absolute inset-0" aria-hidden>
+                    <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage})` }} />
+                    <div className="absolute inset-0 bg-linear-to-r from-[#2D368B] from-15% via-[#2D368B]/85 via-55% to-[#1a2058]/70" />
+                </div>
                 <div className="relative container mx-auto py-10 md:py-14 lg:py-20">
-                    <Breadcrumbs items={breadcrumbs} className="text-onlan-blue" />
+                    <Breadcrumbs items={breadcrumbs} className="text-onlan-white" />
                     <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
                         <div>
-                            <h1 className="text-balance text-3xl font-bold leading-[1.1] text-onlan-blue md:text-4xl lg:text-5xl">{direction.title}</h1>
-                            <p className="mt-5 max-w-2xl text-base leading-relaxed text-onlan-black/70 md:text-lg">{direction.lead}</p>
+                            <h1 className="text-balance text-3xl font-bold leading-[1.1] md:text-4xl lg:text-5xl">{direction.title}</h1>
+                            <p className="mt-5 max-w-2xl text-base leading-relaxed text-onlan-lavender md:text-lg">{direction.lead}</p>
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                                 <Link to="/contacts#contact-form" className="btn btn-lime btn-lg no-underline max-sm:w-full sm:btn-xl">
                                     {t('Отримати розрахунок доставки', 'Get a delivery quote')}
@@ -93,7 +113,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                                 </Link>
                             </div>
                         </div>
-                        <aside className="rounded-3xl border border-onlan-lime bg-onlan-blue p-6 text-onlan-white shadow-[0_24px_48px_-16px_rgba(44,53,140,0.45)] md:p-8" aria-label={t('Коротко', 'At a glance')}>
+                        <aside className="rounded-3xl border border-onlan-white/20 bg-onlan-white/10 p-6 backdrop-blur-md md:p-8" aria-label={t('Коротко', 'At a glance')}>
                             <p className="text-sm font-bold uppercase tracking-[0.14em] text-onlan-lime">{t('Коротко', 'At a glance')}</p>
                             <ul className="mt-5 grid list-none gap-4 p-0">
                                 {direction.quick.map((fact) => (
