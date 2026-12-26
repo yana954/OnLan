@@ -5,7 +5,6 @@ import type { ServiceContent } from '@/types/Service.interface';
 import type { BreadcrumbItem } from '@/lib/routes';
 import { Breadcrumbs } from '@/components/elements/Breadcrumbs';
 import { Elements } from '@/components/elements';
-import { SERVICE_STEP_BACKGROUND_BY_SLUG } from '@/components/widgets/ServicesHowItWorksSection/serviceStepBackgrounds';
 import { useLang, useT } from '@/components/app/LangProvider';
 import { FormNotice } from '@/components/elements/FormNotice';
 import { useLeadSubmit } from '@/lib/leadForm';
@@ -19,7 +18,6 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
     const t = useT();
     const lang = useLang();
     const { status, submit, reset } = useLeadSubmit();
-    const backgroundImageSrc = SERVICE_STEP_BACKGROUND_BY_SLUG[service.slug];
     const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const form = e.currentTarget;
@@ -39,41 +37,30 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
 
     return (
         <section
-            className="relative w-full min-h-[calc(100dvh-5rem)] overflow-x-hidden border-t border-onlan-lime/25 lg:min-h-[calc(100dvh-5rem)]"
-            style={{ backgroundColor: '#2D368B' }}
+            className="relative w-full min-h-[calc(100dvh-5rem)] overflow-x-hidden border-t border-onlan-blue/10 bg-gradient-to-br from-white via-white to-onlan-lavender/40 lg:min-h-[calc(100dvh-5rem)]"
             aria-labelledby={`service-hero-${service.slug}`}
         >
-            {backgroundImageSrc && (
-                <div className="pointer-events-none absolute inset-0" aria-hidden>
-                    <div
-                        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                        style={{ backgroundImage: `url(${backgroundImageSrc})` }}
-                    />
-                    <div className="absolute inset-0 bg-linear-to-br from-[#2D368B]/93 from-8% via-[#2D368B]/72 via-42% to-[#1a2058]/82" />
-                </div>
-            )}
-
             <div className="relative z-1 container mx-auto max-w-7xl py-12 md:py-16 lg:py-24">
                 <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
                     <div className="flex w-full flex-col lg:max-w-[calc(100%-29rem)]">
                         {breadcrumbs && (
-                            <Breadcrumbs items={breadcrumbs} className="text-onlan-lavender" />
+                            <Breadcrumbs items={breadcrumbs} className="text-onlan-blue" />
                         )}
 
                         <h1
                             id={`service-hero-${service.slug}`}
-                            className="mt-6 text-balance text-3xl font-bold leading-tight text-white md:mt-8 md:text-4xl lg:text-[52px] lg:leading-[1.05]"
+                            className="mt-6 text-balance text-3xl font-bold leading-tight text-onlan-blue md:mt-8 md:text-4xl lg:text-[52px] lg:leading-[1.05]"
                         >
                             {service.title}
                         </h1>
 
                         {service.heroTagline && (
-                            <p className="mt-5 max-w-[640px] text-balance text-xl font-semibold leading-snug text-white md:mt-6 md:text-2xl">
+                            <p className="mt-5 max-w-[640px] text-balance text-xl font-semibold leading-snug text-onlan-black md:mt-6 md:text-2xl">
                                 {service.heroTagline}
                             </p>
                         )}
 
-                        <p className="mt-5 max-w-[640px] whitespace-pre-line text-base font-light leading-7 text-onlan-lavender md:mt-6 md:text-lg md:leading-8">
+                        <p className="mt-5 max-w-[640px] whitespace-pre-line text-base font-normal leading-7 text-onlan-black/70 md:mt-6 md:text-lg md:leading-8">
                             {service.lead}
                         </p>
 
@@ -82,7 +69,7 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                                 {service.highlights.slice(0, 3).map((item) => (
                                     <li
                                         key={item}
-                                        className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium leading-snug text-white backdrop-blur-sm md:text-base"
+                                        className="inline-flex rounded-full border border-onlan-blue/20 bg-onlan-blue/5 px-4 py-2 text-sm font-medium leading-snug text-onlan-blue md:text-base"
                                     >
                                         {item}
                                     </li>
@@ -93,7 +80,7 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
 
                     <div className="w-full max-w-full shrink-0 lg:max-w-[464px]">
                         <form
-                            className="w-full rounded-[20px] border border-[#D5E82D] bg-white/10 p-5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.35)] backdrop-blur-[17px] md:p-6"
+                            className="w-full rounded-[20px] border border-[#D5E82D] bg-onlan-blue p-5 shadow-[0_24px_48px_-16px_rgba(44,53,140,0.45)] md:p-6"
                             onSubmit={onSubmit}
                             onChange={reset}
                             noValidate

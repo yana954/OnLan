@@ -142,7 +142,7 @@ function renderCargoHeading(heading: string, highlight: string) {
     return (
         <>
             {heading.slice(0, index)}
-            <span className="text-onlan-lime">{highlight}</span>
+            <span className="underline decoration-onlan-lime-dark decoration-4 underline-offset-[0.2em]">{highlight}</span>
             {heading.slice(index + highlight.length)}
         </>
     );

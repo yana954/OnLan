@@ -9,12 +9,12 @@ import type { HowItWorkProps } from '@/types/HowItWorks.interface';
 /** Easing from reference: cubic-bezier(0.25, 0.46, 0.45, 0.94) */
 const SLIDE_EASE = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
 
-/** Sticky stack panel — brand blue; content tuned for dark background */
-const PANEL_BG = '#2D368B';
+/** Sticky stack panel — white, brand blue accents */
+const PANEL_BG = '#FFFFFF';
 
 export function HowItWork(props: HowItWorkProps) {
     const t = useT();
-    const { index, total, number, title, description, slug, backgroundImageSrc, panelImageSrc } =
+    const { index, total, number, title, description, slug, panelImageSrc } =
         props;
     const serviceHref = `/services/${slug}`;
     const listRef = useRef<HTMLDivElement>(null);
@@ -59,21 +59,18 @@ export function HowItWork(props: HowItWorkProps) {
     return (
         <section
             ref={containerRef}
-            className="sticky top-0 min-h-[85dvh] w-full overflow-hidden border-t border-onlan-lime/25 md:min-h-dvh"
+            className="sticky top-0 min-h-[85dvh] w-full overflow-hidden border-t border-onlan-blue/10 md:min-h-dvh"
             style={{
                 zIndex: 10 + index,
                 backgroundColor: PANEL_BG,
             }}
             aria-labelledby={`service-step-title-${index}`}
         >
-            {/* Photo background + single brand scrim for readable type */}
-            <div className="pointer-events-none absolute inset-0" aria-hidden>
-                <div
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                    style={{ backgroundImage: `url(${backgroundImageSrc})` }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-br from-[#2D368B]/93 from-[8%] via-[#2D368B]/72 via-[42%] to-[#1a2058]/82" />
-            </div>
+            {/* Soft brand wash instead of a photo: keeps the stack light and premium */}
+            <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white via-white to-onlan-lavender/35"
+                aria-hidden
+            />
 
             <div className="relative z-[1] flex min-h-[85dvh] w-full flex-col justify-center md:min-h-dvh">
                 <div className="container mx-auto flex w-full flex-col gap-8 pb-12 pt-4 sm:pb-14 md:gap-10">
@@ -88,14 +85,14 @@ export function HowItWork(props: HowItWorkProps) {
                         >
                             <div className="flex items-center justify-start gap-2">
                                 <div className="w-2 h-2 bg-onlan-lime rounded-full"></div>
-                                <span className="inline-flex w-fit rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-onlan-lime uppercase backdrop-blur-sm md:text-sm">
+                                <span className="inline-flex w-fit rounded-full border border-onlan-blue/20 bg-onlan-blue/5 px-3 py-1.5 text-xs font-semibold tracking-wide text-onlan-blue uppercase md:text-sm">
                                     {t('Наші послуги', 'Our services')}
                                 </span>
                             </div>
 
 
                             <div
-                                className="mt-2 select-none bg-gradient-to-b from-white via-onlan-lavender/90 to-white/20 bg-clip-text font-extrabold leading-[0.9] text-transparent [font-size:clamp(4rem,18vw,8rem)] md:mt-0 lg:text-[11rem]"
+                                className="mt-2 select-none bg-gradient-to-b from-onlan-blue via-onlan-blue/70 to-onlan-lavender/40 bg-clip-text font-extrabold leading-[0.9] text-transparent [font-size:clamp(4rem,18vw,8rem)] md:mt-0 lg:text-[11rem]"
                                 aria-hidden
                             >
                                 {number}
@@ -103,21 +100,21 @@ export function HowItWork(props: HowItWorkProps) {
 
                             <div
                                 ref={listRef}
-                                className="relative mt-4 flex min-h-32 flex-col gap-3.5 border-l border-white/25 pl-6 md:mt-6"
+                                className="relative mt-4 flex min-h-32 flex-col gap-3.5 border-l border-onlan-blue/15 pl-6 md:mt-6"
                             >
                                 <div
                                     ref={indicatorRef}
-                                    className="pointer-events-none absolute left-0 h-3 w-7 -translate-x-[9px] rotate-90 rounded-sm bg-gradient-to-b from-onlan-lime via-white/50 to-transparent shadow-[0_0_14px_rgba(213,232,45,0.45)]"
+                                    className="pointer-events-none absolute left-0 h-3 w-7 -translate-x-[9px] rotate-90 rounded-sm bg-gradient-to-b from-onlan-lime via-onlan-lime/60 to-transparent shadow-[0_0_14px_rgba(186,207,2,0.45)]"
                                     style={{ top: 0 }}
                                     aria-hidden
                                 />
                                 <h2
                                     id={`service-step-title-${index}`}
-                                    className="text-[22px] font-medium leading-snug text-white md:text-[26px] md:leading-8"
+                                    className="text-[22px] font-medium leading-snug text-onlan-black md:text-[26px] md:leading-8"
                                 >
                                     {title}
                                 </h2>
-                                <p className="text-base font-light leading-6 text-onlan-lavender md:text-lg md:leading-7">
+                                <p className="text-base font-normal leading-6 text-onlan-black/70 md:text-lg md:leading-7">
                                     {description}
                                 </p>
                                 <div className="mt-6">
@@ -140,7 +137,7 @@ export function HowItWork(props: HowItWorkProps) {
                                 opacity: isVisible ? 1 : 0,
                             }}
                         >
-                            <div className="relative aspect-[597/543] w-full max-w-[min(100%,520px)] overflow-hidden rounded-[20px] border border-onlan-lime/25 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.35)] md:max-w-[560px]">
+                            <div className="relative aspect-[597/543] w-full max-w-[min(100%,520px)] overflow-hidden rounded-[20px] border border-onlan-blue/10 shadow-[0_24px_48px_-16px_rgba(44,53,140,0.25)] md:max-w-[560px]">
                                 <Image
                                     src={panelImageSrc}
                                     alt={title}
@@ -149,7 +146,7 @@ export function HowItWork(props: HowItWorkProps) {
                                     sizes="(max-width: 768px) 100vw, 560px"
                                 />
                                 <div
-                                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1a2058]/55 via-transparent to-transparent"
+                                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1a2058]/20 via-transparent to-transparent"
                                     aria-hidden
                                 />
                             </div>
