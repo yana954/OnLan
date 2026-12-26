@@ -327,6 +327,7 @@ const TEXT: Record<string, ServiceText> = {
         cases: [
             {
                 title: 'The cargo was offloaded from the planned flight. ONLAN found an alternative the very next day',
+                teaser: 'We checked other airlines’ departures and sent the cargo the very next day.',
                 situation:
                     'An urgent batch of electronic components from China was due to fly to Ukraine on the agreed route. Space on the flight was booked and the cargo had been delivered to the airport. Before departure the airline said some cargo would be moved to the next flight because of lack of space on board, and our shipment was affected too. The airline’s next flight was several days away, and for the client waiting meant missing the agreed delivery dates.',
                 solution:
@@ -749,6 +750,7 @@ const TEXT: Record<string, ServiceText> = {
         cases: [
             {
                 title: 'Furniture delivery from China to Ukraine via Gdańsk',
+                teaser: 'The containers covered most of the overland route by rail, with trucks only for the final leg.',
                 situationLabel: '',
                 situation: 'Two 40′ HQ containers of tables and chairs were shipped by sea from Xingang to Gdańsk. ONLAN organised rail transport to Ternopil, arranged T1 transit to the terminal and the supply of container trucks to the customs post in Khmelnytskyi.',
                 solutionLabel: 'ONLAN solution',
@@ -756,6 +758,7 @@ const TEXT: Record<string, ServiceText> = {
             },
             {
                 title: 'Urgent delivery of industrial inverters from India to Ukraine',
+                teaser: 'The client got the inverters as a priority and saved on road freight thanks to the groupage rate.',
                 route: 'India → Warsaw airport → Ukraine',
                 situationLabel: '',
                 situation: 'To restart a production line, the client urgently needed two industrial inverters. ONLAN organised air freight from India to Warsaw and onward delivery to Ukraine by groupage truck.',

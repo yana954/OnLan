@@ -11,7 +11,8 @@ export default function AboutUsPage() {
             <Containers.Section el={<Widgets.AboutUsStorytellMapSection />} /> */}
             {/* <Containers.Section el={<Widgets.AboutUsCompanyIntro />} /> */}
             <Containers.Section el={<Widgets.AboutUsAdvantagesSection />} />
-            <Containers.Section el={<Widgets.AboutUsHistorySection />} />
+            {/* Company timeline hidden: the old dates (2012, 5 000 shipments) are not confirmed. Restore with real dates.
+            <Containers.Section el={<Widgets.AboutUsHistorySection />} /> */}
             {/* Team block hidden for now — restore when team photos and bios are ready.
             <Containers.Section el={<Widgets.AboutUsTeamSection />} /> */}
             <Containers.Section el={<Widgets.AboutUsValuesSection />} />

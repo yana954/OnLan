@@ -26,7 +26,7 @@ export function firstSentence(text: string): string {
 
 /** One-line outcome for a card: the result if there is one, otherwise the start of the solution. */
 export function caseSummary(item: ServiceCase): string {
-    return firstSentence(item.result ?? item.solution);
+    return item.teaser ?? firstSentence(item.result ?? item.solution);
 }
 
 export function truncate(text: string, max: number): string {
