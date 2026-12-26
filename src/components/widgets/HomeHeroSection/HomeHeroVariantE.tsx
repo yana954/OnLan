@@ -167,7 +167,7 @@ export const HomeHeroVariantE = () => {
                     </h1>
                     <p
                         style={{ ['--d' as string]: '250ms' }}
-                        className="hero-rise mx-auto mb-7 max-w-[880px] text-balance text-base font-medium leading-snug text-onlan-blue/80 md:text-lg"
+                        className="hero-rise mx-auto mb-7 max-w-[880px] text-balance text-base font-medium leading-snug text-onlan-black/70 md:text-lg"
                     >
                         <span className="font-bold text-onlan-blue">
                             {t('Менеджер на зв’язку на кожному етапі:', 'Your manager stays in touch at every stage:')}
