@@ -185,7 +185,7 @@ export function ContactUsSection() {
                                 disabled={status === 'sending'}
                                 className="mt-2 h-12 w-full justify-center font-semibold disabled:opacity-50 sm:w-auto sm:min-w-[240px] lg:h-14"
                             >
-                                {t('зв\'яжіться зі мною', 'contact me')}
+                                {t('Зв’яжіться зі мною', 'Contact me')}
                             </Elements.Button>
                             <FormNotice status={consentMissing ? 'consent' : status} />
                         </form>
