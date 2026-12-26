@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import { getViewportMode, type ViewportMode } from '@/lib/viewport';
 
 export function useViewportMode(): ViewportMode {
-    const [mode, setMode] = useState<ViewportMode>(() =>
-        typeof window !== 'undefined' ? getViewportMode(window.innerWidth) : 'desktop'
-    );
+    // Same value on the server and on the first client render (avoids hydration
+    // mismatches); the effect below syncs it to the real width straight away.
+    const [mode, setMode] = useState<ViewportMode>('desktop');
 
     useEffect(() => {
         const mqTablet = window.matchMedia(`(min-width: ${768}px)`);

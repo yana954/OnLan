@@ -5,6 +5,7 @@ import { Suspense, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Header } from '@/components/elements/Header';
 import { Footer } from '@/components/elements/Footer/Footer';
+import { MobileTabBar } from '@/components/elements/MobileTabBar';
 import ToastProvider from '@/components/elements/Toast/ToastProvider';
 
 interface ClientShellProps {
@@ -31,6 +32,7 @@ export default function ClientShell({ children }: ClientShellProps) {
                 </main>
                 <Footer />
             </div>
+            <MobileTabBar />
         </ToastProvider>
     );
 }

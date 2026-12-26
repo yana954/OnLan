@@ -49,7 +49,7 @@ export const Footer = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-onlan-black/35 to-transparent" />
             </div>
 
-            <div className="relative z-10 container mx-auto w-full px-4 py-10 md:py-14 lg:py-20">
+            <div className="relative z-10 container mx-auto w-full px-4 pb-[calc(8rem+env(safe-area-inset-bottom,0px))] pt-10 md:py-14 lg:py-20">
                 {/* Mobile: stacked · Tablet: brand + 2-col links · Desktop: row + 3-col links */}
                 <div className="flex min-w-0 flex-col gap-10 md:gap-12 lg:flex-row lg:items-start lg:gap-8 xl:gap-10">
                     <div className="max-w-md shrink-0 md:max-w-none lg:max-w-md">
