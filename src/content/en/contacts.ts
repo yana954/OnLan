@@ -128,7 +128,7 @@ export const CONTACTS_FAQ_SECTION_EN: Widen<typeof UkFaq> = {
         {
             question: 'How long does delivery take?',
             answer:
-                'Transit times depend on the route, mode of transport, season and customs clearance. Direct road trips from most EU countries take 3–7 days. For sea, rail and air we give indicative times for your specific shipment after the quote.',
+                'Transit times depend on the route, mode of transport, season and customs clearance. We give indicative times for each mode of transport for your specific shipment after the quote.',
         },
         {
             question: 'Do you work with carriers or look for partners?',

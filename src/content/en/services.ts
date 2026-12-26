@@ -19,7 +19,7 @@ const TEXT: Record<string, ServiceText> = {
             'FTL and LTL shipments with firmly agreed delivery times',
             'Vetted European and Ukrainian carriers selected for every route',
             'A manager always in touch — a real person is responsible for the cargo',
-            'CMR insurance',
+            'Extra insurance on request',
         ],
         benefitsHeading: 'Why choose ONLAN for road freight',
         benefits: [
@@ -28,8 +28,8 @@ const TEXT: Record<string, ServiceText> = {
                 description: 'From light-duty vans to curtain-siders, reefers, container trucks and tankers.',
             },
             {
-                title: 'Own and partner fleet',
-                description: 'A broad network of carriers for fast, flexible shipment organisation.',
+                title: 'Vetted carriers and partners',
+                description: 'We work with a base of vetted carriers and partners and match them to each route.',
             },
             {
                 title: 'Complex cargo — handled',
@@ -62,7 +62,7 @@ const TEXT: Record<string, ServiceText> = {
                 number: '04',
                 title: 'Control and delivery',
                 description:
-                    'We track the shipment along the route, keep you informed on its status and coordinate the truck’s arrival for unloading.',
+                    'Your manager keeps you informed on the shipment’s status and coordinates the truck’s arrival for unloading.',
             },
         ],
         cases: [
@@ -98,7 +98,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'How long does delivery from the EU to Ukraine take?',
                 answer:
-                    'Direct trips from most EU countries take 3–7 days depending on the route, border conditions and unloading windows.',
+                    'It depends on the route, border conditions and unloading windows, so we confirm the time for each shipment. Leave a request and we will calculate it together with the cost.',
             },
             {
                 question: 'Can several shipments be combined in one truck?',
@@ -108,7 +108,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'What about cargo insurance?',
                 answer:
-                    'CMR liability applies as standard. If needed, we arrange an additional policy for the full value.',
+                    'CMR liability applies as standard. We can arrange additional insurance if you need it.',
             },
             {
                 question: 'Do you ship furniture and home goods from Europe?',
@@ -158,9 +158,9 @@ const TEXT: Record<string, ServiceText> = {
                     'Full and groupage container shipping — we choose the format based on volume, weight, route and budget.',
             },
             {
-                title: 'Direct shipping line rates',
+                title: 'We compare routes and rates',
                 description:
-                    'We work with leading container lines and compare the available routes, transit times and freight terms for your specific shipment.',
+                    'We compare the available routes, transit times and shipping-line freight terms for your specific shipment.',
             },
             {
                 title: 'ETD, ETA and free time control',
@@ -230,7 +230,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'Which ports do you work with?',
                 answer:
-                    'Main ones: Odesa, Chornomorsk, Rotterdam, Koper, Gdańsk, Gdynia, Constanța, Bremerhaven. We pick the port with the best connection to the unloading address.',
+                    'Main ones: Odesa, Chornomorsk, Rotterdam, Koper, Gdańsk, Gdynia, Constanța, Bremerhaven. We pick the most convenient port for your unloading address.',
             },
             {
                 question: 'Can I ship LCL without my own container?',
@@ -240,7 +240,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'How long does delivery from China take?',
                 answer:
-                    'Up to 60 days door-to-door, including booking, the voyage, transshipment and last-mile trucking.',
+                    'It depends on booking, the voyage, transshipment and last-mile trucking, so we confirm the time for each shipment after the quote.',
             },
             {
                 question: 'Do you deliver furniture from China?',
@@ -275,7 +275,7 @@ const TEXT: Record<string, ServiceText> = {
             'Airport-to-Airport • Door-to-Door',
             'Flight and AWB status tracking',
         ],
-        benefitsHeading: 'Why businesses trust ONLAN with air freight',
+        benefitsHeading: 'Why businesses choose ONLAN for air freight',
         benefits: [
             {
                 title: 'Speed for critical deadlines',
@@ -353,7 +353,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'How much does air freight cost?',
                 answer:
-                    'The rate depends on weight, dimensions, route, cargo type and urgency. We send a quote within one business day.',
+                    'The rate depends on weight, dimensions, route, cargo type and urgency. We send a quote once we have your cargo details.',
             },
             {
                 question: 'Do you handle DGR?',
@@ -372,7 +372,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'What is the minimum delivery time?',
                 answer:
-                    'It depends on the route and flight. For urgent shipments — from 24–72 hours door-to-door.',
+                    'It depends on the route and flight. For urgent shipments we confirm an indicative time for the specific flight.',
             },
             {
                 question: 'Can I track the AWB status?',
@@ -479,8 +479,8 @@ const TEXT: Record<string, ServiceText> = {
                     'At 1435/1520 interchanges we use transshipment terminals, prepare the documents and monitor storage time.',
             },
             {
-                question: 'Is insurance available?',
-                answer: 'Yes, we arrange insurance matching the real value and nature of the cargo.',
+                question: 'Can I insure the cargo?',
+                answer: 'Yes, if you need insurance we arrange it to match the value and nature of the cargo.',
             },
             {
                 question: 'What do we ship by rail most often?',
@@ -587,7 +587,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'How long does it take to obtain permits?',
                 answer:
-                    'It depends on the country and route. We normally plan 5–15 business days; complex routes take longer.',
+                    'It depends on the country and route. Complex routes take longer, so we give an indicative time after assessing the route.',
             },
             {
                 question: 'Is an escort required?',
@@ -777,7 +777,7 @@ const TEXT: Record<string, ServiceText> = {
                 description: 'We compare delivery options by cost and transit time and propose a solution for your cargo.',
             },
             {
-                title: 'Urgent cargo arrives sooner',
+                title: 'The urgent part ships first',
                 description: 'If needed, we send part of the cargo faster — without overpaying for urgent delivery of the whole shipment.',
             },
             {
@@ -827,7 +827,7 @@ const TEXT: Record<string, ServiceText> = {
             {
                 question: 'Who is responsible for the cargo?',
                 answer:
-                    'OnLan Logistic, as the single forwarder for the route. All communication goes through one manager.',
+                    'An OnLan Logistic manager — a real person — is responsible for the cargo. All communication goes through them.',
             },
             {
                 question: 'What cargo is most often shipped multimodally?',

@@ -167,8 +167,8 @@ const TEXT: Record<string, DirectionText> = {
                 answer: 'Yes, we use reefers and isothermal bodies. We agree the transport temperature in advance, at the quotation stage.',
             },
             {
-                question: 'Is cargo tracked during transport from the EU?',
-                answer: 'Yes. A manager is responsible for your cargo, controls the process and is in touch around the clock, so you can always find out where it is.',
+                question: 'Can I find out where my cargo is during transport from the EU?',
+                answer: 'Yes. A manager is responsible for your cargo, controls the process and is in touch around the clock, so you can always ask where it is.',
             },
             {
                 question: 'Do you handle customs clearance for cargo from the EU?',

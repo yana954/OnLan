@@ -170,7 +170,7 @@ export const WhyChooseUsSection = () => {
                     <div className="min-w-0 flex-1">
                         <Title
                             id="why-choose-heading"
-                            title={t('Як ми вирішуємо ці проблеми', 'How we solve these problems')}
+                            title={t('Як ми працюємо', 'How we work')}
                             type="h2"
                             className="mt-2 w-full min-w-0 max-w-none text-left text-xl! font-bold! leading-snug! text-onlan-black md:mt-3 md:text-2xl! lg:text-4xl! xl:text-[60px]!"
                         />

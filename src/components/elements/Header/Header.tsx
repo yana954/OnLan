@@ -452,7 +452,7 @@ export function Header() {
                             to="/about-us"
                             className="whitespace-nowrap px-1 py-2 text-onlan-blue transition-all rounded-lg hover:text-onlan-black lg:px-2"
                         >
-                            {t('Про Нас', 'About us')}
+                            {t('Про нас', 'About us')}
                         </Link>
                         <ServicesDropdown />
                         <Link
@@ -505,7 +505,7 @@ export function Header() {
                                 className="px-3 py-2 rounded-lg uppercase transition-all hover:bg-onlan-white hover:text-onlan-blue text-center"
                                 onClick={closeMenu}
                             >
-                                {t('Про Нас', 'About us')}
+                                {t('Про нас', 'About us')}
                             </Link>
 
                             <MobileServicesGroup onClose={closeMenu} />

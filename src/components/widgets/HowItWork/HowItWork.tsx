@@ -89,7 +89,7 @@ export function HowItWork(props: HowItWorkProps) {
                             <div className="flex items-center justify-start gap-2">
                                 <div className="w-2 h-2 bg-onlan-lime rounded-full"></div>
                                 <span className="inline-flex w-fit rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-onlan-lime uppercase backdrop-blur-sm md:text-sm">
-                                    {t('Наші Послуги', 'Our services')}
+                                    {t('Наші послуги', 'Our services')}
                                 </span>
                             </div>
 

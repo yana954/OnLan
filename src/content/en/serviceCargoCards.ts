@@ -49,7 +49,7 @@ const TEXT: Record<string, SectionText> = {
         cards: [
             ['Electronics', 'EU • USA • Asia → Ukraine'],
             ['Expensive goods', 'Express door-to-door'],
-            ['Urgent deliveries', '24–72 hours'],
+            ['Urgent deliveries', 'To your deadline'],
             ['Spare parts', 'Europe → Ukraine'],
             ['Product samples', 'Small shipments • fast'],
             ['Small consignments', 'Consolidation at hubs'],

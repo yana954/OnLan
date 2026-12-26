@@ -77,7 +77,7 @@ export function ContactUsSection() {
                             className="text-onlan-white text-[clamp(1.75rem,6vw,3.75rem)] leading-tight"
                         />
                         <p className="mt-3 text-base font-medium text-onlan-lavender md:text-lg">
-                            {t('І отримаєте сервіс, на який можна покластися.', 'And get a service you can rely on.')}
+                            {t('Отримаєте сервіс, на який можна покластися.', 'You get a service you can rely on.')}
                         </p>
 
                         <form className="mt-8 flex w-full flex-col gap-5" onSubmit={onSubmit} noValidate>

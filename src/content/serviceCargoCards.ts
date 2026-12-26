@@ -155,7 +155,7 @@ export const SERVICE_CARGO_SECTIONS: Record<string, ServiceCargoSection> = {
             },
             {
                 title: 'Термінові поставки',
-                route: '24–72 години',
+                route: 'Під ваш строк',
                 icon: 'urgent',
                 imageSeed: 'cargo-air-urgent',
             },
