@@ -14,11 +14,11 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Road freight',
         description:
             'FTL and LTL shipping on international routes. We match the vehicle to your cargo type, plan the route and monitor delivery all the way.',
-        lead: 'Fast road freight between Ukraine and Europe with full control at every stage: FTL and LTL, curtain-siders, reefers and isothermal trucks. A clear schedule and a personal route manager who is in touch around the clock.',
+        lead: 'FTL and LTL road freight between Ukraine and Europe: curtain-siders, reefers, isothermal trucks. A manager in touch around the clock.',
         highlights: [
-            'FTL and LTL shipments with firmly agreed delivery times',
-            'Vetted European and Ukrainian carriers selected for every route',
-            'A manager always in touch — a real person is responsible for the cargo',
+            'FTL and LTL',
+            'Verified carriers',
+            'A real person in touch',
             'Extra insurance on request',
         ],
         benefitsHeading: 'Why choose ONLAN?',
@@ -137,8 +137,7 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Sea and container freight',
         description:
             'FCL and LCL from key ports, work with different container types and a handover to last-mile road delivery.',
-        heroTagline: 'Global routes. Precision in every detail.',
-        lead: 'We organise FCL and LCL shipments through the world’s key ports, coordinating the entire logistics chain: ocean freight, port handling, customs procedures and onward delivery by road or rail.',
+        lead: 'FCL and LCL shipping through the world’s key ports — from freight and customs to onward delivery by road or rail.',
         highlights: [
             'FCL • LCL',
             '20′ • 40′ • 40′HC • Reefer • OOG',
@@ -271,7 +270,7 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Air freight',
         description:
             'Fast international delivery of urgent and valuable cargo. Optimal air routes, customs clearance and control at every stage.',
-        lead: 'Air delivery of urgent and high-value cargo from China, the USA, India, European and other countries to Ukraine. Direct and consolidated flights, optimal routes and cargo control at every stage of the journey.',
+        lead: 'Urgent and high-value cargo from China, the USA, India and Europe to Ukraine. Direct and consolidated flights.',
         highlights: [
             'Express and General Cargo',
             'DGR and special cargo',
@@ -397,11 +396,11 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Rail freight',
         description:
             'From the rail terminal to your business’s door. International container and wagon freight with comprehensive support.',
-        lead: 'International rail freight of container and wagon cargo from China, Asia and Europe to Ukraine.\n\nWe organise the route, terminal handling, customs transit and delivery of the cargo to the final consignee.',
+        lead: 'Container and wagon freight from China, Asia and Europe to Ukraine — through to the final consignee.',
         highlights: [
-            'Container shipping China — Europe — Ukraine',
-            'Covered wagons • flatcars • tank cars',
-            'Multimodal delivery: rail + road',
+            'China — Europe — Ukraine',
+            'Wagons and platforms',
+            'Rail + road',
             'Terminals • transshipment • customs transit',
         ],
         benefitsHeading: 'Why choose ONLAN?',
@@ -514,7 +513,7 @@ const TEXT: Record<string, ServiceText> = {
         tagLabel: 'Project logistics',
         title: 'Oversized cargo',
         description: 'Complex cargo needs precise solutions. We organise the transport of oversized equipment, special machinery and heavy-lift structures.',
-        lead: 'We organise international transport of oversized, heavy and project cargo from countries around the world to Ukraine and in the opposite direction. We select specialised transport, plan the route, arrange the required permits and organise escort.',
+        lead: 'Oversized, heavy and project cargo. Specialised transport, route planning, permits and escort.',
         cases: [
             {
                 title: 'Transporting a power transformer from Poland to Ukraine',
@@ -538,9 +537,9 @@ const TEXT: Record<string, ServiceText> = {
         processHeading: 'Stages of organising oversized transport',
         benefitsHeading: 'Why choose ONLAN?',
         highlights: [
-            'Lowboys • low-loaders • modular platforms',
-            'Route calculation and approval',
-            'Special permits and escort if required',
+            'Lowbeds and platforms',
+            'Route approval',
+            'Permits and escort',
             'Loading schemes • cargo securing',
         ],
         benefits: [
@@ -632,7 +631,7 @@ const TEXT: Record<string, ServiceText> = {
         tagLabel: 'Customs brokerage',
         title: 'Customs clearance',
         description: 'Documents, codes, customs payments — we handle the details so you can focus on your business.',
-        lead: 'We organise customs clearance of imports, exports and transit for businesses. We help determine HS (UKT ZED) codes, prepare documents and calculate customs payments in advance.',
+        lead: 'Customs clearance for imports, exports and transit: HS codes, documents, calculation of duties.',
         cases: [
             {
                 title: 'We helped a client cut customs duty costs',
@@ -661,9 +660,9 @@ const TEXT: Record<string, ServiceText> = {
             cargoPlaceholder: 'e.g. furniture, 2 containers',
         },
         highlights: [
-            'Classification of goods by HS code (UKT ZED)',
-            'Clearance of imports, exports, re-exports and transit',
-            'Preparation and checking of documents',
+            'HS codes',
+            'Import, export, transit',
+            'Document checks',
             'Advice on certificates of origin and tariff preferences',
         ],
         benefits: [
@@ -753,7 +752,7 @@ const TEXT: Record<string, ServiceText> = {
         tagLabel: 'Combined logistics',
         title: 'Multimodal freight',
         description: 'Sea, road, air or rail — we combine transport modes to fit your deadlines and budget.',
-        lead: 'We organise international cargo delivery combining sea, road, rail or air transport. We choose a route to suit your budget and deadlines, and coordinate transshipment and delivery to the consignee’s warehouse.',
+        lead: 'We combine sea, road, rail and air in one route — to suit your budget and deadlines.',
         cases: [
             {
                 title: 'Furniture delivery from China to Ukraine via Gdańsk',
