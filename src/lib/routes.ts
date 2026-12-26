@@ -1,5 +1,5 @@
 import { BLOG_POSTS, type BlogPost } from '@/content/blog';
-import { collectCases, caseSummary, truncate, type CaseEntry } from '@/lib/cases';
+import { collectCases, caseSummary, seoTitlePart, truncate, type CaseEntry } from '@/lib/cases';
 import { DIRECTIONS, type DirectionContent } from '@/content/directions';
 import { BLOG_POSTS_EN } from '@/content/en/blog';
 import { DIRECTIONS_EN } from '@/content/en/directions';
@@ -23,7 +23,7 @@ import { SITE_NAME } from '@/lib/site';
  * date rather than `new Date()` — otherwise every rebuild would claim that all
  * pages changed.
  */
-const CONTENT_LAST_MODIFIED = '2026-12-02';
+const CONTENT_LAST_MODIFIED = '2026-12-26';
 
 /** The blog is built but switched off for now: no nav link, no pages, not in the sitemap. */
 export const BLOG_ENABLED = false;
@@ -230,7 +230,7 @@ export function createCaseRoute(entry: CaseEntry, lang: Lang = 'uk'): SiteRoute 
     return {
         seo: {
             name: entry.item.title,
-            title: `${truncate(entry.item.title, 62 - SITE_NAME.length)} | ${SITE_NAME}`,
+            title: `${entry.item.seoTitle ?? seoTitlePart(entry.item.title, 62 - SITE_NAME.length)} | ${SITE_NAME}`,
             description: truncate(`${entry.item.title}. ${caseSummary(entry.item)}`, 160),
             path: casePath(entry.id),
             ogType: 'article',

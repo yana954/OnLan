@@ -78,6 +78,7 @@ const TEXT: Record<string, ServiceText> = {
             },
             {
                 title: 'Italy → Ukraine: when a groupage shipment became urgent',
+                seoTitle: 'Italy → Ukraine: groupage cargo turned urgent',
                 situation:
                     'A client ordered a batch of components from Italy to Kyiv as part of a groupage load. After loading, it turned out the cargo had to reach customs clearance by a fixed date. Had the critical deadline been known in advance, a separate truck would have been sent straight away.',
                 solution:
@@ -176,6 +177,7 @@ const TEXT: Record<string, ServiceText> = {
         cases: [
             {
                 title: 'How switching from CIF to FOB optimised sea freight from Vietnam',
+                seoTitle: 'CIF to FOB switch: cheaper sea freight',
                 situation:
                     'A client regularly imported frozen seafood from Vietnam in reefer containers on CIF terms. They came to ONLAN for delivery of a container from a European port to Ukraine. During the first shipment it turned out that, because of limited free time, document delays and extra port charges, the real logistics cost was far above the original estimate.',
                 solution:
@@ -185,6 +187,7 @@ const TEXT: Record<string, ServiceText> = {
             },
             {
                 title: 'How changing the arrival port avoided a delivery delay',
+                seoTitle: 'Changing the arrival port to avoid delays',
                 situation:
                     'A client imported industrial equipment from China in a 40′HC container. After departure it became clear that, because of congestion at the planned port and changes to the shipping line’s schedule, onward delivery to Ukraine could be seriously delayed.',
                 solution:
@@ -327,6 +330,7 @@ const TEXT: Record<string, ServiceText> = {
         cases: [
             {
                 title: 'The cargo was offloaded from the planned flight. ONLAN found an alternative the very next day',
+                seoTitle: 'Cargo offloaded from flight: alternative found',
                 teaser: 'We checked other airlines’ departures and sent the cargo the very next day.',
                 situation:
                     'An urgent batch of electronic components from China was due to fly to Ukraine on the agreed route. Space on the flight was booked and the cargo had been delivered to the airport. Before departure the airline said some cargo would be moved to the next flight because of lack of space on board, and our shipment was affected too. The airline’s next flight was several days away, and for the client waiting meant missing the agreed delivery dates.',
@@ -335,6 +339,7 @@ const TEXT: Record<string, ServiceText> = {
             },
             {
                 title: 'Part of the cargo wasn’t ready. How ONLAN avoided delaying the whole shipment',
+                seoTitle: 'Partial cargo not ready: no delay to shipment',
                 situation:
                     'Before an air shipment from the USA, the supplier said part of the order would be ready later. Waiting meant losing the booked flight and changing the delivery dates for the whole consignment.',
                 solution:
@@ -453,6 +458,7 @@ const TEXT: Record<string, ServiceText> = {
             },
             {
                 title: 'No space on the nearest train — we found an alternative terminal',
+                seoTitle: 'No space on the train: alternative route',
                 situation:
                     'A container had to be sent from Europe to Ukraine, but the nearest rail service had no free space. Waiting for the next departure would have changed the agreed delivery dates.',
                 solution:
@@ -637,6 +643,7 @@ const TEXT: Record<string, ServiceText> = {
             },
             {
                 title: 'We fixed a document error and delivered the cargo to Ukraine',
+                seoTitle: 'Document error fixed, cargo delivered',
                 situation: 'When transporting transformers from Turkey, the export declaration wrongly stated 2 packages instead of 5. Because of the discrepancy, further transport required the documents to be reissued.',
                 solutionLabel: 'Our solution',
                 solution: 'We coordinated with the Turkish broker the correction of the export documents, the cancellation of two T1 declarations and the subsequent customs clearance of the cargo.',
@@ -758,6 +765,7 @@ const TEXT: Record<string, ServiceText> = {
             },
             {
                 title: 'Urgent delivery of industrial inverters from India to Ukraine',
+                seoTitle: 'Inverters from India: urgent delivery',
                 teaser: 'The client got the inverters as a priority and saved on road freight thanks to the groupage rate.',
                 route: 'India → Warsaw airport → Ukraine',
                 situationLabel: '',

@@ -23,6 +23,8 @@ export type ServiceCase = {
     result?: string;
     /** Optional one-line card teaser on /cases; falls back to result, then solution */
     teaser?: string;
+    /** Optional short <title> part for /cases/[slug] (≤ ~48 chars) */
+    seoTitle?: string;
     /** One-line takeaway shown under the story */
     takeaway?: string;
     /** Optional route / specs line under the case title */

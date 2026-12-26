@@ -60,6 +60,7 @@ function useCountUp(target: number, active: boolean, durationMs = 2000) {
     return value;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function WhyChooseUsStats() {
     const t = useT();
     const wrapRef = useRef<HTMLDivElement>(null);
@@ -204,7 +205,8 @@ export const WhyChooseUsSection = () => {
                 </div>
             </div>
 
-            <WhyChooseUsStats />
+            {/* Блок «99% / 98%» прихований: цифри не підтверджені командою. Повернути, коли будуть реальні. */}
+            {/* <WhyChooseUsStats /> */}
         </section>
     );
 };

@@ -29,6 +29,19 @@ export function caseSummary(item: ServiceCase): string {
     return item.teaser ?? firstSentence(item.result ?? item.solution);
 }
 
+/** SEO title for a case: first sentence, cut on a word boundary (no ellipsis). */
+export function seoTitlePart(title: string, max: number): string {
+    const first = title.split(/(?<=[.!?])\s/)[0]!.replace(/[.!?]+$/, '');
+    const base = first.length >= 25 ? first : title;
+    if (base.length <= max) return base;
+    const cut = base.slice(0, max + 1);
+    let out = cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '');
+    // Don't leave a dangling preposition / auxiliary word at the end.
+    const dangling = /\s(?:\S{1,3}|став|через|допомогла|коли|how|when|that|from|via|and|the|an|did|was|became|helped|optimised|delivered)$/i;
+    while (dangling.test(out) && out.length > 20) out = out.replace(dangling, '').replace(/[\s,;:—–-]+$/, '');
+    return out;
+}
+
 export function truncate(text: string, max: number): string {
     return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
 }
