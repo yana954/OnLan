@@ -403,7 +403,7 @@ export function Header() {
                         aria-label={t('OnLan Logistic — на головну', 'OnLan Logistic — home')}
                         onClick={closeMenu}
                     >
-                        <Icon src={OnlanLogo} className="h-10 w-10" />
+                        <Icon src={OnlanLogo} className="block h-[53px] w-[117px] [&_svg]:h-full [&_svg]:w-full [&>div]:h-full" />
                     </Link>
                     <button
                         onClick={toggleMenu}

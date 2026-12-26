@@ -1,6 +1,6 @@
 'use client';
 
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import type { ServiceContent } from '@/types/Service.interface';
 import type { BreadcrumbItem } from '@/lib/routes';
 import { Breadcrumbs } from '@/components/elements/Breadcrumbs';
@@ -19,6 +19,7 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
     const t = useT();
     const lang = useLang();
     const { status, submit, reset } = useLeadSubmit();
+    const [formOpen, setFormOpen] = useState(false);
     const backgroundImageSrc = SERVICE_STEP_BACKGROUND_BY_SLUG[service.slug];
     const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -39,8 +40,8 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
 
     return (
         <section
-            className="relative w-full min-h-[calc(100dvh-5rem)] overflow-x-hidden border-t border-onlan-lime/25 lg:min-h-[calc(100dvh-5rem)]"
-            style={{ backgroundColor: '#2D368B' }}
+            className="relative w-full overflow-x-hidden border-t border-onlan-lime/25 lg:min-h-[calc(100dvh-5rem)]"
+            style={{ backgroundColor: '#0b0b0b' }}
             aria-labelledby={`service-hero-${service.slug}`}
         >
             {backgroundImageSrc && (
@@ -49,11 +50,11 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                         style={{ backgroundImage: `url(${backgroundImageSrc})` }}
                     />
-                    <div className="absolute inset-0 bg-linear-to-r from-[#232a75]/96 from-0% via-[#2D368B]/88 via-55% to-[#1a2058]/78" />
+                    <div className="absolute inset-0 bg-black/65 md:bg-transparent md:bg-linear-to-r md:from-black/90 md:from-0% md:via-black/80 md:via-50% md:to-black/25" />
                 </div>
             )}
 
-            <div className="relative z-1 container mx-auto max-w-7xl py-12 md:py-16 lg:py-24">
+            <div className="relative z-1 container mx-auto max-w-7xl py-8 md:py-16 lg:py-24">
                 <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
                     <div className="flex w-full flex-col lg:max-w-[calc(100%-29rem)]">
                         {breadcrumbs && (
@@ -62,42 +63,57 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
 
                         <h1
                             id={`service-hero-${service.slug}`}
-                            className="mt-6 text-balance text-3xl font-bold leading-tight text-white md:mt-8 md:text-4xl lg:text-[52px] lg:leading-[1.05]"
+                            className="mt-4 text-balance text-3xl font-bold leading-tight text-white md:mt-8 md:text-4xl lg:text-[52px] lg:leading-[1.05]"
                         >
                             {service.title}
                         </h1>
 
                         {service.heroTagline && (
-                            <p className="mt-5 max-w-[640px] text-balance text-xl font-semibold leading-snug text-white md:mt-6 md:text-2xl">
+                            <p className="mt-5 hidden max-w-[640px] text-balance text-xl font-semibold leading-snug text-white md:mt-6 md:block md:text-2xl">
                                 {service.heroTagline}
                             </p>
                         )}
 
-                        <p className="mt-5 max-w-[640px] whitespace-pre-line text-base font-normal leading-7 text-white/90 md:mt-6 md:text-lg md:leading-8">
+                        <p className="mt-4 line-clamp-3 max-w-[640px] whitespace-pre-line text-base font-normal leading-7 text-white/90 md:line-clamp-none md:mt-6 md:text-lg md:leading-8">
                             {service.lead}
                         </p>
 
                         {service.highlights.length > 0 && (
-                            <ul className="mt-7 flex w-full max-w-[720px] flex-wrap gap-3 md:mt-8">
-                                {service.highlights.slice(0, 3).map((item) => (
+                            <ul className="mt-5 flex w-full max-w-[720px] flex-wrap gap-x-4 gap-y-2.5 md:mt-8 md:gap-y-3">
+                                {service.highlights.slice(0, 3).map((item, i) => (
                                     <li
                                         key={item}
-                                        className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium leading-snug text-white backdrop-blur-sm md:text-base"
+                                        className={`${i > 1 ? 'max-md:hidden ' : ''}inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-white md:text-sm`}
                                     >
-                                        {item}
+                                        <span className="size-2 shrink-0 rounded-full bg-onlan-lime" aria-hidden />
+                                        <span className="rounded-full border border-white/70 px-3 py-1.5">{item}</span>
                                     </li>
                                 ))}
                             </ul>
                         )}
                     </div>
 
-                    <div className="w-full max-w-full shrink-0 lg:max-w-[464px]">
+                    <div className="w-full md:hidden">
+                        {!formOpen && (
+                            <button
+                                type="button"
+                                onClick={() => setFormOpen(true)}
+                                className="flex h-13 w-full items-center justify-center gap-2 rounded-full bg-onlan-lime px-6 text-base font-semibold text-onlan-blue"
+                            >
+                                {t('Замовити розрахунок', 'Request a quote')}
+                                <span aria-hidden>→</span>
+                            </button>
+                        )}
+                    </div>
+
+                    <div className={`${formOpen ? '' : 'max-md:hidden '}w-full max-w-full shrink-0 lg:max-w-[464px]`}>
                         <form
-                            className="w-full rounded-[20px] border border-[#D5E82D] bg-white/10 p-5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.35)] backdrop-blur-[17px] md:p-6"
+                            className="w-full rounded-[20px] border border-[#D5E82D] bg-black/35 p-5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.35)] backdrop-blur-[17px] md:p-6"
                             onSubmit={onSubmit}
                             onChange={reset}
                             noValidate
                         >
+                            <p className="mb-4 text-lg font-bold uppercase leading-tight tracking-[0.02em] text-onlan-lime md:text-xl">{t('Замовити розрахунок', 'Request a quote')}</p>
                             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                             {service.heroForm?.title && (
                                 <div className="mb-5">
