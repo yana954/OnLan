@@ -29,8 +29,6 @@ const REASONS: Record<'uk' | 'en', Reason[]> = {
     ],
 };
 
-const columnLeftNums = new Set(['01', '03', '05']);
-
 function useCountUp(target: number, active: boolean, durationMs = 2000) {
     const [value, setValue] = useState(0);
 
@@ -148,8 +146,6 @@ export const WhyChooseUsSection = () => {
     const lang = useLang();
     const t = useT();
     const reasons = REASONS[lang];
-    const columnLeft = reasons.filter((r) => columnLeftNums.has(r.num));
-    const columnRight = reasons.filter((r) => !columnLeftNums.has(r.num));
 
     return (
         <section className="w-full py-10" aria-labelledby="why-choose-heading">
@@ -174,18 +170,11 @@ export const WhyChooseUsSection = () => {
                             type="h2"
                             className="mt-2 w-full min-w-0 max-w-none text-left text-xl! font-bold! leading-snug! text-onlan-black md:mt-3 md:text-2xl! lg:text-4xl! xl:text-[60px]!"
                         />
-                        <div className="mt-8 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:gap-x-12">
-                            <ul className="flex flex-col gap-6 md:gap-12" role="list">
-                                {columnLeft.map((item) => (
-                                    <ReasonItem key={item.num} item={item} />
-                                ))}
-                            </ul>
-                            <ul className="flex flex-col gap-6 md:gap-12" role="list">
-                                {columnRight.map((item) => (
-                                    <ReasonItem key={item.num} item={item} />
-                                ))}
-                            </ul>
-                        </div>
+                        <ul className="mt-8 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:gap-x-12" role="list">
+                            {reasons.map((item) => (
+                                <ReasonItem key={item.num} item={item} />
+                            ))}
+                        </ul>
 
                         <div className="mt-10 md:mt-12">
                             <Link to="/contacts#contact-form" className="inline-flex w-full sm:w-auto">

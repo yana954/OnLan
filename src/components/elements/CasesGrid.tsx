@@ -21,7 +21,7 @@ export default function CasesGrid({ entries, allLabel, readLabel, showMoreLabel 
     const visible = active === 'all' ? entries : entries.filter((entry) => entry.service.slug === active);
 
     const chip = (selected: boolean) =>
-        `rounded-full border px-4 py-2 text-sm font-semibold transition-colors md:text-base ${
+        `shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors md:text-base ${
             selected
                 ? 'border-onlan-blue bg-onlan-blue text-onlan-white'
                 : 'border-onlan-blue/25 bg-onlan-white text-onlan-blue hover:bg-onlan-lavender'
@@ -29,7 +29,7 @@ export default function CasesGrid({ entries, allLabel, readLabel, showMoreLabel 
 
     return (
         <>
-            <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={allLabel}>
+            <div className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label={allLabel}>
                 <button type="button" className={chip(active === 'all')} aria-pressed={active === 'all'} onClick={() => { setActive('all'); setExpanded(false); }}>
                     {allLabel}
                 </button>

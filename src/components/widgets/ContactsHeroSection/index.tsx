@@ -54,10 +54,10 @@ export function ContactsHeroSection() {
 
     return (
         <section
-            className="relative z-0 mx-auto min-h-[75vh] w-full max-w-7xl overflow-hidden bg-onlan-white md:min-h-[90vh]"
+            className="relative z-0 mx-auto min-h-[460px] w-full max-w-7xl overflow-hidden bg-onlan-white md:min-h-[90vh]"
             aria-labelledby={headingId}
         >
-            <div className="container relative mx-auto flex min-h-[75vh] items-center py-8 md:min-h-[90vh] md:py-10 lg:py-12">
+            <div className="container relative mx-auto flex min-h-[460px] items-center py-8 md:min-h-[90vh] md:py-10 lg:py-12">
                 <div
                     className="pointer-events-none absolute right-0 top-0 z-0 aspect-[830/890] h-[45vh] w-auto max-w-[min(85vw,calc(100%-1rem))] sm:h-[55vh] md:h-[70vh] md:max-w-[min(70vw,900px)] lg:h-[90vh]"
                     aria-hidden

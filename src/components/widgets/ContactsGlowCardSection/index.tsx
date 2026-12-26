@@ -21,7 +21,7 @@ export function ContactsGlowCardSection() {
     return (
         <section className="w-full bg-onlan-white pb-10 md:pb-14 lg:pb-20">
             <div className="container mx-auto">
-                <div className="relative isolate h-[360px] overflow-hidden rounded-2xl border border-onlan-black/10 bg-onlan-white md:h-[460px] lg:h-[560px]">
+                <div className="relative isolate h-[240px] overflow-hidden rounded-2xl border border-onlan-black/10 bg-onlan-white md:h-[460px] lg:h-[560px]">
                     <span
                         aria-hidden
                         className="pointer-events-none absolute rounded-full"

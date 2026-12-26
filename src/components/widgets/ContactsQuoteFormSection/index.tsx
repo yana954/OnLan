@@ -157,7 +157,8 @@ export function ContactsQuoteFormSection() {
                             />
 
                             <div className="flex flex-col gap-2">
-                                <label className="label relative inline-flex w-fit cursor-pointer !text-onlan-white hover:opacity-80">
+                                <label className="relative inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-dashed border-onlan-white/60 px-4 py-2.5 text-sm font-medium text-onlan-white transition-colors hover:border-onlan-lime hover:text-onlan-lime">
+                                    <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" /></svg>
                                     {c.contactsQuoteForm.fields.file}
                                     <input
                                         type="file"

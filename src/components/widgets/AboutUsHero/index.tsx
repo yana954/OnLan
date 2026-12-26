@@ -18,7 +18,7 @@ const ICON_CIRCLE = 'flex size-14 shrink-0 items-center justify-center rounded-f
  * therefore a single `h1`: «ONLAN Logistic — надійний логістичний партнер для
  * бізнесу». The line wrappers are inline elements so the markup stays valid.
  */
-const HEADLINE_LINE = 'font-semibold leading-tight text-4xl md:text-5xl lg:text-[46px] xl:text-[50px]';
+const HEADLINE_LINE = 'font-semibold leading-tight text-[28px] sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[50px]';
 
 export const AboutUsHero = () => {
     const t = useT();
@@ -48,7 +48,7 @@ export const AboutUsHero = () => {
 
                             <span className="mt-1 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                                 <span
-                                    className={`${HEADLINE_LINE} text-balance uppercase font-bold! tracking-tight text-onlan-black`}
+                                    className={`${HEADLINE_LINE} text-balance text-center uppercase font-bold! tracking-tight text-onlan-black sm:text-left`}
                                 >
                                     {t('— надійний', '— a reliable')}
                                 </span>
@@ -58,12 +58,12 @@ export const AboutUsHero = () => {
                             </span>
 
                             <span className="mt-1 flex min-w-0 items-center justify-center sm:justify-start">
-                                <span className={`${HEADLINE_LINE} text-balance uppercase font-bold! text-onlan-black`}>
+                                <span className={`${HEADLINE_LINE} text-balance text-center uppercase font-bold! text-onlan-black sm:text-left`}>
                                     {t('логістичний партнер', 'logistics partner')}
                                 </span>
                             </span>
                             <span className="mt-1 flex items-center justify-center sm:justify-end">
-                                <span className={`${HEADLINE_LINE} text-balance uppercase font-bold! text-onlan-blue`}>
+                                <span className={`${HEADLINE_LINE} text-balance text-center uppercase font-bold! text-onlan-blue sm:text-left`}>
                                     {t('для бізнесу', 'for business')}
                                 </span>
                             </span>

@@ -53,13 +53,6 @@ export function HScroll({ as: Tag = 'ul', className, hideFrom = 'md:hidden', chi
         };
     }, [update]);
 
-    const next = () => {
-        const el = ref.current;
-        const first = el?.children[0] as HTMLElement | undefined;
-        if (!el || !first) return;
-        el.scrollBy({ left: first.offsetWidth + 16, behavior: 'smooth' });
-    };
-
     const showHints = scrollable && count > 1;
 
     return (
@@ -72,20 +65,10 @@ export function HScroll({ as: Tag = 'ul', className, hideFrom = 'md:hidden', chi
                     {!atEnd && (
                         <>
                             <div
-                                className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-onlan-white to-transparent"
+                                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-onlan-white to-transparent"
                                 style={{ bottom: '1.5rem' }}
                                 aria-hidden
                             />
-                            <button
-                                type="button"
-                                onClick={next}
-                                aria-label="Next"
-                                className="hscroll-nudge absolute right-2 top-[40%] flex size-10 items-center justify-center rounded-full border border-onlan-blue/15 bg-onlan-white text-onlan-blue shadow-md"
-                            >
-                                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                                    <path d="M9 5l7 7-7 7" />
-                                </svg>
-                            </button>
                         </>
                     )}
                     <div className="mt-1 flex justify-center gap-1.5" aria-hidden>

@@ -78,14 +78,14 @@ export function AboutUsStorytellScrollSection() {
         }
 
         const rect = scrollArea.getBoundingClientRect();
-        const stepHeight = window.innerHeight;
+        const stepHeight = window.innerHeight * (window.innerWidth < 768 ? 0.6 : 1);
 
         if (rect.top > 0) {
             setActiveStep(0);
             return;
         }
 
-        if (rect.bottom <= stepHeight) {
+        if (rect.bottom <= window.innerHeight) {
             setActiveStep(STORY_STEPS.length - 1);
             return;
         }
@@ -115,8 +115,8 @@ export function AboutUsStorytellScrollSection() {
         <section className="relative w-full bg-onlan-white" aria-labelledby={headingId}>
             <div
                 ref={scrollAreaRef}
-                className="relative"
-                style={{ height: `${STORY_STEPS.length * 100}vh` }}
+                className="relative [--story-step:60vh] md:[--story-step:100vh]"
+                style={{ height: `calc(${STORY_STEPS.length - 1} * var(--story-step) + 100dvh)` }}
             >
                 <div className="sticky top-0 flex h-[100dvh] min-h-[520px] flex-col">
                     <div className="container mx-auto shrink-0 pt-8 md:pt-12 lg:pt-16">
