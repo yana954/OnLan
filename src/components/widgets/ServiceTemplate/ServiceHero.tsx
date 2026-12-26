@@ -49,7 +49,7 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                         style={{ backgroundImage: `url(${backgroundImageSrc})` }}
                     />
-                    <div className="absolute inset-0 bg-linear-to-br from-[#2D368B]/93 from-8% via-[#2D368B]/72 via-42% to-[#1a2058]/82" />
+                    <div className="absolute inset-0 bg-linear-to-r from-[#232a75]/96 from-0% via-[#2D368B]/88 via-55% to-[#1a2058]/78" />
                 </div>
             )}
 
@@ -73,7 +73,7 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                             </p>
                         )}
 
-                        <p className="mt-5 max-w-[640px] whitespace-pre-line text-base font-light leading-7 text-onlan-lavender md:mt-6 md:text-lg md:leading-8">
+                        <p className="mt-5 max-w-[640px] whitespace-pre-line text-base font-normal leading-7 text-white/90 md:mt-6 md:text-lg md:leading-8">
                             {service.lead}
                         </p>
 
