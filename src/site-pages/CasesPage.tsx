@@ -18,7 +18,7 @@ export default function CasesPage({ lang }: Props) {
 
     return (
         <section className="w-full bg-onlan-white py-10 md:py-14 lg:py-20">
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <h1 className="max-w-4xl text-balance text-3xl font-bold leading-tight text-onlan-black md:text-4xl lg:text-5xl">
                     {t('Кейси', 'Case studies')}
                 </h1>

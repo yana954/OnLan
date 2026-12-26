@@ -21,7 +21,7 @@ function RelatedLinks({ service }: { service: ServiceContent }) {
 
     return (
         <section className="w-full bg-onlan-white pb-12 pt-4 md:pb-16 lg:pb-20" aria-label={t('Дивіться також', 'See also')}>
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <h2 className="text-2xl font-bold text-onlan-black md:text-3xl">{t('Дивіться також', 'See also')}</h2>
                 <ul className="mt-5 flex list-none flex-wrap gap-3">
                     {related.map((item) => (

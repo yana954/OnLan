@@ -47,7 +47,7 @@ export const ServiceFaq = ({ service }: ServiceFaqProps) => {
             className="relative w-full bg-onlan-white py-12 md:py-16 lg:py-20"
             aria-labelledby={headingId}
         >
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <div
                     className="mx-auto flex w-fit items-center justify-center gap-2 transition-all duration-700"
                     style={{

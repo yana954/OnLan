@@ -145,7 +145,7 @@ export const HomeHeroVariantE = () => {
             className="relative w-full overflow-hidden bg-onlan-white"
             aria-labelledby={headingId}
         >
-            <div className="container relative mx-auto px-4 pb-10 pt-10 md:pb-14 md:pt-20 min-[1200px]:pt-16">
+            <div className="container relative mx-auto pb-10 pt-10 md:pb-14 md:pt-20 min-[1200px]:pt-16">
                 <div className="relative isolate mx-auto max-w-4xl text-center">
                     <Flight animated={motion} />
                     <h1

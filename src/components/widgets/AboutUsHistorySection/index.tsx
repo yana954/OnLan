@@ -28,7 +28,7 @@ export const AboutUsHistorySection = () => {
             className="relative w-full bg-onlan-white py-12 md:py-16 lg:py-20"
             aria-labelledby={sectionId}
         >
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <div className="flex w-full items-center justify-start gap-2">
                     <div className="size-2 rounded-full bg-onlan-lime" />
                     <div className="rounded-full border border-onlan-black px-4 py-2">

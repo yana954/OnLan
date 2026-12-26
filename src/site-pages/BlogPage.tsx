@@ -18,7 +18,7 @@ export default function BlogPage({ breadcrumbs, lang }: Props) {
 
     return (
         <section className="w-full bg-onlan-white py-10 md:py-14 lg:py-20">
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <Breadcrumbs items={breadcrumbs} className="text-onlan-black" />
 
                 <div className="mt-6 flex w-full items-center justify-start gap-2">

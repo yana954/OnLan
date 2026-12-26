@@ -9,7 +9,7 @@ export function ContactsDetailsSection() {
 
     return (
         <section className="w-full bg-onlan-white py-10 md:py-14 lg:py-20" aria-labelledby={headingId}>
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <div className="mx-auto flex w-fit items-center justify-center gap-2">
                     <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
                     <div className="rounded-full border border-onlan-black px-3 py-1.5 md:px-4 md:py-2">

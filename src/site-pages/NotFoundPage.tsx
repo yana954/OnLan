@@ -13,7 +13,7 @@ export default function NotFoundPage() {
     const t = useT();
     const { services: SERVICES } = useContent();
     return (
-        <div className="container mx-auto flex flex-col items-center px-4 py-16 text-center md:py-24">
+        <div className="container mx-auto flex flex-col items-center py-16 text-center md:py-24">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-onlan-blue">404</p>
             <h1 className="mt-3 text-3xl font-semibold text-onlan-black md:text-4xl xl:text-5xl">
                 {t('Сторінку не знайдено', 'Page not found')}

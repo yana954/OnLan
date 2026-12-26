@@ -25,7 +25,7 @@ export const AboutUsHero = () => {
 
     return (
         <section className="relative w-full overflow-x-hidden bg-onlan-white/90 py-10 md:min-h-[calc(100dvh-5rem)] md:py-16 lg:py-20">
-            <div className="relative z-10 container mx-auto flex flex-col items-center justify-center gap-10 px-4 md:gap-16 lg:gap-20">
+            <div className="relative z-10 container mx-auto flex flex-col items-center justify-center gap-10 md:gap-16 lg:gap-20">
                 <div className="flex w-full max-w-[1200px] flex-col items-center gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
                     <div className="flex w-full max-w-[700px] flex-col items-center lg:items-start">
                         <h1 className="m-0 flex w-full flex-col">

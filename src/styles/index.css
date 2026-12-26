@@ -199,8 +199,17 @@
         @apply text-sm md:text-base;
     }
 
-    .container {
-        @apply px-4 md:px-8 lg:px-10;
+}
+
+/* Єдина колонка сайту: max 1280px, однакові бічні відступи на всіх сторінках */
+@utility container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+
+    @media (min-width: 768px) {
+        padding-inline: 2rem;
     }
 }
 

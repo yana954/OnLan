@@ -23,7 +23,7 @@ export default function BlogPostPage({ post, breadcrumbs, lang }: Props) {
 
     return (
         <article className="w-full bg-onlan-white py-10 md:py-14 lg:py-20">
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <div className="mx-auto max-w-3xl">
                     <Breadcrumbs items={breadcrumbs} className="text-onlan-black" />
 

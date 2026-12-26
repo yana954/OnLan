@@ -71,7 +71,7 @@ function AboutUsStorytellMobile() {
     const [expanded, setExpanded] = useState(false);
 
     return (
-        <section className="container mx-auto px-4 py-10 md:hidden" aria-labelledby="about-us-storytell-mobile-heading">
+        <section className="container mx-auto py-10 md:hidden" aria-labelledby="about-us-storytell-mobile-heading">
             <div className="flex items-center gap-2">
                 <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
                 <div className="rounded-full border border-onlan-black px-3 py-1.5">
@@ -165,7 +165,7 @@ export function AboutUsStorytellScrollSection() {
                 style={{ height: `${STORY_STEPS.length * 100}vh` }}
             >
                 <div className="sticky top-0 flex h-[100dvh] min-h-[520px] flex-col">
-                    <div className="container mx-auto shrink-0 px-4 pt-8 md:pt-12 lg:pt-16">
+                    <div className="container mx-auto shrink-0 pt-8 md:pt-12 lg:pt-16">
                         <div className="flex w-full items-center justify-start gap-2">
                             <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
                             <div className="rounded-full border border-onlan-black px-3 py-1.5 md:px-4 md:py-2">

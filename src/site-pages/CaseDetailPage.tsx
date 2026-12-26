@@ -26,7 +26,7 @@ export default function CaseDetailPage({ entry, others, breadcrumbs, lang }: Pro
 
     return (
         <article className="w-full bg-onlan-white py-10 md:py-14 lg:py-20">
-            <div className="container mx-auto max-w-6xl px-4">
+            <div className="container mx-auto max-w-6xl">
                 <Breadcrumbs items={breadcrumbs} className="text-onlan-black" />
 
                 <Link

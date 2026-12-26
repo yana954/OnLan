@@ -44,7 +44,7 @@ export function ContactUsSection() {
             className="w-full py-10 md:py-14"
             aria-labelledby="contact-us-section-heading"
         >
-            <div className="container mx-auto flex flex-col items-start px-4">
+            <div className="container mx-auto flex flex-col items-start">
                 <div className="flex items-center justify-start gap-2">
                     <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
                     <div className="rounded-full border border-onlan-black px-4 py-2">

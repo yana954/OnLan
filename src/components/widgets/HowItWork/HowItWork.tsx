@@ -76,7 +76,7 @@ export function HowItWork(props: HowItWorkProps) {
             </div>
 
             <div className="relative z-[1] flex min-h-[85dvh] w-full flex-col justify-center md:min-h-dvh">
-                <div className="container mx-auto flex w-full flex-col gap-8 px-4 pb-12 pt-4 sm:pb-14 md:gap-10">
+                <div className="container mx-auto flex w-full flex-col gap-8 pb-12 pt-4 sm:pb-14 md:gap-10">
                     <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-12 lg:gap-16">
                         <div
                             className="flex w-full flex-col md:w-[42%]"

@@ -163,7 +163,7 @@ export const ServiceCargoCards = ({ service }: ServiceCargoCardsProps) => {
             className="relative w-full bg-onlan-white pb-4 pt-12 md:pb-6 md:pt-16 lg:pb-8 lg:pt-20"
             aria-labelledby={headingId}
         >
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <div className="mb-10 text-left md:mb-12">
                     <div className="flex items-center justify-start gap-2">
                         <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />

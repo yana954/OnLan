@@ -100,7 +100,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                     <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroImage})` }} />
                     <div className="absolute inset-0 bg-linear-to-r from-[#2D368B] from-15% via-[#2D368B]/85 via-55% to-[#1a2058]/70" />
                 </div>
-                <div className="relative container mx-auto px-4 py-10 md:py-14 lg:py-20">
+                <div className="relative container mx-auto py-10 md:py-14 lg:py-20">
                     <Breadcrumbs items={breadcrumbs} className="text-onlan-white" />
                     <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
                         <div>
@@ -129,7 +129,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
             </section>
 
             <article className="w-full bg-onlan-white py-4 md:py-8">
-                <div className="container mx-auto px-4">
+                <div className="container mx-auto">
                     <Block eyebrow={t('Відповіді', 'Answers')} heading={t('Коротко про головне', 'The essentials')}>
                         <ul className="list-none border-b border-onlan-black/10 p-0">
                             {direction.sections.map((section, index) => (
@@ -164,7 +164,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
             </article>
 
             <section className="w-full bg-onlan-white">
-                <div className="container mx-auto px-4">
+                <div className="container mx-auto">
                     <Block eyebrow={t('Доставка', 'Delivery')} heading={t('Способи доставки', 'Ways to deliver')}>
                         <MobileServiceCards
                             layout="scroll"
@@ -181,7 +181,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
             </section>
 
             <article className="w-full bg-onlan-white py-4 md:py-8">
-                <div className="container mx-auto px-4">
+                <div className="container mx-auto">
                     {cases.length > 0 && (
                         <Block eyebrow={t('Кейси', 'Case studies')} heading={t('Приклади з практики', 'Examples from practice')}>
                             <HScroll hideFrom="sm:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-4 overflow-x-auto p-0 px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5">
@@ -225,7 +225,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
 
             <ServiceFaq service={{ slug: `direction-${direction.slug}`, faq: direction.faq }} />
 
-            <section className="container mx-auto px-4 pb-12 md:pb-20">
+            <section className="container mx-auto pb-12 md:pb-20">
                 <div className="relative overflow-hidden rounded-3xl bg-onlan-blue px-6 py-10 text-onlan-white md:px-14 md:py-16">
                     <svg
                         aria-hidden

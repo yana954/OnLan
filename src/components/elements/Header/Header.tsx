@@ -401,7 +401,7 @@ export function Header() {
                     headerHidden ? '-translate-y-full pointer-events-none' : 'translate-y-0'
                 }`}
             >
-            <div className="container mx-auto px-4 py-4 md:py-5 lg:py-6">
+            <div className="container mx-auto py-4 md:py-5 lg:py-6">
                 {/* Mobile: logo + burger */}
                 <div className="flex items-center justify-between md:hidden">
                     <Link

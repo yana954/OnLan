@@ -23,7 +23,7 @@ export const ServiceCases = ({ service }: ServiceCasesProps) => {
             className="relative w-full bg-onlan-white pb-12 pt-6 md:pb-16 md:pt-8 lg:pb-20 lg:pt-10"
             aria-labelledby={headingId}
         >
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto">
                 <div className="flex w-full items-center justify-start gap-2">
                     <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
                     <div className="rounded-full border border-onlan-black px-3 py-1.5 md:px-4 md:py-2">

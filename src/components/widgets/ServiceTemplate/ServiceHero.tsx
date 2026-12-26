@@ -53,7 +53,7 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                 </div>
             )}
 
-            <div className="relative z-1 container mx-auto max-w-7xl px-4 py-12 md:py-16 lg:py-24">
+            <div className="relative z-1 container mx-auto max-w-7xl py-12 md:py-16 lg:py-24">
                 <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
                     <div className="flex w-full flex-col lg:max-w-[calc(100%-29rem)]">
                         {breadcrumbs && (

@@ -112,7 +112,7 @@ export function Reviews() {
                 <LogoSection className="absolute top-0 left-0 w-full max-w-full shrink-0 opacity-40 md:w-[500px]" />
             </div>
 
-            <div className="relative z-10 container mx-auto flex flex-col items-start px-4">
+            <div className="relative z-10 container mx-auto flex flex-col items-start">
                 <div className="flex items-center justify-start gap-2">
                     <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
                     <div className="rounded-full border border-onlan-black px-4 py-2">

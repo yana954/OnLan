@@ -153,7 +153,7 @@ export const WhyChooseUsSection = () => {
 
     return (
         <section className="w-full py-10" aria-labelledby="why-choose-heading">
-            <div className="container mx-auto flex flex-col items-start px-4">
+            <div className="container mx-auto flex flex-col items-start">
                 <div className="flex items-center justify-start gap-2">
                     <div className="w-2 h-2 bg-onlan-lime rounded-full"></div>
                     <div className="py-2 px-4 border border-onlan-black rounded-full">
