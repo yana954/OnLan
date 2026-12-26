@@ -1,12 +1,18 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import advantageIcon from '@/assets/icons/AboutUsAdvantageIcon.svg';
 import { Elements } from '@/components/elements';
 import { useContent } from '@/hooks/useContent';
+import { useT } from '@/components/app/LangProvider';
+
+const MOBILE_VISIBLE = 3;
 
 export const AboutUsAdvantagesSection = () => {
     const c = useContent();
+    const t = useT();
+    const [showAll, setShowAll] = useState(false);
     const sectionId = 'about-us-advantages-heading';
 
     return (
@@ -33,8 +39,8 @@ export const AboutUsAdvantagesSection = () => {
 
                 {/* Mobile: 1 col · Tablet: 2 col · Desktop: 3 col */}
                 <ul className="mx-auto mt-8 grid w-full max-w-[1200px] list-none grid-cols-1 gap-4 md:mt-10 md:grid-cols-2 md:gap-5 lg:mt-12 lg:grid-cols-3 lg:gap-6 xl:gap-8">
-                    {c.aboutAdvantages.map((item) => (
-                        <li key={item.title}>
+                    {c.aboutAdvantages.map((item, index) => (
+                        <li key={item.title} className={!showAll && index >= MOBILE_VISIBLE ? 'max-md:hidden' : ''}>
                             <article className="relative h-full rounded-xl border border-onlan-black/10 bg-onlan-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] md:rounded-2xl md:p-6 lg:p-8">
                                 <div
                                     className="pointer-events-none absolute right-3 top-3 md:right-4 md:top-4 lg:right-5 lg:top-5"
@@ -58,6 +64,11 @@ export const AboutUsAdvantagesSection = () => {
                         </li>
                     ))}
                 </ul>
+                {!showAll && c.aboutAdvantages.length > MOBILE_VISIBLE && (
+                    <button type="button" className="btn btn-outline mt-5 w-full md:hidden" onClick={() => setShowAll(true)}>
+                        {t('Показати всі', 'Show all')}
+                    </button>
+                )}
             </div>
         </section>
     );

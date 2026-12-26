@@ -77,7 +77,7 @@ export function AboutUsNew() {
         }
       `}</style>
 
-            <section className="relative overflow-hidden bg-onlan-white py-12 md:py-20 lg:py-24" aria-labelledby="about-us-new-heading">
+            <section className="relative overflow-hidden bg-onlan-white py-12 max-md:hidden md:py-20 lg:py-24" aria-labelledby="about-us-new-heading">
                 <div className="container relative mx-auto">
                     <div className="flex items-center justify-start gap-2">
                         <div className="size-2 rounded-full bg-onlan-lime" />

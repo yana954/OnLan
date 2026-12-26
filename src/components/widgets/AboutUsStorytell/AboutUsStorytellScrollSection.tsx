@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useContent } from '@/hooks/useContent';
-import { useT } from '@/components/app/LangProvider';
 
 type StoryStep =
     | { id: string; type: 'quote' }
@@ -25,8 +24,8 @@ function StoryStepContent({ step }: { step: StoryStep }) {
     const { storytellScroll: ABOUT_US_STORYTELL_SCROLL } = useContent();
     if (step.type === 'quote') {
         return (
-            <div className="flex flex-col items-center">
-                <h2 className="max-w-4xl text-balance text-3xl font-semibold leading-tight text-onlan-black md:text-5xl lg:text-[56px] lg:leading-[1.12]">
+            <div className="flex flex-col items-start md:items-center">
+                <h2 className="max-w-4xl text-balance text-2xl font-semibold leading-tight text-onlan-black md:text-5xl lg:text-[56px] lg:leading-[1.12]">
                     {ABOUT_US_STORYTELL_SCROLL.quote}
                 </h2>
 
@@ -51,7 +50,7 @@ function StoryStepContent({ step }: { step: StoryStep }) {
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-onlan-blue md:text-sm">
                     {ABOUT_US_STORYTELL_SCROLL.rightEyebrow}
                 </p>
-                <p className="mt-5 text-balance text-2xl font-semibold leading-snug text-onlan-black md:text-3xl lg:text-4xl">
+                <p className="mt-5 text-balance text-xl font-semibold leading-snug text-onlan-black md:text-3xl lg:text-4xl">
                     {ABOUT_US_STORYTELL_SCROLL.subtitle}
                 </p>
             </div>
@@ -59,53 +58,9 @@ function StoryStepContent({ step }: { step: StoryStep }) {
     }
 
     return (
-        <p className="max-w-3xl text-balance text-lg leading-relaxed text-onlan-black/85 md:text-xl md:leading-8 lg:text-2xl">
+        <p className="max-w-3xl text-lg leading-relaxed text-onlan-black/85 md:text-xl md:leading-8 lg:text-2xl">
             {step.text}
         </p>
-    );
-}
-
-function AboutUsStorytellMobile() {
-    const { storytellScroll: S } = useContent();
-    const t = useT();
-    const [expanded, setExpanded] = useState(false);
-
-    return (
-        <section className="container mx-auto py-10 md:hidden" aria-labelledby="about-us-storytell-mobile-heading">
-            <div className="flex items-center gap-2">
-                <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
-                <div className="rounded-full border border-onlan-black px-3 py-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-onlan-black">{S.eyebrow}</p>
-                </div>
-            </div>
-            <h2 id="about-us-storytell-mobile-heading" className="mt-6 text-balance text-2xl font-semibold leading-tight text-onlan-black">
-                {S.quote}
-            </h2>
-            <div className="mt-5 flex items-center gap-3">
-                <div className="size-10 shrink-0 rounded-full bg-onlan-lime" />
-                <div>
-                    <p className="text-base font-semibold text-onlan-black">{S.authorName}</p>
-                    <p className="mt-0.5 text-xs font-medium uppercase tracking-[0.14em] text-onlan-blue">{S.authorRole}</p>
-                </div>
-            </div>
-            <p className="mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-onlan-blue">{S.rightEyebrow}</p>
-            <p className="mt-3 text-balance text-xl font-semibold leading-snug text-onlan-black">{S.subtitle}</p>
-            <div className="mt-5 flex flex-col gap-4">
-                {S.paragraphs.map((text, index) => (
-                    <p
-                        key={index}
-                        className={`text-base leading-relaxed text-onlan-black/85 ${!expanded && index >= 2 ? 'hidden' : ''}`}
-                    >
-                        {text}
-                    </p>
-                ))}
-            </div>
-            {S.paragraphs.length > 2 && !expanded && (
-                <button type="button" className="btn btn-outline mt-6 w-full" onClick={() => setExpanded(true)}>
-                    {t('Читати далі', 'Read more')}
-                </button>
-            )}
-        </section>
     );
 }
 
@@ -157,8 +112,7 @@ export function AboutUsStorytellScrollSection() {
 
     return (
         <>
-        <AboutUsStorytellMobile />
-        <section className="relative hidden w-full bg-onlan-white md:block" aria-labelledby={headingId}>
+        <section className="relative w-full bg-onlan-white" aria-labelledby={headingId}>
             <div
                 ref={scrollAreaRef}
                 className="relative"
@@ -177,7 +131,7 @@ export function AboutUsStorytellScrollSection() {
                     </div>
 
                     <div className="relative flex flex-1 items-center justify-center px-4">
-                        <div className="relative mx-auto flex min-h-[280px] w-full max-w-4xl items-center justify-center text-center md:min-h-[360px]">
+                        <div className="relative mx-auto flex min-h-[280px] w-full max-w-4xl items-center justify-center text-left md:min-h-[360px] md:text-center">
                             {STORY_STEPS.map((step, index) => {
                                 const isActive = activeStep === index;
 

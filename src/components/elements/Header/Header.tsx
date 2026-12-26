@@ -225,6 +225,9 @@ function ServicesDropdown({ onNavigate }: { onNavigate?: () => void }) {
     );
 }
 
+const MOBILE_NAV_ROW =
+    'flex items-center justify-between border-b border-onlan-lavender/70 py-4 text-left text-lg font-semibold text-onlan-blue';
+
 function MobileServicesGroup({ onClose }: { onClose: () => void }) {
     const t = useT();
     const { services } = useContent();
@@ -232,21 +235,21 @@ function MobileServicesGroup({ onClose }: { onClose: () => void }) {
     const pathname = stripLang(usePathname() ?? '/');
 
     return (
-        <div className="flex w-full flex-col items-center">
+        <div className="w-full">
             <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg uppercase transition-all hover:bg-onlan-white hover:text-onlan-blue"
+                className={`${MOBILE_NAV_ROW} w-full`}
             >
                 {t('Послуги', 'Services')}
                 <svg
-                    width="12"
-                    height="12"
+                    width="14"
+                    height="14"
                     viewBox="0 0 12 12"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className={`transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    className={`shrink-0 text-onlan-blue transition-transform ${isOpen ? 'rotate-180' : ''}`}
                     aria-hidden
                 >
                     <path
@@ -259,13 +262,13 @@ function MobileServicesGroup({ onClose }: { onClose: () => void }) {
                 </svg>
             </button>
             {isOpen && (
-                <ul className="mt-2 flex w-full max-w-sm flex-col gap-0.5 rounded-2xl border border-onlan-black/8 bg-onlan-white/96 p-1.5 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.18)] backdrop-blur-md">
+                <ul className="mb-3 flex flex-col gap-0.5 rounded-2xl bg-onlan-lavender/25 p-2">
                     <li>
                         <Link
                             to="/services"
                             onClick={onClose}
-                            className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-onlan-blue transition-all hover:bg-onlan-lavender/35 ${
-                                pathname === '/services' ? 'bg-onlan-lavender/35' : ''
+                            className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-onlan-blue ${
+                                pathname === '/services' ? 'bg-onlan-white' : ''
                             }`}
                         >
                             {t('Усі послуги', 'All services')}
@@ -281,24 +284,14 @@ function MobileServicesGroup({ onClose }: { onClose: () => void }) {
                                 <Link
                                     to={href}
                                     onClick={onClose}
-                                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all hover:bg-onlan-lavender/35 ${
-                                        isActive ? 'bg-onlan-lavender/35' : ''
+                                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-onlan-black ${
+                                        isActive ? 'bg-onlan-white' : ''
                                     }`}
                                 >
-                                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-onlan-lime text-[11px] font-bold text-onlan-blue">
+                                    <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-onlan-lime text-[10px] font-bold text-onlan-blue">
                                         {service.number}
                                     </span>
-                                    <span className="min-w-0 flex-1 text-left">
-                                        <span className="block truncate text-sm font-semibold text-onlan-black">
-                                            {service.title}
-                                        </span>
-                                        <span className="mt-0.5 block truncate text-[11px] font-medium uppercase tracking-[0.12em] text-onlan-blue/75">
-                                            {service.tagLabel}
-                                        </span>
-                                    </span>
-                                    <span aria-hidden className="text-sm text-onlan-blue/45">
-                                        →
-                                    </span>
+                                    <span className="min-w-0 flex-1 text-left leading-snug">{service.title}</span>
                                 </Link>
                             </li>
                         );
@@ -490,50 +483,30 @@ export function Header() {
 
                 {/* Mobile: collapsible menu */}
                 {isMenuOpen && (
-                    <nav className="relative mt-4 pb-5 md:hidden" aria-label={t('Основна навігація', 'Main navigation')}>
-                        <div className="flex flex-col gap-4 pt-4 mt-[10px] items-center">
-                            <Link
-                                to="/"
-                                className="px-3 py-2 rounded-lg uppercase transition-all hover:bg-onlan-white hover:text-onlan-blue text-center"
-                                onClick={closeMenu}
-                            >
+                    <nav
+                        className="mt-5 max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-onlan-lavender/70 pb-5 md:hidden"
+                        aria-label={t('Основна навігація', 'Main navigation')}
+                    >
+                        <div className="flex flex-col">
+                            <Link to="/" className={MOBILE_NAV_ROW} onClick={closeMenu}>
                                 {t('Головна', 'Home')}
                             </Link>
-
-                            <Link
-                                to="/about-us"
-                                className="px-3 py-2 rounded-lg uppercase transition-all hover:bg-onlan-white hover:text-onlan-blue text-center"
-                                onClick={closeMenu}
-                            >
+                            <Link to="/about-us" className={MOBILE_NAV_ROW} onClick={closeMenu}>
                                 {t('Про нас', 'About us')}
                             </Link>
 
                             <MobileServicesGroup onClose={closeMenu} />
 
-                            <Link
-                                to="/cases"
-                                className="px-3 py-2 rounded-lg uppercase transition-all hover:bg-onlan-white hover:text-onlan-blue text-center"
-                                onClick={closeMenu}
-                            >
+                            <Link to="/cases" className={MOBILE_NAV_ROW} onClick={closeMenu}>
                                 {t('Кейси', 'Cases')}
                             </Link>
-
-                            <Link
-                                to="/contacts"
-                                className="px-3 py-2 rounded-lg uppercase transition-all hover:bg-onlan-white hover:text-onlan-blue text-center"
-                                onClick={closeMenu}
-                            >
+                            <Link to="/contacts" className={MOBILE_NAV_ROW} onClick={closeMenu}>
                                 {t('Контакти', 'Contacts')}
                             </Link>
 
-                            <div className="flex w-full flex-row items-stretch gap-3 pt-2">
+                            <div className="flex w-full flex-row items-stretch gap-3 pt-5">
                                 <Link to="/contacts" onClick={closeMenu} className="min-w-0 flex-1">
-                                    <Button
-                                        variant="primary"
-                                        type="button"
-                                        size="md"
-                                        className="w-full"
-                                    >
+                                    <Button variant="primary" type="button" size="md" className="w-full">
                                         {t('Зв\'язатись з нами', 'Get in touch')}
                                     </Button>
                                 </Link>
