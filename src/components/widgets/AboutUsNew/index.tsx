@@ -1,7 +1,6 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import { Link } from 'react-router';
 import { type AboutUsNewPhoto } from '@/content/aboutUsNewPhotos';
 import { useContent } from '@/hooks/useContent';
 import { useT } from '@/components/app/LangProvider';
@@ -77,7 +76,7 @@ export function AboutUsNew() {
         }
       `}</style>
 
-            <section className="relative overflow-hidden bg-onlan-white py-12 max-md:hidden md:py-20 lg:py-24" aria-labelledby="about-us-new-heading">
+            <section className="relative overflow-hidden bg-onlan-white py-12 max-md:hidden md:py-20 lg:pb-20 lg:pt-24" aria-labelledby="about-us-new-heading">
                 <div className="container relative mx-auto">
                     <div className="flex items-center justify-start gap-2">
                         <div className="size-2 rounded-full bg-onlan-lime" />
@@ -119,7 +118,7 @@ export function AboutUsNew() {
                     </div>
 
                     {/* Desktop — absolute collage */}
-                    <div className="relative mx-auto hidden min-h-[min(72vh,720px)] w-full max-w-[1400px] px-4 md:px-8 lg:block">
+                    <div className="relative mx-auto hidden min-h-[740px] w-full max-w-[1400px] px-4 md:px-8 lg:block">
                         {c.aboutPhotos.map((photo) => (
                             <AboutUsNewPhotoCard
                                 key={photo.id}
@@ -131,14 +130,6 @@ export function AboutUsNew() {
                     </div>
                 </div>
 
-                <div className="relative z-[55] mx-auto mt-10 flex justify-center px-4 pb-6 md:mt-14">
-                    <Link
-                        to="/about-us"
-                        className="btn btn-primary btn-wide min-w-[200px] px-8 font-semibold"
-                    >
-                        {t('Про компанію', 'About the company')}
-                    </Link>
-                </div>
             </section>
         </>
     );
