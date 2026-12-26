@@ -9,7 +9,7 @@ export const HOME_HERO_EN: Widen<typeof UkHero> = {
     cta: 'Get a delivery quote',
     secondaryCta: 'Our services',
     facts: [
-        { key: 'since', value: '5 years', label: 'of experience, Lytyn' },
+        { key: 'since', value: '5+ years', label: 'of experience, Lytyn' },
         { key: 'support', value: '24/7', label: 'manager in touch' },
     ],
     modes: [
