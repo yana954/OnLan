@@ -18,26 +18,29 @@ const DIRECTIONS = [
 
 type DirectionKey = (typeof DIRECTIONS)[number]['key'];
 
-type DirectionCopy = { label: string; route: string; text: string; alt: string };
+type DirectionCopy = { label: string; route: string; text: string; tags: string[]; alt: string };
 
 const COPY: Record<'uk' | 'en', Record<DirectionKey, DirectionCopy>> = {
     uk: {
         asia: {
             label: 'Азія',
             route: 'Китай · Туреччина → Україна',
-            text: 'Море, залізниця й авіа: меблі, електроніка, текстиль, товари для маркетплейсів.',
+            text: 'Меблі, електроніка, текстиль і товари для маркетплейсів.',
+            tags: ['Море', 'Залізниця', 'Авіа'],
             alt: 'Контейнерний термінал',
         },
         usa: {
             label: 'США',
             route: 'США → Україна',
-            text: 'Авіа для термінових партій і морські контейнери (FCL, LCL) з митним оформленням «під ключ».',
+            text: 'Термінові партії й контейнерні вантажі, з митним оформленням «під ключ».',
+            tags: ['Авіа', 'FCL', 'LCL'],
             alt: 'Завантаження вантажу в літак',
         },
         europe: {
             label: 'Європа',
             route: 'ЄС → Україна',
-            text: 'Повні (FTL) і збірні (LTL) вантажі, палети, рефрижератори — від постачальників по всьому ЄС.',
+            text: 'Вантажі від постачальників по всьому ЄС, палети й рефрижератори.',
+            tags: ['FTL', 'LTL'],
             alt: 'Вантажівка на трасі',
         },
     },
@@ -45,19 +48,22 @@ const COPY: Record<'uk' | 'en', Record<DirectionKey, DirectionCopy>> = {
         asia: {
             label: 'Asia',
             route: 'China · Turkey → Ukraine',
-            text: 'Sea, rail and air: furniture, electronics, textiles, marketplace goods.',
+            text: 'Furniture, electronics, textiles and marketplace goods.',
+            tags: ['Sea', 'Rail', 'Air'],
             alt: 'Container terminal',
         },
         usa: {
             label: 'USA',
             route: 'USA → Ukraine',
-            text: 'Air for urgent shipments and sea containers (FCL, LCL) with turnkey customs clearance.',
+            text: 'Urgent shipments and container cargo, with turnkey customs clearance.',
+            tags: ['Air', 'FCL', 'LCL'],
             alt: 'Cargo being loaded onto a plane',
         },
         europe: {
             label: 'Europe',
             route: 'EU → Ukraine',
-            text: 'Full (FTL) and groupage (LTL) loads, pallets, reefers — from suppliers across the EU.',
+            text: 'Cargo from suppliers across the EU, pallets and reefers.',
+            tags: ['FTL', 'LTL'],
             alt: 'Truck on the highway',
         },
     },
@@ -164,12 +170,9 @@ export const HomeHeroVariantE = () => {
                         className="hero-rise mx-auto mb-7 max-w-[720px] text-balance text-base font-medium leading-snug text-onlan-blue/80 md:text-lg"
                     >
                         <span className="font-bold text-onlan-blue">
-                            {t('Розмитнимо й доставимо до дверей:', 'We clear customs and deliver to your door:')}
+                            {t('Менеджер на зв’язку на кожному етапі:', 'Your manager stays in touch at every stage:')}
                         </span>{' '}
-                        {t(
-                            'авто, море, авіа, залізниця — під ключ. Оберіть напрямок: покажемо маршрут і розрахуємо вартість.',
-                            'road, sea, air, rail — turnkey. Choose a direction: we’ll show the route and calculate the cost.',
-                        )}
+                        {t('від відправки до ваших дверей.', 'from dispatch to your door.')}
                     </p>
 
                     <div
@@ -233,7 +236,14 @@ export const HomeHeroVariantE = () => {
                         <p className="mb-2 inline-block rounded-full bg-onlan-lime px-3 py-1 text-xs font-bold text-onlan-black md:text-sm">
                             {currentCopy.route}
                         </p>
-                        <p className="mb-4 text-base font-semibold leading-snug text-onlan-white md:text-xl">{currentCopy.text}</p>
+                        <p className="mb-3 text-base font-semibold leading-snug text-onlan-white md:text-xl">{currentCopy.text}</p>
+                        <ul className="mb-4 flex list-none flex-wrap gap-2 p-0">
+                            {currentCopy.tags.map((tag) => (
+                                <li key={tag} className="m-0 rounded-full border border-onlan-white/55 px-3 py-1 text-xs font-semibold text-onlan-white md:text-sm">
+                                    {tag}
+                                </li>
+                            ))}
+                        </ul>
                         <div className="flex flex-col gap-2 sm:flex-row">
                             <Link to="/#contact" className="btn btn-lime btn-lg no-underline max-sm:w-full">
                                 {t('Розрахувати доставку', 'Get a delivery quote')}
