@@ -151,11 +151,11 @@ export const HomeHeroVariantE = () => {
                     <h1
                         id={headingId}
                         style={{ ['--d' as string]: '100ms' }}
-                        className="hero-rise mb-3 text-[clamp(2rem,4.8vw,3.75rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-onlan-blue"
+                        className="hero-rise mb-3 text-[clamp(1.65rem,4.8vw,3.75rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-onlan-blue"
                     >
                         <span className="mb-4 flex items-center justify-center gap-2">
                             <span className="size-2 shrink-0 rounded-full bg-onlan-lime" aria-hidden />
-                            <span className="rounded-full border border-onlan-blue/40 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-onlan-blue md:px-4 md:py-2 md:text-sm">
+                            <span className="whitespace-nowrap rounded-full border border-onlan-blue/40 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-onlan-blue md:px-4 md:py-2 md:text-sm md:tracking-[0.14em]">
                                 {t('Міжнародні вантажні перевезення', 'International freight shipping')}
                                 <span className="sr-only">: </span>
                             </span>
@@ -213,7 +213,7 @@ export const HomeHeroVariantE = () => {
                     id="dir-panel"
                     role="tabpanel"
                     aria-labelledby={`dir-tab-${current.key}`}
-                    className="hero-reveal relative mt-8 md:mt-14 h-[20rem] overflow-hidden rounded-[24px] shadow-[0_24px_48px_-24px_rgba(44,53,140,0.45)] md:h-[26rem] md:rounded-[36px] min-[1200px]:h-[min(27rem,calc(100dvh-27rem))] min-[1200px]:min-h-[20rem]"
+                    className="hero-reveal relative mt-8 md:mt-14 h-[27rem] overflow-hidden rounded-[24px] shadow-[0_24px_48px_-24px_rgba(44,53,140,0.45)] md:h-[26rem] md:rounded-[36px] min-[1200px]:h-[min(27rem,calc(100dvh-27rem))] min-[1200px]:min-h-[20rem]"
                 >
                     {DIRECTIONS.map((d, i) => (
                         <Image
@@ -244,14 +244,15 @@ export const HomeHeroVariantE = () => {
                                 </li>
                             ))}
                         </ul>
-                        <div className="flex flex-col gap-2 sm:flex-row">
-                            <Link to="/#contact" className="btn btn-lime btn-lg no-underline max-sm:w-full">
-                                {t('Розрахувати доставку', 'Get a delivery quote')}
-                                <span aria-hidden>→</span>
+                        <div className="flex flex-row gap-2">
+                            <Link to="/#contact" className="btn btn-lime whitespace-nowrap no-underline max-sm:min-w-0 max-sm:flex-1 max-sm:px-2 max-sm:text-[13px] sm:btn-lg">
+                                <span className="sm:hidden">{t('Розрахувати', 'Get a quote')}</span>
+                                <span className="max-sm:hidden">{t('Розрахувати доставку', 'Get a delivery quote')}</span>
+                                <span aria-hidden className="max-sm:hidden">→</span>
                             </Link>
                             <Link
                                 to={`/directions/${current.slug}`}
-                                className="btn btn-lg border border-onlan-white bg-transparent text-onlan-white no-underline hover:bg-onlan-white/10 max-sm:w-full"
+                                className="btn whitespace-nowrap border border-onlan-white bg-transparent text-onlan-white no-underline hover:bg-onlan-white/10 max-sm:shrink-0 max-sm:px-3 max-sm:text-[13px] sm:btn-lg"
                             >
                                 {t('Детальніше', 'Learn more')}
                             </Link>
