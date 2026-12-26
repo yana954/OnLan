@@ -14,7 +14,7 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Road freight',
         description:
             'FTL and LTL shipping on international routes. We match the vehicle to your cargo type, plan the route and monitor delivery all the way.',
-        lead: 'FTL and LTL road freight between Ukraine and Europe: curtain-siders, reefers, isothermal trucks. A manager in touch around the clock.',
+        lead: 'FTL and LTL road freight between Ukraine and Europe with control at every stage: curtain-siders, reefers and isothermal trucks. A personal route manager in touch around the clock.',
         highlights: [
             'FTL and LTL',
             'Verified carriers',
@@ -137,7 +137,7 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Sea and container freight',
         description:
             'FCL and LCL from key ports, work with different container types and a handover to last-mile road delivery.',
-        lead: 'FCL and LCL shipping through the world’s key ports — from freight and customs to onward delivery by road or rail.',
+        lead: 'FCL and LCL shipping through the world’s key ports. We coordinate the whole chain: ocean freight, port handling, customs and onward delivery by road or rail.',
         highlights: [
             'FCL • LCL',
             '20′ • 40′ • 40′HC • Reefer • OOG',
@@ -270,7 +270,7 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Air freight',
         description:
             'Fast international delivery of urgent and valuable cargo. Optimal air routes, customs clearance and control at every stage.',
-        lead: 'Urgent and high-value cargo from China, the USA, India and Europe to Ukraine. Direct and consolidated flights.',
+        lead: 'Air delivery of urgent and high-value cargo from China, the USA, India and Europe to Ukraine. Direct and consolidated flights, cargo control at every stage.',
         highlights: [
             'Express and General Cargo',
             'DGR and special cargo',
@@ -396,7 +396,7 @@ const TEXT: Record<string, ServiceText> = {
         title: 'Rail freight',
         description:
             'From the rail terminal to your business’s door. International container and wagon freight with comprehensive support.',
-        lead: 'Container and wagon freight from China, Asia and Europe to Ukraine — through to the final consignee.',
+        lead: 'Rail freight of containers and wagon cargo from China, Asia and Europe to Ukraine. We organise the route, terminal handling, customs transit and delivery to the consignee.',
         highlights: [
             'China — Europe — Ukraine',
             'Wagons and platforms',
@@ -513,7 +513,7 @@ const TEXT: Record<string, ServiceText> = {
         tagLabel: 'Project logistics',
         title: 'Oversized cargo',
         description: 'Complex cargo needs precise solutions. We organise the transport of oversized equipment, special machinery and heavy-lift structures.',
-        lead: 'Oversized, heavy and project cargo. Specialised transport, route planning, permits and escort.',
+        lead: 'Transport of oversized, heavy and project cargo to and from Ukraine. We select specialised transport, plan the route, and arrange permits and escort.',
         cases: [
             {
                 title: 'Transporting a power transformer from Poland to Ukraine',
@@ -631,7 +631,7 @@ const TEXT: Record<string, ServiceText> = {
         tagLabel: 'Customs brokerage',
         title: 'Customs clearance',
         description: 'Documents, codes, customs payments — we handle the details so you can focus on your business.',
-        lead: 'Customs clearance for imports, exports and transit: HS codes, documents, calculation of duties.',
+        lead: 'Customs clearance of imports, exports and transit for businesses. We help determine HS codes, prepare documents and calculate customs payments in advance.',
         cases: [
             {
                 title: 'We helped a client cut customs duty costs',
@@ -752,7 +752,7 @@ const TEXT: Record<string, ServiceText> = {
         tagLabel: 'Combined logistics',
         title: 'Multimodal freight',
         description: 'Sea, road, air or rail — we combine transport modes to fit your deadlines and budget.',
-        lead: 'We combine sea, road, rail and air in one route — to suit your budget and deadlines.',
+        lead: 'We combine sea, road, rail and air transport in one route, chosen to suit your budget and deadlines, and coordinate transshipment and delivery to the warehouse.',
         cases: [
             {
                 title: 'Furniture delivery from China to Ukraine via Gdańsk',
