@@ -44,8 +44,8 @@ export function MobileServiceCards({ items, layout = 'stack', className = '', de
                         to={`/services/${item.slug}`}
                         className="flex h-full flex-col overflow-hidden rounded-2xl border border-onlan-blue/15 bg-onlan-white no-underline"
                     >
-                        <span className="relative block h-32 w-full bg-onlan-blue">
-                            <Image src={item.image} alt="" fill className="object-cover" sizes="(max-width: 768px) 80vw, 320px" />
+                        <span className="relative block aspect-[16/9] w-full bg-onlan-blue">
+                            <Image src={item.image} alt="" fill className="object-cover" sizes="(max-width: 768px) 85vw, (max-width: 1280px) 50vw, 600px" />
                         </span>
                         <span className="flex flex-1 flex-col gap-1 p-4">
                             <span className="text-lg font-semibold leading-snug text-onlan-black">{item.title}</span>
