@@ -26,7 +26,7 @@ export const ABOUT_US_VALUES_SECTION_EN: Widen<typeof UkValuesSection> = {
 export const ABOUT_US_VALUES_EN: AboutUsValueItem[] = [
     { icon: 'partnership', title: 'Transparency', description: 'open dialogue with clients and partners.' },
     { icon: 'transparency', title: 'Responsibility', description: 'for every shipment — from loading to delivery.' },
-    { icon: 'reliability', title: 'Innovation', description: 'constantly looking for new technologies and routes.' },
+    { icon: 'reliability', title: 'Reliability', description: 'we keep our agreements, and if something changes, we tell you right away.' },
     { icon: 'growth', title: 'Support', description: 'in touch with you along the entire route.' },
 ];
 
@@ -81,9 +81,9 @@ export const ABOUT_US_ADVANTAGES_EN: AboutUsAdvantageItem[] = [
             'Small and mid-sized businesses need quick decisions — and we deliver them. We adapt promptly to changes in routes, terms or documents.',
     },
     {
-        title: 'Individual approach',
+        title: 'Solutions for your situation',
         description:
-            'Every business is unique. We choose solutions that fit your processes, the specifics of your cargo and your customers’ needs.',
+            'When something goes wrong on the way, we look for the option that best protects your deadline and budget. We take your cargo and processes into account.',
     },
     {
         title: 'Partnership approach',

@@ -28,9 +28,9 @@ export const ABOUT_US_VALUES: AboutUsValueItem[] = [
     },
     {
         icon: 'reliability',
-        title: 'Інновації',
+        title: 'Надійність',
         description:
-            'постійний пошук нових технологій і маршрутів.',
+            'домовленості виконуємо, а якщо щось змінюється — повідомляємо одразу.',
     },
     {
         icon: 'growth',
