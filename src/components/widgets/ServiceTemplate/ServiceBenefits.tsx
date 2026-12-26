@@ -1,7 +1,23 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { Elements } from '@/components/elements';
+import type { ComponentType } from 'react';
+import { FaBox, FaFileSignature, FaPlane, FaShip, FaShuffle, FaTrain, FaTruck } from 'react-icons/fa6';
+import {
+    TbAlertTriangle,
+    TbBox,
+    TbCalendar,
+    TbCircleCheck,
+    TbClockBolt,
+    TbCoin,
+    TbEye,
+    TbFileCheck,
+    TbLock,
+    TbMapPin,
+    TbRoute,
+    TbStack2,
+    TbTruck,
+    TbUsers,
+} from 'react-icons/tb';
 import type { ServiceContent } from '@/types/Service.interface';
 import { useT } from '@/components/app/LangProvider';
 
@@ -9,61 +25,37 @@ interface ServiceBenefitsProps {
     service: ServiceContent;
 }
 
-type BenefitStoryItemProps = {
-    title: string;
-    description: string;
+type IconType = ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+
+const SERVICE_ICON: Record<string, IconType> = {
+    truck: FaTruck,
+    ship: FaShip,
+    plane: FaPlane,
+    train: FaTrain,
+    oversize: FaBox,
+    customs: FaFileSignature,
+    multimodal: FaShuffle,
 };
 
-function BenefitStoryItem({ title, description }: BenefitStoryItemProps) {
-    const itemRef = useRef<HTMLLIElement>(null);
-    const [isVisible, setIsVisible] = useState(false);
+/** Thin icon per benefit, picked from words in its title (UA and EN). */
+const BENEFIT_ICON_RULES: [RegExp, IconType][] = [
+    [/DGR|складн|небезпеч|complex|dangerous/i, TbAlertTriangle],
+    [/швидк|термін|раніше|speed|urgent|earlier/i, TbClockBolt],
+    [/контрол|ETD|статус|control|status/i, TbEye],
+    [/документ|дозвол|митн|преференц|document|permit|customs|preferen/i, TbFileCheck],
+    [/перевізник|партнер|carrier|partner/i, TbUsers],
+    [/вартість|ставк|платеж|cost|rate|price|payment/i, TbCoin],
+    [/плануван|planning|schedule/i, TbCalendar],
+    [/кріплен|securing|lashing/i, TbLock],
+    [/об[’']єдну|consolidat|combine/i, TbStack2],
+    [/FCL|LCL|контейнер|container/i, TbBox],
+    [/маршрут|географ|route|geograph/i, TbRoute],
+    [/склад|кінцев|точк|warehouse|final|destination/i, TbMapPin],
+    [/транспорт|партій|transport|batch|fleet/i, TbTruck],
+];
 
-    useEffect(() => {
-        const node = itemRef.current;
-        if (!node) {
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true);
-                    observer.unobserve(entry.target);
-                }
-            },
-            { threshold: 0.2, rootMargin: '0px 0px -10% 0px' },
-        );
-
-        observer.observe(node);
-
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <li ref={itemRef} className="border-t border-onlan-black/10 py-5 md:py-8 lg:py-10">
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
-                <h3
-                    className="text-xl font-semibold leading-snug text-onlan-black transition-all duration-700 lg:text-2xl"
-                    style={{
-                        opacity: isVisible ? 1 : 0,
-                        transform: isVisible ? 'translateY(0)' : 'translateY(28px)',
-                    }}
-                >
-                    {title}
-                </h3>
-
-                <p
-                    className="max-w-3xl text-sm leading-relaxed text-onlan-black/85 transition-all duration-700 delay-100 md:text-base lg:text-lg"
-                    style={{
-                        opacity: isVisible ? 1 : 0,
-                        transform: isVisible ? 'translateY(0)' : 'translateY(28px)',
-                    }}
-                >
-                    {description}
-                </p>
-            </div>
-        </li>
-    );
+function benefitIcon(title: string): IconType {
+    return BENEFIT_ICON_RULES.find(([re]) => re.test(title))?.[1] ?? TbCircleCheck;
 }
 
 export const ServiceBenefits = ({ service }: ServiceBenefitsProps) => {
@@ -74,11 +66,11 @@ export const ServiceBenefits = ({ service }: ServiceBenefitsProps) => {
         return null;
     }
 
+    const heading = service.benefitsHeading ?? t('Що робить нашу логістику ефективною:', 'What makes our logistics effective:');
+    const ServiceIcon = SERVICE_ICON[service.iconId] ?? FaTruck;
+
     return (
-        <section
-            className="relative w-full bg-onlan-white py-10 md:py-14 lg:py-20"
-            aria-labelledby={headingId}
-        >
+        <section className="relative w-full bg-onlan-white py-10 md:py-14 lg:py-20" aria-labelledby={headingId}>
             <div className="container mx-auto">
                 <div className="flex w-full items-center justify-start gap-2">
                     <div className="size-2 shrink-0 rounded-full bg-onlan-lime" />
@@ -89,22 +81,35 @@ export const ServiceBenefits = ({ service }: ServiceBenefitsProps) => {
                     </div>
                 </div>
 
-                <Elements.Title
-                    id={headingId}
-                    title={service.benefitsHeading ?? t('Що робить нашу логістику ефективною:', 'What makes our logistics effective:')}
-                    type="h2"
-                    className="mt-4 max-w-3xl text-balance text-2xl text-onlan-black md:mt-6 md:text-3xl lg:mt-8 lg:text-4xl"
-                />
+                <div className="mt-6 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+                    <div>
+                        <h2
+                            id={headingId}
+                            className="border-b border-onlan-black pb-4 text-balance text-2xl font-semibold leading-snug text-onlan-black md:text-3xl lg:pb-5 lg:text-4xl"
+                        >
+                            {heading}
+                        </h2>
+                        <ServiceIcon className="mt-8 hidden size-16 text-onlan-lime-dark lg:block xl:size-20" aria-hidden />
+                    </div>
 
-                <ul className="mx-auto mt-8 w-full list-none border-b border-onlan-black/10 md:mt-10 lg:mt-12">
-                    {service.benefits.map((item) => (
-                        <BenefitStoryItem
-                            key={item.title}
-                            title={item.title}
-                            description={item.description}
-                        />
-                    ))}
-                </ul>
+                    <div>
+                        <p className="text-base leading-relaxed text-onlan-black/85 md:text-lg">{service.description}</p>
+                        <ul className="mt-6 list-none border-t border-onlan-black/15 p-0 md:mt-8">
+                            {service.benefits.map((item) => {
+                                const Icon = benefitIcon(item.title);
+                                return (
+                                    <li key={item.title} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-4 border-b border-onlan-black/10 py-5 md:py-6">
+                                        <Icon className="size-8 text-onlan-blue/45" aria-hidden />
+                                        <div>
+                                            <h3 className="text-lg font-semibold leading-snug text-onlan-blue md:text-xl">{item.title}</h3>
+                                            <p className="mt-1.5 text-sm leading-relaxed text-onlan-black/85 md:text-base">{item.description}</p>
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                </div>
             </div>
         </section>
     );

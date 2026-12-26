@@ -24,7 +24,7 @@ export const SERVICES: ServiceContent[] = [
             'Менеджер на зв’язку цілодобово, за вантаж відповідає жива людина',
             'Додаткове страхування — на запит клієнта',
         ],
-        benefitsHeading: 'Чому для автоперевезень обирають ONLAN',
+        benefitsHeading: 'Чому обирають ONLAN?',
         benefits: [
             {
                 title: 'Широкий вибір транспорту',
@@ -298,7 +298,7 @@ export const SERVICES: ServiceContent[] = [
             'Airport-to-Airport • Door-to-Door',
             'Контроль рейсу та статусу AWB',
         ],
-        benefitsHeading: 'Чому для авіаперевезень обирають ONLAN',
+        benefitsHeading: 'Чому обирають ONLAN?',
         benefits: [
             {
                 title: 'Швидкість для критичних термінів',
@@ -429,7 +429,7 @@ export const SERVICES: ServiceContent[] = [
             'Мультимодальна доставка: залізниця + авто',
             'Термінали • перевантаження • митний транзит',
         ],
-        benefitsHeading: 'Залізнична доставка під контролем на кожному етапі',
+        benefitsHeading: 'Чому обирають ONLAN?',
         benefits: [
             {
                 title: 'Перевезення великих партій',
@@ -566,7 +566,7 @@ export const SERVICES: ServiceContent[] = [
             },
         ],
         processHeading: 'Етапи організації негабаритних перевезень',
-        benefitsHeading: 'Наші переваги в негабаритних перевезеннях',
+        benefitsHeading: 'Чому обирають ONLAN?',
         iconId: 'oversize',
         highlights: [
             'Трали • низькорамні • модульні платформи',
@@ -684,7 +684,7 @@ export const SERVICES: ServiceContent[] = [
             },
         ],
         processHeading: 'Етапи митного оформлення вантажу',
-        benefitsHeading: 'Чому варто обрати ONLAN',
+        benefitsHeading: 'Чому обирають ONLAN?',
         heroForm: {
             title: 'Потрібне митне оформлення?',
             text: 'Залиште заявку — обговоримо ваш вантаж, необхідні документи та вартість оформлення.',
@@ -813,7 +813,7 @@ export const SERVICES: ServiceContent[] = [
             },
         ],
         processHeading: 'Ваш вантаж — наш план доставки',
-        benefitsHeading: 'Чому варто обрати ONLAN',
+        benefitsHeading: 'Чому обирають ONLAN?',
         iconId: 'multimodal',
         highlights: [
             'Один договір на весь маршрут',

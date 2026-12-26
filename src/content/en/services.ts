@@ -21,7 +21,7 @@ const TEXT: Record<string, ServiceText> = {
             'A manager always in touch — a real person is responsible for the cargo',
             'Extra insurance on request',
         ],
-        benefitsHeading: 'Why choose ONLAN for road freight',
+        benefitsHeading: 'Why choose ONLAN?',
         benefits: [
             {
                 title: 'A wide choice of vehicles',
@@ -278,7 +278,7 @@ const TEXT: Record<string, ServiceText> = {
             'Airport-to-Airport • Door-to-Door',
             'Flight and AWB status tracking',
         ],
-        benefitsHeading: 'Why businesses choose ONLAN for air freight',
+        benefitsHeading: 'Why choose ONLAN?',
         benefits: [
             {
                 title: 'Speed for critical deadlines',
@@ -404,7 +404,7 @@ const TEXT: Record<string, ServiceText> = {
             'Multimodal delivery: rail + road',
             'Terminals • transshipment • customs transit',
         ],
-        benefitsHeading: 'Rail delivery under control at every stage',
+        benefitsHeading: 'Why choose ONLAN?',
         benefits: [
             {
                 title: 'Large-volume shipments',
@@ -536,7 +536,7 @@ const TEXT: Record<string, ServiceText> = {
             },
         ],
         processHeading: 'Stages of organising oversized transport',
-        benefitsHeading: 'Our advantages in oversized transport',
+        benefitsHeading: 'Why choose ONLAN?',
         highlights: [
             'Lowboys • low-loaders • modular platforms',
             'Route calculation and approval',
@@ -651,7 +651,7 @@ const TEXT: Record<string, ServiceText> = {
             },
         ],
         processHeading: 'Stages of customs clearance',
-        benefitsHeading: 'Why choose ONLAN',
+        benefitsHeading: 'Why choose ONLAN?',
         heroForm: {
             title: 'Need customs clearance?',
             text: 'Leave a request — we’ll discuss your cargo, the documents required and the cost of clearance.',
@@ -775,7 +775,7 @@ const TEXT: Record<string, ServiceText> = {
             },
         ],
         processHeading: 'Your cargo — our delivery plan',
-        benefitsHeading: 'Why choose ONLAN',
+        benefitsHeading: 'Why choose ONLAN?',
         highlights: [
             'One contract for the whole route',
             'Transport matched to your cargo',
