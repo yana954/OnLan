@@ -145,7 +145,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                     </Block>
 
                     <Block eyebrow={t('Документи', 'Documents')} heading={t('Які документи зазвичай потрібні?', 'Which documents are usually required?')}>
-                        <HScroll hideFrom="md:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-3 overflow-x-auto p-0 px-4 pb-3 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:gap-4 md:overflow-visible md:px-0 md:pb-0 md:[grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))]">
+                        <HScroll hideFrom="md:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain p-0 px-4 pb-3 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:gap-4 md:overflow-visible md:px-0 md:pb-0 md:[grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))]">
                             {direction.documents.map((doc) => (
                                 <li key={doc} className="flex w-[70%] shrink-0 snap-start flex-col rounded-2xl border border-onlan-blue/15 bg-onlan-white p-5 md:w-auto md:p-7">
                                     <span className="flex size-14 items-center justify-center rounded-2xl bg-onlan-lavender/60 text-onlan-blue" aria-hidden>
@@ -184,7 +184,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                 <div className="container mx-auto">
                     {cases.length > 0 && (
                         <Block eyebrow={t('Кейси', 'Case studies')} heading={t('Приклади з практики', 'Examples from practice')}>
-                            <HScroll hideFrom="sm:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-4 overflow-x-auto p-0 px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5">
+                            <HScroll hideFrom="sm:hidden" className="-mx-4 flex scroll-px-4 snap-x snap-mandatory list-none gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain p-0 px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-5">
                                 {cases.map((entry) => (
                                     <li key={entry.id} className="h-full w-[85%] shrink-0 snap-start sm:w-auto">
                                         <CaseCard entry={entry} as="h3" readLabel={t('Читати кейс', 'Read the case')} />

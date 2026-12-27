@@ -26,7 +26,7 @@ export function MobileServiceCards({ items, layout = 'stack', className = '', de
     const t = useT();
     const list =
         layout === 'scroll'
-            ? 'flex scroll-px-4 snap-x snap-mandatory gap-3 md:gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+            ? 'flex scroll-px-4 snap-x snap-mandatory gap-3 md:gap-5 overflow-x-auto overflow-y-hidden overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
             : 'grid grid-cols-1 gap-3';
     const Wrap = ({ children }: { children: React.ReactNode }) =>
         layout === 'scroll' ? (

@@ -98,7 +98,7 @@ export const ServiceProcess = ({ service }: ServiceProcessProps) => {
                     className="mt-6 max-w-4xl text-balance text-onlan-black"
                 />
 
-                <HScroll as="ol" hideFrom="md:hidden" className="-mx-4 mt-8 flex scroll-px-4 snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-6">
+                <HScroll as="ol" hideFrom="md:hidden" className="-mx-4 mt-8 flex scroll-px-4 snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 pb-4 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 lg:gap-6">
                     {service.process.map((step, index) => (
                         <ProcessStepItem
                             key={step.number}

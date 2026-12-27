@@ -29,7 +29,7 @@ export default function CasesGrid({ entries, allLabel, readLabel, showMoreLabel 
 
     return (
         <>
-            <div className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label={allLabel}>
+            <div className="-mx-4 mt-8 flex gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label={allLabel}>
                 <button type="button" className={chip(active === 'all')} aria-pressed={active === 'all'} onClick={() => { setActive('all'); setExpanded(false); }}>
                     {allLabel}
                 </button>
