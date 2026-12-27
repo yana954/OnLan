@@ -12,7 +12,6 @@ import { useLeadSubmit } from '@/lib/leadForm';
 export function ContactUsSection() {
     const lang = useLang();
     const t = useT();
-    const googleHl = lang === 'en' ? '?hl=en' : '';
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
     const [accepted, setAccepted] = useState(false);
@@ -109,28 +108,6 @@ export function ContactUsSection() {
                                 className="w-full"
                             />
 
-                            <p className="text-xs leading-relaxed text-onlan-white/75 md:text-sm">
-                                {t('Цей сайт захищено reCAPTCHA. Діють', 'This site is protected by reCAPTCHA and the Google')}{' '}
-                                <a
-                                    href={`https://policies.google.com/privacy${googleHl}`}
-                                    className="underline underline-offset-2 hover:text-onlan-white"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {t('Політика конфіденційності', 'Privacy Policy')}
-                                </a>{' '}
-                                {t('та', 'and')}{' '}
-                                <a
-                                    href={`https://policies.google.com/terms${googleHl}`}
-                                    className="underline underline-offset-2 hover:text-onlan-white"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {t('Умови використання', 'Terms of Service')}
-                                </a>{' '}
-                                {t('Google.', 'apply.')}
-                            </p>
-
                             <label className="flex cursor-pointer items-center gap-3 text-sm text-onlan-white md:text-base">
                                 <span className="relative inline-flex size-5 shrink-0 items-center justify-center">
                                     <input
@@ -165,16 +142,8 @@ export function ContactUsSection() {
                                         )}
                                     </span>
                                 </span>
-                                {/*
-                                  * «Умови та положення» is plain text until the
-                                  * legal page actually exists — linking to a
-                                  * missing /terms produced a 404 for users and
-                                  * crawlers alike. Turn it back into a <Link>
-                                  * once the page is published.
-                                  */}
                                 <span className="leading-snug">
-                                    {t('Я приймаю', 'I accept the')}{' '}
-                                    <span className="font-semibold">{t('Умови та положення', 'Terms and Conditions')}</span>
+                                    {t('Погоджуюсь на обробку моїх даних для зв’язку', 'I agree to my details being used to contact me')}
                                 </span>
                             </label>
 
