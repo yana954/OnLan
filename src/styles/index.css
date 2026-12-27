@@ -876,6 +876,12 @@
     to { background-position: -200% 0; }
 }
 .hero-rise { opacity: 0; animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: var(--d, 0ms); }
+/* Headline: visible from the first paint (counts for LCP), only slides up. */
+@keyframes hero-rise-soft {
+    from { transform: translateY(16px); }
+    to { transform: translateY(0); }
+}
+.hero-rise-soft { animation: hero-rise-soft 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
 .hero-kenburns { animation: hero-kenburns 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 .hero-reveal { animation: hero-reveal 1.3s cubic-bezier(0.77, 0, 0.175, 1) 0.2s both; }
 .hero-sweep {
@@ -884,7 +890,7 @@
     animation: hero-sweep 4s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-    .hero-rise, .hero-kenburns, .hero-reveal, .hero-sweep { animation: none; opacity: 1; transform: none; clip-path: none; }
+    .hero-rise, .hero-rise-soft, .hero-kenburns, .hero-reveal, .hero-sweep { animation: none; opacity: 1; transform: none; clip-path: none; }
 }
 
 /* ===== Hero truck scene (prototype) ===== */

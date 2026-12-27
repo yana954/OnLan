@@ -142,6 +142,12 @@ ${origin ? '' : NOINDEX_HEADER}
 `;
 
     await writeFile(path.join(OUT_DIR, '.htaccess'), contents, 'utf8');
+    // Everything under /_next/static has a content hash in its name, so it can be cached for a year.
+    await writeFile(
+        path.join(OUT_DIR, '_next', 'static', '.htaccess'),
+        `<IfModule mod_headers.c>\n    Header set Cache-Control "public, max-age=31536000, immutable"\n</IfModule>\n<IfModule mod_expires.c>\n    ExpiresActive On\n    ExpiresDefault "access plus 1 year"\n</IfModule>\n`,
+        'utf8',
+    );
     console.log(
         origin
             ? `[htaccess] written for ${origin}`

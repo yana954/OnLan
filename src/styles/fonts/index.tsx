@@ -8,14 +8,14 @@ export const EUkraine = localFont({
      * font preloads on first paint.
      */
     src: [
-        { path: './e-Ukrainian/e-Ukraine-Light.otf', weight: '300', style: 'normal' },
-        { path: './e-Ukrainian/e-Ukraine-Regular.otf', weight: '400', style: 'normal' },
-        { path: './e-Ukrainian/e-Ukraine-Medium.otf', weight: '500', style: 'normal' },
+        { path: './e-Ukrainian/e-Ukraine-Light.woff2', weight: '300', style: 'normal' },
+        { path: './e-Ukrainian/e-Ukraine-Regular.woff2', weight: '400', style: 'normal' },
+        { path: './e-Ukrainian/e-Ukraine-Medium.woff2', weight: '500', style: 'normal' },
         /* No separate semibold file — map Tailwind `font-semibold` (600) to Medium */
-        { path: './e-Ukrainian/e-Ukraine-Medium.otf', weight: '600', style: 'normal' },
-        { path: './e-Ukrainian/e-Ukraine-Bold.otf', weight: '700', style: 'normal' },
-        { path: './e-Ukrainian/e-Ukraine-Bold.otf', weight: '800', style: 'normal' },
-        { path: './e-Ukrainian/e-Ukraine-Bold.otf', weight: '900', style: 'normal' },
+        { path: './e-Ukrainian/e-Ukraine-Medium.woff2', weight: '600', style: 'normal' },
+        { path: './e-Ukrainian/e-Ukraine-Bold.woff2', weight: '700', style: 'normal' },
+        { path: './e-Ukrainian/e-Ukraine-Bold.woff2', weight: '800', style: 'normal' },
+        { path: './e-Ukrainian/e-Ukraine-Bold.woff2', weight: '900', style: 'normal' },
     ],
     display: 'swap',
     variable: '--font-e-ukraine',

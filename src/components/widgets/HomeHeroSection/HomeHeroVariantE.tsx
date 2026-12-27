@@ -151,7 +151,7 @@ export const HomeHeroVariantE = () => {
                     <h1
                         id={headingId}
                         style={{ ['--d' as string]: '100ms' }}
-                        className="hero-rise mb-3 text-[clamp(1.65rem,4.8vw,3.75rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-onlan-blue"
+                        className="hero-rise-soft mb-3 text-[clamp(1.65rem,4.8vw,3.75rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-onlan-blue"
                     >
                         <span className="mb-4 flex items-center justify-center gap-2">
                             <span className="size-2 shrink-0 rounded-full bg-onlan-lime" aria-hidden />

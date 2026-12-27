@@ -367,7 +367,7 @@ export function MobileTabBar() {
                                 labelRefs.current[i] = el;
                             }}
                             className="pointer-events-none absolute block w-20 text-center text-[11px] font-medium leading-[14px]"
-                            style={{ left: xs0[i] - 40, top: IY + 14, opacity: 0, color: '#d5e82d' }}
+                            style={{ left: xs0[i] - 40, top: active === i ? IY + 8 : IY + 14, opacity: active === i ? 1 : 0, color: '#d5e82d' }}
                             aria-hidden
                         >
                             {t(tab.uk, tab.en)}
