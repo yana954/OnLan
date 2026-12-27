@@ -158,14 +158,14 @@ export const Footer = () => {
                                 <p className="min-w-0 wrap-break-word">{location}</p>
                                 <a
                                     href={`mailto:${CONTACT.email}`}
-                                    className={`${linkClass} flex min-w-0 max-w-full items-center gap-2 overflow-x-auto`}
+                                    className={`${linkClass} flex min-w-0 max-w-full items-start gap-2`}
                                     title={CONTACT.email}
                                 >
                                     <FaEnvelope
                                         className="size-4 shrink-0 text-onlan-lime"
                                         aria-hidden
                                     />
-                                    <span className="min-w-0 break-all sm:break-normal">{CONTACT.email}</span>
+                                    <span className="min-w-0 [overflow-wrap:anywhere]">{CONTACT.email}</span>
                                 </a>
                                 <a
                                     href={`tel:${CONTACT.phoneTel}`}

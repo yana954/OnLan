@@ -4,6 +4,12 @@ import type { ComponentType } from 'react';
 import { FaBox, FaFileSignature, FaPlane, FaShip, FaShuffle, FaTrain, FaTruck } from 'react-icons/fa6';
 import {
     TbAlertTriangle,
+    TbBuildingWarehouse,
+    TbReceiptTax,
+    TbRosetteDiscount,
+    TbScale,
+    TbShieldCheck,
+    TbTruckDelivery,
     TbBox,
     TbCalendar,
     TbCircleCheck,
@@ -37,26 +43,16 @@ const SERVICE_ICON: Record<string, IconType> = {
     multimodal: FaShuffle,
 };
 
-/** Thin icon per benefit, picked from words in its title (UA and EN). */
-const BENEFIT_ICON_RULES: [RegExp, IconType][] = [
-    [/DGR|складн|небезпеч|complex|dangerous/i, TbAlertTriangle],
-    [/швидк|термін|раніше|speed|urgent|earlier/i, TbClockBolt],
-    [/контрол|ETD|статус|control|status/i, TbEye],
-    [/документ|дозвол|митн|преференц|document|permit|customs|preferen/i, TbFileCheck],
-    [/перевізник|партнер|carrier|partner/i, TbUsers],
-    [/вартість|ставк|платеж|cost|rate|price|payment/i, TbCoin],
-    [/плануван|planning|schedule/i, TbCalendar],
-    [/кріплен|securing|lashing/i, TbLock],
-    [/об[’']єдну|consolidat|combine/i, TbStack2],
-    [/FCL|LCL|контейнер|container/i, TbBox],
-    [/маршрут|географ|route|geograph/i, TbRoute],
-    [/склад|кінцев|точк|warehouse|final|destination/i, TbMapPin],
-    [/транспорт|партій|transport|batch|fleet/i, TbTruck],
-];
-
-function benefitIcon(title: string): IconType {
-    return BENEFIT_ICON_RULES.find(([re]) => re.test(title))?.[1] ?? TbCircleCheck;
-}
+/** Thin icon per benefit, in the same order as each service's benefits (UA and EN share the order). */
+const BENEFIT_ICONS: Record<string, IconType[]> = {
+    automotive: [TbTruck, TbShieldCheck, TbAlertTriangle, TbRoute],
+    'sea-container': [TbBox, TbScale, TbClockBolt, TbMapPin],
+    air: [TbClockBolt, TbRoute, TbAlertTriangle, TbEye],
+    rail: [TbStack2, TbCalendar, TbCoin, TbBuildingWarehouse],
+    oversized: [TbRoute, TbFileCheck, TbLock, TbUsers],
+    customs: [TbFileCheck, TbReceiptTax, TbRosetteDiscount, TbTruckDelivery],
+    multimodal: [TbRoute, TbClockBolt, TbStack2, TbEye],
+};
 
 export const ServiceBenefits = ({ service }: ServiceBenefitsProps) => {
     const t = useT();
@@ -95,8 +91,8 @@ export const ServiceBenefits = ({ service }: ServiceBenefitsProps) => {
                     <div>
                         <p className="text-base leading-relaxed text-onlan-black/85 md:text-lg">{service.description}</p>
                         <ul className="mt-6 list-none border-t border-onlan-black/15 p-0 md:mt-8">
-                            {service.benefits.map((item) => {
-                                const Icon = benefitIcon(item.title);
+                            {service.benefits.map((item, index) => {
+                                const Icon = BENEFIT_ICONS[service.slug]?.[index] ?? TbCircleCheck;
                                 return (
                                     <li key={item.title} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-4 border-b border-onlan-black/10 py-5 md:py-6">
                                         <Icon className="size-8 text-onlan-blue/45" aria-hidden />
