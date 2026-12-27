@@ -105,7 +105,7 @@ export default function DirectionDetailPage({ direction, breadcrumbs }: Props) {
                     <div className="mt-5 grid items-center gap-8 md:mt-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
                         <div>
                             <h1 className="text-balance text-3xl font-bold leading-[1.1] md:text-4xl lg:text-5xl">{direction.title}</h1>
-                            <p className="mt-4 line-clamp-3 max-w-2xl text-base leading-relaxed text-white/90 md:mt-5 md:line-clamp-none md:text-lg">{direction.lead}</p>
+                            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/90 md:mt-5 md:text-lg">{direction.lead}</p>
                             <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
                                 <Link to="/contacts#contact-form" className="btn btn-lime btn-lg no-underline max-sm:w-full sm:btn-xl">
                                     {t('Отримати розрахунок доставки', 'Get a delivery quote')}

@@ -74,7 +74,7 @@ export const ServiceHero = ({ service, breadcrumbs }: ServiceHeroProps) => {
                             </p>
                         )}
 
-                        <p className="mt-4 line-clamp-3 max-w-[640px] whitespace-pre-line text-base font-normal leading-7 text-white/90 md:line-clamp-none md:mt-6 md:text-lg md:leading-8">
+                        <p className="mt-4 max-w-[640px] whitespace-pre-line text-[15px] font-normal leading-6 text-white/90 md:text-base md:leading-7 md:mt-6 md:text-lg md:leading-8">
                             {service.lead}
                         </p>
 
